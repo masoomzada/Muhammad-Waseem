@@ -16,65 +16,69 @@
 <script>document.documentElement.classList.add('js-tabs');</script>
 <style>
   :root{
-    --bg:#071426; --bg2:#0b1e38; --card:#0e2444; --card2:#102a4f;
-    --text:#f2f6fc; --muted:#c9d6e8; --accent:#5eead4; --blue:#2563eb; --blue2:#1d4ed8;
-    --line:rgba(148,184,230,.22); --radius:18px;
+    --bg:#faf8f4; --bg2:#f3efe7; --card:#ffffff; --card2:#eef6f3;
+    --text:#1c2b33; --muted:#46585f; --accent:#0f766e; --accent-dark:#115e59;
+    --blue:#0f766e; --blue2:#115e59;
+    --line:#e3ded2; --radius:18px;
+    --shadow:0 10px 30px rgba(28,43,51,.07);
+    --shadow-lg:0 18px 44px rgba(28,43,51,.12);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%);color:var(--text);line-height:1.65}
-  a{color:var(--accent)}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#fdfbf7 0%,var(--bg) 45%,var(--bg2) 100%);color:var(--text);line-height:1.65}
+  a{color:var(--accent-dark)}
   a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-  .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#04211b;padding:.6rem 1rem;font-weight:700;z-index:100}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:.6rem 1rem;font-weight:700;z-index:100}
   .skip:focus{left:1rem;top:1rem}
   .wrap{max-width:1160px;margin:0 auto;padding:0 1.25rem}
-  header{position:sticky;top:0;z-index:50;background:rgba(7,20,38,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
-  .logo{font-weight:800;font-size:1.1rem;color:var(--text);text-decoration:none}
+  .logo{font-weight:800;font-size:1.1rem;color:var(--text);text-decoration:none;letter-spacing:-.01em}
   .logo span{color:var(--accent)}
-  .nav-links{display:flex;gap:1.4rem;align-items:center;list-style:none}
-  .nav-links a{color:var(--muted);text-decoration:none;font-weight:600}
+  .nav-links{display:flex;gap:1.35rem;align-items:center;list-style:none}
+  .nav-links a{color:#42545c;text-decoration:none;font-weight:600}
   .nav-links a:hover{color:var(--text)}
-  .nav-links .pill{background:var(--blue);color:#fff;padding:.45rem 1rem;border-radius:999px}
-  .nav-links .pill:hover{background:var(--blue2)}
-  .menu-btn{display:none;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.5rem .9rem;font-weight:700;cursor:pointer}
+  .nav-links .pill{background:var(--accent);color:#fff;padding:.45rem 1rem;border-radius:999px}
+  .nav-links .pill:hover{background:var(--accent-dark);color:#fff}
+  .menu-btn{display:none;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.5rem .9rem;font-weight:700;cursor:pointer}
   section{padding:4.2rem 0}
   .eyebrow{color:var(--accent);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;margin-bottom:.5rem}
-  h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.12}
-  h2{font-size:clamp(1.7rem,3.5vw,2.3rem);line-height:1.2;margin-bottom:.8rem}
-  h3{font-size:1.15rem;margin-bottom:.4rem}
+  h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.02em;color:var(--text)}
+  h1{font-size:clamp(2.3rem,5vw,3.5rem);line-height:1.12}
+  h2{font-size:clamp(1.8rem,3.5vw,2.4rem);line-height:1.2;margin-bottom:.8rem}
+  h3{font-size:1.15rem;margin-bottom:.4rem;color:var(--text)}
   .lead{color:var(--muted);font-size:1.12rem;max-width:62ch}
-  /* Hero: text first in the DOM so name/role/CTAs appear before the portrait on mobile */
   .hero{padding:4.5rem 0 3.5rem}
   .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:2.5rem;align-items:center}
-  .role{color:#93c5fd;font-weight:800;font-size:clamp(1.05rem,2.4vw,1.35rem);margin:.7rem 0 1rem}
+  .role{color:var(--accent-dark);font-weight:800;font-size:clamp(1.05rem,2.4vw,1.35rem);margin:.7rem 0 1rem}
   .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0 1.2rem}
-  .btn{display:inline-block;padding:.75rem 1.4rem;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent}
-  .btn-primary{background:var(--blue);color:#fff}
-  .btn-primary:hover{background:var(--blue2)}
-  .btn-ghost{border-color:var(--accent);color:var(--accent)}
-  .btn-ghost:hover{background:rgba(94,234,212,.12)}
-  .btn-plain{border-color:var(--line);color:var(--text)}
-  .btn-plain:hover{border-color:var(--muted)}
+  .btn{display:inline-block;padding:.75rem 1.4rem;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(15,118,110,.25)}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-ghost{border-color:var(--accent);color:var(--accent-dark);background:#fff}
+  .btn-ghost:hover{background:#e6f4f1}
+  .btn-plain{border-color:#cfd8d3;color:var(--text);background:#fff}
+  .btn-plain:hover{border-color:var(--accent);color:var(--accent-dark)}
   .social-row{display:flex;gap:1.2rem;font-weight:700}
   .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
-  .fact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;box-shadow:var(--shadow)}
   .fact .k{color:var(--muted);font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
   .fact .v{font-weight:800;margin-top:.2rem}
-  .portrait{width:100%;max-width:300px;height:auto;justify-self:center;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45);display:block}
+  .portrait{width:100%;max-width:300px;height:auto;justify-self:center;border-radius:24px;border:6px solid #fff;box-shadow:var(--shadow-lg);display:block}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;height:100%}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;height:100%;box-shadow:var(--shadow)}
   .card p{color:var(--muted)}
   .card p+p{margin-top:.8rem}
   .pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;list-style:none}
-  .pills li{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:600}
+  .pills li{background:#eef6f3;border:1px solid #cfe5dd;color:#134e4a;border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:600}
   .skill{padding:.85rem 0;border-bottom:1px solid var(--line)}
   .skill:last-child{border-bottom:none}
   .skill b{display:block}
   .skill span{color:var(--muted);font-size:.95rem}
-  .tag{display:inline-block;background:rgba(94,234,212,.14);color:var(--accent);font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.25rem .75rem;margin-bottom:.8rem}
-  .tag-progress{background:rgba(250,204,21,.16);color:#fde68a}
+  .tag{display:inline-block;background:#e6f4f1;color:var(--accent-dark);font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.25rem .75rem;margin-bottom:.8rem}
+  .tag-progress{background:#fef3c7;color:#92400e}
   .project-links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.2rem}
   .note{color:var(--muted);font-size:.95rem;margin-top:.7rem}
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
@@ -83,13 +87,13 @@
   .contact-list li:last-child{border-bottom:none}
   .contact-list b{color:var(--text)}
   form label{display:block;font-weight:700;margin:.9rem 0 .3rem}
-  form input,form textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:.75rem .9rem;font:inherit}
+  form input,form textarea{width:100%;background:#fff;border:1px solid #cbd5d1;border-radius:12px;color:var(--text);padding:.75rem .9rem;font:inherit}
+  form input::placeholder,form textarea::placeholder{color:#6b7d84}
   form button{margin-top:1.1rem;cursor:pointer;font:inherit}
-  footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);background:rgba(255,255,255,.65)}
   .foot{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
-  .foot a{color:var(--muted);font-weight:700;text-decoration:none}
-  .foot a:hover{color:var(--text)}
-
+  .foot a{color:#42545c;font-weight:700;text-decoration:none}
+  .foot a:hover{color:var(--accent-dark)}
   .btn-whatsapp{background:#128c4a;color:#fff}
   .btn-whatsapp:hover{background:#0e733c}
   .project-img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin:1rem 0 .4rem;display:block;background:#fff}
@@ -97,34 +101,34 @@
   .findings li{padding:.28rem 0}
   .findings b{color:var(--text)}
   .card-wide{grid-column:1/-1}
-  details.note-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.5rem;margin-bottom:1rem}
+  details.note-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.5rem;margin-bottom:1rem;box-shadow:var(--shadow)}
   details.note-card summary{cursor:pointer;font-weight:800;font-size:1.08rem;color:var(--text)}
-  details.note-card summary:hover{color:var(--accent)}
+  details.note-card summary:hover{color:var(--accent-dark)}
   details.note-card p{color:var(--muted);margin-top:.8rem}
-  details.note-card code{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:.08rem .4rem;color:var(--accent)}
-  .learning-status{display:inline-block;background:rgba(250,204,21,.16);color:#fde68a;font-weight:800;font-size:.8rem;border-radius:999px;padding:.22rem .7rem;margin-left:.5rem;vertical-align:middle}
+  details.note-card code{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:.08rem .4rem;color:var(--accent-dark)}
+  .learning-status{display:inline-block;background:#fef3c7;color:#92400e;font-weight:800;font-size:.8rem;border-radius:999px;padding:.22rem .7rem;margin-left:.5rem;vertical-align:middle}
   @media (max-width:900px){
     .hero-grid,.grid2,.contact-grid{grid-template-columns:1fr}
     .grid3{grid-template-columns:1fr}
     .facts{grid-template-columns:1fr}
     .portrait{max-width:220px;margin-top:1rem}
     .menu-btn{display:block}
-    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg2);padding:1rem 1.25rem;border-bottom:1px solid var(--line)}
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;padding:1rem 1.25rem;border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg)}
     .nav-links.open{display:flex}
     section{padding:3rem 0}
   }
-
   /* Dashboard / tabbed views: one section at a time */
   .js-tabs .view{display:none}
   .js-tabs .view.active{display:block}
-  .dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
-  .dash-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.3rem;text-decoration:none;color:var(--text);display:block;transition:transform .15s ease,border-color .15s ease}
-  .dash-card:hover{transform:translateY(-4px);border-color:var(--accent)}
-  .dash-icon{font-size:2rem;display:block;margin-bottom:.6rem}
+  .dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:1.8rem}
+  .dash-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.3rem;text-decoration:none;color:var(--text);display:block;box-shadow:var(--shadow);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+  .dash-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow-lg)}
+  .dash-icon{width:54px;height:54px;display:grid;place-items:center;background:#e6f4f1;border-radius:50%;font-size:1.5rem;margin-bottom:.9rem}
   .dash-card b{font-size:1.15rem;display:block;margin-bottom:.3rem}
   .dash-card small{color:var(--muted);line-height:1.45;display:block}
-  .nav-links a.active{color:var(--accent)}
-  .back-dash{display:inline-block;margin-bottom:1.2rem;color:var(--accent);font-weight:800;text-decoration:none}
+  .nav-links a.active{color:var(--accent-dark)}
+  .back-dash{display:inline-block;margin-bottom:1.2rem;color:var(--accent-dark);font-weight:800;text-decoration:none}
+  .back-dash:hover{text-decoration:underline}
   @media (max-width:900px){.dash-grid{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:480px){.dash-grid{grid-template-columns:1fr}}
 </style>
@@ -183,18 +187,16 @@
   <!-- DASHBOARD -->
   <section id="dashboard" class="view" data-view="home">
     <div class="wrap">
-      <p class="eyebrow">Dashboard</p>
-      <h2>Jo dekhna hai, us par click karein</h2>
-      <p class="lead" style="margin-bottom:1.6rem">Har hissa alag khulega — About, Education, Skills, Projects aur baqi sab. Wapas aane ke liye upar Dashboard par click karein.</p>
+      <h2>Dashboard</h2>
       <div class="dash-grid">
-        <a class="dash-card" href="#about"><span class="dash-icon">👤</span><b>About</b><small>Muhammad Waseem ke baare mein</small></a>
+        <a class="dash-card" href="#about"><span class="dash-icon">👤</span><b>About</b><small>Background and goals</small></a>
         <a class="dash-card" href="#education"><span class="dash-icon">🎓</span><b>Education</b><small>BS Mathematics, BZU Multan</small></a>
         <a class="dash-card" href="#skills"><span class="dash-icon">🛠️</span><b>Skills</b><small>Python, SQL, Excel, Power BI</small></a>
-        <a class="dash-card" href="#projects"><span class="dash-icon">📊</span><b>Projects</b><small>Data, database aur academic projects</small></a>
-        <a class="dash-card" href="#learning"><span class="dash-icon">📚</span><b>Learning</b><small>Jo seekh raha hoon</small></a>
-        <a class="dash-card" href="#notes"><span class="dash-icon">✍️</span><b>Notes</b><small>Data aur mathematics par notes</small></a>
-        <a class="dash-card" href="#services"><span class="dash-icon">🤝</span><b>Services</b><small>Main kis kaam mein madad kar sakta hoon</small></a>
-        <a class="dash-card" href="#contact"><span class="dash-icon">📩</span><b>Contact</b><small>Email, WhatsApp aur résumé</small></a>
+        <a class="dash-card" href="#projects"><span class="dash-icon">📊</span><b>Projects</b><small>Data, database and academic work</small></a>
+        <a class="dash-card" href="#learning"><span class="dash-icon">📚</span><b>Learning</b><small>Currently learning</small></a>
+        <a class="dash-card" href="#notes"><span class="dash-icon">✍️</span><b>Notes</b><small>Short notes on data and mathematics</small></a>
+        <a class="dash-card" href="#services"><span class="dash-icon">🤝</span><b>Services</b><small>How I can help</small></a>
+        <a class="dash-card" href="#contact"><span class="dash-icon">📩</span><b>Contact</b><small>Email, WhatsApp and résumé</small></a>
       </div>
     </div>
   </section>
@@ -230,7 +232,6 @@
           <p><strong>Bachelor of Science in Mathematics</strong><br>
           Bahauddin Zakariya University (BZU), Multan, Pakistan<br>
           2024–2028 · Currently in 5th semester</p>
-          <!-- TODO (Muhammad): add your CGPA here when you are ready, e.g. <p><strong>CGPA:</strong> X.XX / 4.00</p> -->
           <p><strong>Most relevant to data roles:</strong> Statistics, Probability and Linear Algebra — the mathematical base for analysing data, testing results and understanding machine learning models.</p>
           <p><strong>Other coursework:</strong> Real Analysis, Numerical Analysis, Differential Equations, Topology and Calculus.</p>
           <p><strong>Technical learning:</strong> Python, Data Structures &amp; Algorithms, DBMS, SQL, Data Analytics and Machine Learning fundamentals.</p>
@@ -470,7 +471,7 @@
             <li><b>Availability:</b> Open to internships and entry-level data roles</li>
           </ul>
           <div class="cta-row">
-            <a class="btn btn-whatsapp" href="https://wa.me/923298487207?text=Assalam%20o%20alaikum%20Muhammad%2C%20main%20aap%20ki%20portfolio%20website%20se%20rabta%20kar%20raha%20hoon." target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/923298487207?text=Hello%20Muhammad%2C%20I%20found%20your%20portfolio%20website%20and%20would%20like%20to%20get%20in%20touch." target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
             <a class="btn btn-primary" href="mailto:masoomzada09@gmail.com">Email Me</a>
             <a class="btn btn-ghost" href="resume.pdf" download>Download Résumé</a>
           </div>
@@ -526,50 +527,52 @@
 </script>
 <!-- WASII AI CHATBOT -->
 <style>
-  #waseemAiBtn{position:fixed;right:18px;bottom:18px;z-index:999;background:#2563eb;color:#fff;border:none;border-radius:999px;padding:.85rem 1.25rem;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.45)}
-  #waseemAiBtn:hover{background:#1d4ed8}
-  #waseemAiPanel{position:fixed;right:18px;bottom:82px;z-index:999;width:min(370px,calc(100vw - 36px));height:min(540px,calc(100vh - 120px));background:#0b1e38;border:1px solid rgba(255,255,255,.18);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);display:none;flex-direction:column;overflow:hidden}
+  #waseemAiBtn{position:fixed;right:18px;bottom:18px;z-index:999;background:var(--accent);color:#fff;border:none;border-radius:999px;padding:.85rem 1.25rem;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 12px 32px rgba(15,118,110,.35)}
+  #waseemAiBtn:hover{background:var(--accent-dark)}
+  #waseemAiPanel{position:fixed;right:18px;bottom:82px;z-index:999;width:min(370px,calc(100vw - 36px));height:min(540px,calc(100vh - 120px));background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(28,43,51,.22);display:none;flex-direction:column;overflow:hidden}
   #waseemAiPanel.open{display:flex}
-  .wai-head{background:#2563eb;color:#fff;padding:.9rem 1.1rem;display:flex;justify-content:space-between;align-items:center}
+  .wai-head{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;padding:.9rem 1.1rem;display:flex;justify-content:space-between;align-items:center}
   .wai-head b{font-size:1.05rem}
-  .wai-head small{display:block;opacity:.9}
+  .wai-head small{display:block;opacity:.92}
   #waseemAiClose{background:transparent;border:none;color:#fff;font-size:1.3rem;cursor:pointer;line-height:1}
-  #waseemAiMsgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+  #waseemAiMsgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;background:#faf8f4}
   .wai-msg{max-width:86%;padding:.65rem .85rem;border-radius:16px;line-height:1.45;font-size:.95rem;white-space:pre-line}
-  .wai-bot{background:#102a4f;color:#f2f6fc;align-self:flex-start;border-bottom-left-radius:4px}
-  .wai-user{background:#2563eb;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-  .wai-chips{display:flex;flex-wrap:wrap;gap:.45rem;padding:0 1rem .7rem}
-  .wai-chip{background:transparent;color:#5eead4;border:1px solid #5eead4;border-radius:999px;padding:.35rem .75rem;cursor:pointer;font-weight:700;font-size:.85rem}
-  .wai-chip:hover{background:rgba(94,234,212,.12)}
-  .wai-form{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid rgba(255,255,255,.14)}
-  #waseemAiInput{flex:1;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:#071426;color:#fff;padding:.65rem .95rem;font-size:.95rem}
-  .wai-send{background:#2563eb;color:#fff;border:none;border-radius:999px;padding:.65rem 1.05rem;font-weight:800;cursor:pointer}
+  .wai-bot{background:#fff;color:var(--text);align-self:flex-start;border:1px solid var(--line);box-shadow:0 4px 14px rgba(28,43,51,.06);border-bottom-left-radius:4px}
+  .wai-user{background:var(--accent);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .wai-chips{display:flex;flex-wrap:wrap;gap:.45rem;padding:.7rem 1rem;background:#faf8f4}
+  .wai-chip{background:#fff;color:var(--accent-dark);border:1px solid #99d5cc;border-radius:999px;padding:.35rem .75rem;cursor:pointer;font-weight:700;font-size:.85rem}
+  .wai-chip:hover{background:#e6f4f1}
+  .wai-form{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid var(--line);background:#fff}
+  #waseemAiInput{flex:1;min-width:0;border-radius:999px;border:1px solid #cbd5d1;background:#fff;color:var(--text);padding:.65rem .95rem;font-size:.95rem}
+  #waseemAiInput::placeholder{color:#6b7d84}
+  .wai-send{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:.65rem 1.05rem;font-weight:800;cursor:pointer}
+  .wai-send:hover{background:var(--accent-dark)}
   .wai-wa{display:block;margin:0 1rem .7rem;background:#128c4a;color:#fff;text-align:center;text-decoration:none;font-weight:800;border-radius:999px;padding:.6rem 1rem}
   .wai-wa:hover{background:#0e733c}
-  .wai-mic{background:#102a4f;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;width:44px;cursor:pointer;font-size:1.05rem}
-  .wai-mic.listening{background:#b91c1c}
+  .wai-mic{background:#eef6f3;color:var(--text);border:1px solid #cfe5dd;border-radius:999px;width:44px;flex:0 0 44px;cursor:pointer;font-size:1.05rem}
+  .wai-mic.listening{background:#b91c1c;color:#fff}
 </style>
 <button id="waseemAiBtn" aria-haspopup="dialog" aria-expanded="false">💬 Wasii AI</button>
 <div id="waseemAiPanel" role="dialog" aria-label="Wasii AI chat">
   <div class="wai-head">
-    <div><b>Wasii AI</b><small>Muhammad Waseem ke baare mein kuch bhi poochein</small></div>
+    <div><b>Wasii AI</b><small>Ask anything about Muhammad Waseem</small></div>
     <button id="waseemAiClose" aria-label="Close chat">×</button>
   </div>
   <div id="waseemAiMsgs" aria-live="polite"></div>
   <div class="wai-chips">
-    <button class="wai-chip" type="button">Skills kya hain?</button>
-    <button class="wai-chip" type="button">Projects batao</button>
+    <button class="wai-chip" type="button">What are his skills?</button>
+    <button class="wai-chip" type="button">Show projects</button>
     <button class="wai-chip" type="button">Education?</button>
-    <button class="wai-chip" type="button">Contact kaise karoon?</button>
-    <button class="wai-chip" type="button">Internship ke liye available hai?</button>
-    <button class="wai-chip" type="button">Data project batao</button>
+    <button class="wai-chip" type="button">How can I contact him?</button>
+    <button class="wai-chip" type="button">Is he available for internships?</button>
+    <button class="wai-chip" type="button">Tell me about the data project</button>
     <button class="wai-chip" type="button">Excel dashboard?</button>
   </div>
-  <a class="wai-wa" href="https://wa.me/923298487207?text=Assalam%20o%20alaikum%20Muhammad%2C%20main%20aap%20ki%20website%20se%20rabta%20kar%20raha%20hoon." target="_blank" rel="noopener">💬 Muhammad se WhatsApp par baat karein</a>
+  <a class="wai-wa" href="https://wa.me/923298487207?text=Hello%20Muhammad%2C%20I%20found%20your%20portfolio%20website%20and%20would%20like%20to%20get%20in%20touch." target="_blank" rel="noopener">💬 Chat with Muhammad on WhatsApp</a>
   <form class="wai-form" id="waseemAiForm">
-    <button class="wai-mic" id="waseemAiMic" type="button" aria-label="Awaaz se sawal poochein" title="Awaaz se sawal poochein">🎤</button>
-    <input id="waseemAiInput" type="text" placeholder="Apna sawal likhein..." autocomplete="off" aria-label="Apna sawal likhein">
-    <button class="wai-send" type="submit">Bhejein</button>
+    <button class="wai-mic" id="waseemAiMic" type="button" aria-label="Ask a question by voice" title="Ask a question by voice">🎤</button>
+    <input id="waseemAiInput" type="text" placeholder="Type your question..." autocomplete="off" aria-label="Type your question">
+    <button class="wai-send" type="submit">Send</button>
   </form>
 </div>
 <script>
@@ -581,39 +584,39 @@
   function answer(q){
     q=q.toLowerCase();
     function has(){for(var i=0;i<arguments.length;i++){if(q.indexOf(arguments[i])!==-1)return true;}return false;}
-    if(has('salam','hello','hi','hey','assalam'))return 'Wa alaikum assalam! Main Wasii AI hoon. Aap Muhammad Waseem ki education, skills, projects ya contact ke baare mein kuch bhi pooch sakte hain.';
-    if(has('education','taleem','parhai','university','degree','semester','bzu','student','study','college'))return 'Muhammad Waseem Bahauddin Zakariya University (BZU), Multan mein BS Mathematics ke student hain (2024–2028), is waqt 5th semester mein hain. Un ke ahem subjects mein Statistics, Probability, Linear Algebra, Numerical Analysis aur Calculus shamil hain.';
-    if(has('sales','data project','pandas project','analysis project','dataset','chart','revenue'))return 'Muhammad ka Sales Data Analysis project aik clearly-labelled sample dataset par hai (667 orders, 2025). Ahem findings:\n• Total revenue PKR 4,581,126, average order value PKR 6,868\n• Best month: December 2025 (PKR 546,701)\n• Best category: Electronics (34.8%)\n• Best region: Punjab (46.5%)\nPython code (analysis.py), sample data (sales_sample.csv) aur charts Projects section mein mojood hain.';
-    if(has('excel','dashboard','xlsx','workbook','spreadsheet'))return 'Excel Sales Dashboard bhi mojood hai — Dashboard sheet mein live KPI formulas, category/region/month ki summary tables aur do Excel charts hain. Projects section se sales-dashboard.xlsx download kar sakte hain.';
-    if(has('sql quer','queries','hotel-queries','join','group by','subquer'))return 'Hotel SQL project mein hotel-queries.sql file hai: schema (tables, keys, relationships) aur 10 queries — revenue by room type, occupancy, top guests, available rooms aur subqueries. Projects section mein link mojood hai.';
-    if(has('blog','notes','article','likha','post'))return 'Website ke Notes section mein teen short articles hain: statistics data analysis mein kyun ahem hai, SQL JOINs asaan alfaaz mein, aur Pandas se data saaf karna. Upar menu mein Notes par click karein.';
-    if(has('certificate','certification','course','seekh','learning','power bi seekh'))return 'Muhammad is waqt Power BI, Machine Learning fundamentals aur Data Analytics practice seekh rahe hain. Website par koi aisa certificate claim nahi kiya gaya jo haasil na ho — tafseel Learning section mein hai.';
-    if(has('analytics','visitor','traffic','kitne log'))return 'Website par Vercel Web Analytics ka script laga diya gaya hai. Vercel dashboard mein Analytics enable karne ke baad visitors ki tadaad wahan nazar aayegi.';
-    if(has('domain','website kis','kis ne banayi','vercel'))return 'Ye portfolio website Vercel par live hai: muhammad-waseem-psi.vercel.app. Is mein Muhammad ke projects, skills, résumé aur main — Wasii AI — shamil hoon.';
-    if(has('voice','awaaz','mic','bol kar'))return 'Aap neeche mic 🎤 button daba kar awaaz se bhi sawal pooch sakte hain, agar aap ka browser voice input support karta ho.';
-    if(has('skill','hunar','python','sql','excel','power bi','pandas','database','mysql','machine learning','ml','technology','tools','aata hai','ata hai'))return 'Muhammad ki ahem skills ye hain:\n• Python (Pandas, NumPy, Matplotlib)\n• SQL, MySQL aur PostgreSQL — database design, joins, normalization\n• Excel aur Power BI (basic)\n• HTML, CSS aur foundational JavaScript\n• Machine Learning ke fundamentals\n• Mathematics, statistics aur problem solving';
-    if(has('project','hotel','algebra','kaam kiya','portfolio work'))return 'Muhammad ke projects:\n1) Hotel Management System — MySQL database project rooms, guests, bookings, billing aur staff roles ke saath, live demo website par mojood hai.\n2) Algebra Project — abstract algebra concepts ko interactive web format mein pesh karne ka academic project.\n3) Sales Data Analysis (Python/Pandas, sample dataset, charts aur findings ke saath).\n4) Hotel SQL Queries file.\n5) Excel Sales Dashboard download ke liye mojood hai.';
-    if(has('contact','rabta','email','number','phone','whatsapp','call','message'))return 'Muhammad se rabta is tarah kar sakte hain:\nEmail: masoomzada09@gmail.com\nPhone / WhatsApp: +92 329 8487207\nGitHub: github.com/masoomzada\nLinkedIn website ke Contact section mein diya gaya hai.';
-    if(has('internship','job','nokri','naukri','hire','available','availability','opportunity'))return 'Ji haan, Muhammad internships aur entry-level Data Analyst / Python roles ke liye available hain, aur chhote data ya database projects bhi le sakte hain. Rabta: masoomzada09@gmail.com · WhatsApp +92 329 8487207';
-    if(has('service','madad','help','freelance','data analysis','dashboard'))return 'Muhammad in cheezon mein madad kar sakte hain: Data Analysis, Python Development, SQL & Database Management, Excel Data Management, simple Web Development aur Mathematics Support.';
-    if(has('cv','resume','résumé'))return 'Muhammad ka résumé website par mojood hai — upar "Download Résumé" button par click karke download kar sakte hain.';
-    if(has('kahan','location','sheher','city','multan','rehta','based'))return 'Muhammad Waseem Multan, Pakistan mein rehte hain aur BZU Multan mein parhte hain.';
-    if(has('goal','maqsad','future','banna','dream','career'))return 'Muhammad ka goal aik skilled Data Analyst aur Python Developer banna hai, Machine Learning mein maharat haasil karna aur data se asal masail hal karna hai.';
+    if(has('salam','hello','hi','hey','assalam'))return 'Hello! I am Wasii AI. You can ask me anything about Muhammad Waseem — his education, skills, projects or contact details.';
+    if(has('education','taleem','parhai','university','degree','semester','bzu','student','study','college'))return 'Muhammad Waseem is a BS Mathematics student at Bahauddin Zakariya University (BZU), Multan (2024–2028), currently in his 5th semester. His key subjects include Statistics, Probability, Linear Algebra, Numerical Analysis and Calculus.';
+    if(has('sales','data project','pandas project','analysis project','dataset','chart','revenue'))return 'Muhammad\'s Sales Data Analysis project uses a clearly labelled sample dataset (667 orders, 2025). Key findings:\n• Total revenue PKR 4,581,126, average order value PKR 6,868\n• Best month: December 2025 (PKR 546,701)\n• Best category: Electronics (34.8%)\n• Best region: Punjab (46.5%)\nThe Python code (analysis.py), sample data (sales_sample.csv) and charts are in the Projects section.';
+    if(has('excel','dashboard','xlsx','workbook','spreadsheet'))return 'There is also an Excel Sales Dashboard — the Dashboard sheet has live KPI formulas, summary tables by category, region and month, and two Excel charts. You can download sales-dashboard.xlsx from the Projects section.';
+    if(has('sql quer','queries','hotel-queries','join','group by','subquer'))return 'The Hotel SQL project includes the hotel-queries.sql file: the schema (tables, keys, relationships) and 10 queries — revenue by room type, occupancy, top guests, available rooms and subqueries. The link is in the Projects section.';
+    if(has('blog','notes','article','likha','post'))return 'The Notes section has three short articles: why statistics matters in data analysis, SQL JOINs in simple words, and cleaning data with Pandas. Click Notes in the menu above.';
+    if(has('certificate','certification','course','seekh','learning','power bi seekh'))return 'Muhammad is currently learning Power BI, machine learning fundamentals and data analytics practice. No certificate is claimed on this website that he has not earned — see the Learning section for details.';
+    if(has('analytics','visitor','traffic','kitne log'))return 'This website uses Vercel Web Analytics, so visitor numbers are recorded in the Vercel dashboard.';
+    if(has('domain','website kis','kis ne banayi','vercel'))return 'This portfolio website is live on Vercel: muhammad-waseem-psi.vercel.app. It includes Muhammad\'s projects, skills, résumé and me — Wasii AI.';
+    if(has('voice','awaaz','mic','bol kar'))return 'You can also ask by voice — tap the 🎤 mic button below, if your browser supports voice input.';
+    if(has('skill','hunar','python','sql','excel','power bi','pandas','database','mysql','machine learning','ml','technology','tools','aata hai','ata hai'))return 'Muhammad\'s key skills are:\n• Python (Pandas, NumPy, Matplotlib)\n• SQL, MySQL and PostgreSQL — database design, joins, normalization\n• Excel and Power BI (basic)\n• HTML, CSS and foundational JavaScript\n• Machine learning fundamentals\n• Mathematics, statistics and problem solving';
+    if(has('project','hotel','algebra','kaam kiya','portfolio work'))return 'Muhammad\'s projects:\n1) Hotel Management System — a MySQL database project covering rooms, guests, bookings, billing and staff roles, with a live demo on this website.\n2) Algebra Project — an academic project presenting abstract algebra concepts in an interactive web format.\n3) Sales Data Analysis (Python/Pandas, sample dataset, charts and findings).\n4) Hotel SQL Queries file.\n5) Excel Sales Dashboard, available to download.';
+    if(has('contact','rabta','email','number','phone','whatsapp','call','message'))return 'You can contact Muhammad here:\nEmail: masoomzada09@gmail.com\nPhone / WhatsApp: +92 329 8487207\nGitHub: github.com/masoomzada\nLinkedIn is linked in the Contact section.';
+    if(has('internship','job','nokri','naukri','hire','available','availability','opportunity'))return 'Yes — Muhammad is available for internships and entry-level Data Analyst / Python roles, and can also take on small data or database projects. Contact: masoomzada09@gmail.com · WhatsApp +92 329 8487207';
+    if(has('service','madad','help','freelance','data analysis','dashboard'))return 'Muhammad can help with: Data Analysis, Python Development, SQL & Database Management, Excel Data Management, simple Web Development and Mathematics Support.';
+    if(has('cv','resume','résumé'))return 'Muhammad\'s résumé is on this website — click the "Download Résumé" button above to download it.';
+    if(has('kahan','location','sheher','city','multan','rehta','based'))return 'Muhammad Waseem lives in Multan, Pakistan and studies at BZU Multan.';
+    if(has('goal','maqsad','future','banna','dream','career'))return 'Muhammad\'s goal is to become a skilled Data Analyst and Python Developer, build expertise in machine learning, and solve real problems with data.';
     if(has('github','linkedin','social','profile'))return 'GitHub: github.com/masoomzada\nLinkedIn: linkedin.com/in/muhammad-waseem-63798a354';
-    if(has('kon','kaun','who','waseem','muhammad','about','baare','bare mein'))return 'Muhammad Waseem Multan se taalluq rakhne wale BS Mathematics student hain (BZU, 5th semester) aur aspiring Data Analyst & Python Developer hain. Wo Python, SQL, Excel aur Power BI ke saath data aur databases par kaam karte hain.';
-    if(has('shukriya','thank','thanks','acha','good','nice'))return 'Bohat shukriya! Agar Muhammad ke baare mein aur kuch poochna ho to main hazir hoon.';
-    return 'Is sawal ka jawab mujhe website par nahi mila. Aap Muhammad ki education, skills, projects, services ya contact ke baare mein pooch sakte hain — ya seedha rabta kar lein: masoomzada09@gmail.com · WhatsApp +92 329 8487207';
+    if(has('kon','kaun','who','waseem','muhammad','about','baare','bare mein'))return 'Muhammad Waseem is a BS Mathematics student from Multan (BZU, 5th semester) and an aspiring Data Analyst & Python Developer. He works with Python, SQL, Excel and Power BI on data and databases.';
+    if(has('shukriya','thank','thanks','acha','good','nice'))return 'You are welcome! If you would like to know anything else about Muhammad, just ask.';
+    return 'I could not find the answer to that on this website. You can ask about Muhammad\'s education, skills, projects, services or contact details — or reach him directly: masoomzada09@gmail.com · WhatsApp +92 329 8487207';
   }
   function ask(text){
     if(!text.trim())return;
     add(text,'user');
-    var typing=add('Wasii AI likh raha hai...','bot');
+    var typing=add('Wasii AI is typing...','bot');
     setTimeout(function(){typing.textContent=answer(text);msgs.scrollTop=msgs.scrollHeight;},550);
   }
   btn.addEventListener('click',function(){
     var open=panel.classList.toggle('open');
     btn.setAttribute('aria-expanded',open?'true':'false');
-    if(open&&!greeted){greeted=true;add('Assalam o alaikum! Main Wasii AI hoon 🤖\nMuhammad Waseem ke baare mein kuch bhi poochein — education, skills, projects ya contact.','bot');}
+    if(open&&!greeted){greeted=true;add('Hello! I am Wasii AI 🤖\nAsk me anything about Muhammad Waseem — education, skills, projects or contact details.','bot');}
     if(open)input.focus();
   });
   closeBtn.addEventListener('click',function(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');});
@@ -623,15 +626,15 @@
   var mic=document.getElementById('waseemAiMic');
   var SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
   var listening=false, triedFallback=false;
-  function micOff(){listening=false;mic.classList.remove('listening');mic.textContent='🎤';input.placeholder='Apna sawal likhein...';}
+  function micOff(){listening=false;mic.classList.remove('listening');mic.textContent='🎤';input.placeholder='Type your question...';}
   if(!SpeechRec){
     mic.addEventListener('click',function(){
-      add('Maazrat, is browser mein awaaz se sawal poochne ki sahulat nahi hai. Baraye meharbani website ko Chrome browser mein kholein, ya sawal likh kar pooch lein.','bot');
+      add('Sorry, voice questions are not supported in this browser. Please open this website in Chrome, or type your question instead.','bot');
     });
   } else {
     var rec=new SpeechRec();
     rec.lang='ur-PK';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
-    rec.onstart=function(){listening=true;mic.classList.add('listening');mic.textContent='⏹️';input.placeholder='Sun raha hoon... boliye 🎤';};
+    rec.onstart=function(){listening=true;mic.classList.add('listening');mic.textContent='⏹️';input.placeholder='Listening... please speak 🎤';};
     rec.onresult=function(e){
       var finalText='', interimText='';
       for(var i=e.resultIndex;i<e.results.length;i++){
@@ -646,28 +649,28 @@
       micOff();
       if((e.error==='language-not-supported'||e.error==='network')&&!triedFallback){
         triedFallback=true;rec.lang='en-US';
-        add('Urdu awaaz is browser mein kaam nahi kar rahi, English mein try kar raha hoon — dobara mic dabaa kar boliye.','bot');
+        add('Urdu voice input is not working in this browser, so I have switched to English — tap the mic again and speak.','bot');
         return;
       }
       if(e.error==='not-allowed'||e.error==='service-not-allowed'){
-        add('Microphone ki ijazat nahi mili. Browser ki settings mein is website ko microphone ki ijazat dein, phir dobara mic dabayein.','bot');
+        add('Microphone permission was not granted. Please allow microphone access for this website in your browser settings, then tap the mic again.','bot');
       }else if(e.error==='no-speech'){
-        add('Awaaz sunayi nahi di. Mic dabaa kar thoda qareeb se aur saaf boliye.','bot');
+        add('I could not hear anything. Tap the mic and speak a little closer and more clearly.','bot');
       }else if(e.error==='audio-capture'){
-        add('Microphone nahi mila. Check karein ke phone ka mic theek hai aur koi aur app use nahi kar rahi.','bot');
+        add('No microphone was found. Please check that your phone microphone works and no other app is using it.','bot');
       }else if(e.error!=='aborted'){
-        add('Awaaz se sawal kaam nahi kar raha ('+e.error+'). Website ko Chrome browser mein khol kar try karein, ya sawal likh kar pooch lein.','bot');
+        add('Voice input is not working ('+e.error+'). Please try opening this website in Chrome, or type your question instead.','bot');
       }
     };
     mic.addEventListener('click',function(){
       if(listening){try{rec.stop();}catch(e){}micOff();return;}
-      function startRec(){try{rec.start();}catch(e){micOff();add('Awaaz shuru nahi ho saki, aik lamha ruk kar dobara mic dabayein.','bot');}}
+      function startRec(){try{rec.start();}catch(e){micOff();add('Voice input could not start. Please wait a moment and tap the mic again.','bot');}}
       if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
         navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
           stream.getTracks().forEach(function(t){t.stop();});
           startRec();
         }).catch(function(){
-          add('Microphone ki ijazat nahi mili. Browser ki settings mein is website ko microphone ki ijazat dein, phir dobara mic dabayein.','bot');
+          add('Microphone permission was not granted. Please allow microphone access for this website in your browser settings, then tap the mic again.','bot');
         });
       }else{startRec();}
     });
@@ -689,7 +692,7 @@
       var wrap=sec.querySelector('.wrap');
       if(wrap&&!wrap.querySelector('.back-dash')){
         var a=document.createElement('a');
-        a.className='back-dash';a.href='#home';a.textContent='← Dashboard par wapas';
+        a.className='back-dash';a.href='#home';a.textContent='← Back to Dashboard';
         wrap.insertBefore(a,wrap.firstChild);
       }
     }
