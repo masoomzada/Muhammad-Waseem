@@ -1,0 +1,78 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 4513 >>
+stream
+BT /F2 24 Tf 0.03 0.1 0.22 rg 50 790.0 Td (Muhammad Waseem) Tj ET
+BT /F2 12 Tf 0.1 0.3 0.65 rg 50 762.0 Td (BS Mathematics Student | Aspiring Data Analyst & Python Developer) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 742.0 Td (Multan, Pakistan  |  +92 329 8487207  |  masoomzada09@gmail.com) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 727.0 Td (GitHub: github.com/masoomzada  |  LinkedIn: linkedin.com/in/muhammad-waseem-63798a354) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 712.0 Td (Portfolio: muhammad-waseem-psi.vercel.app) Tj ET
+BT /F2 12 Tf 0.1 0.3 0.65 rg 50 688.0 Td (SUMMARY) Tj ET
+0.1 0.3 0.65 RG 1.2 w 50 683.0 m 545 683.0 l S
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 668.0 Td (BS Mathematics student at Bahauddin Zakariya University \(BZU\), Multan, with a strong base in) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 653.5 Td (statistics, probability and linear algebra. Building practical skills in Python, SQL, Excel and) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 639.0 Td (Power BI through academic projects, and looking for internship and entry-level data analyst /) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 624.5 Td (Python roles.) Tj ET
+BT /F2 12 Tf 0.1 0.3 0.65 rg 50 602.0 Td (EDUCATION) Tj ET
+0.1 0.3 0.65 RG 1.2 w 50 597.0 m 545 597.0 l S
+BT /F2 10.5 Tf 0.08 0.12 0.2 rg 50 582.0 Td (Bachelor of Science in Mathematics - Bahauddin Zakariya University \(BZU\), Multan) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 567.0 Td (2024-2028  |  Currently in 5th semester) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 552.0 Td (Relevant coursework: Statistics, Probability, Linear Algebra, Numerical Analysis, Calculus, Real) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 537.5 Td (Analysis, Differential Equations, Topology.) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 523.0 Td (Technical learning: Python, Data Structures & Algorithms, DBMS, SQL, Data Analytics, Machine) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 508.5 Td (Learning fundamentals.) Tj ET
+BT /F2 12 Tf 0.1 0.3 0.65 rg 50 486.0 Td (SKILLS) Tj ET
+0.1 0.3 0.65 RG 1.2 w 50 481.0 m 545 481.0 l S
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 466.0 Td (Python \(Intermediate\): Pandas, NumPy, Matplotlib for data cleaning, analysis and charts.) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 451.5 Td (SQL / Databases: MySQL and PostgreSQL; ERD, keys, normalization, joins, GROUP BY, subqueries.) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 437.0 Td (Excel & Power BI: Formulas, sorting, filtering, charts, PivotTables; Power BI at a basic level.) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 422.5 Td (Machine Learning: Fundamentals - linear/logistic regression, gradient descent \(currently) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 408.0 Td (learning\).) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 393.5 Td (Web: HTML, CSS, foundational JavaScript; responsive page structure and styling.) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 379.0 Td (Academic: Statistics & probability, linear algebra, Maple, analytical problem solving.) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 364.5 Td (Professional: Analytical thinking, presentation and communication, teamwork, attention to) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 350.0 Td (detail.) Tj ET
+BT /F2 12 Tf 0.1 0.3 0.65 rg 50 327.5 Td (PROJECTS) Tj ET
+0.1 0.3 0.65 RG 1.2 w 50 322.5 m 545 322.5 l S
+BT /F2 10.5 Tf 0.08 0.12 0.2 rg 50 307.5 Td (Hotel Management System \(MySQL / DBMS\)) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 292.5 Td (Database project for hotel operations with a working web app covering rooms, guests, bookings,) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 278.0 Td (billing, services, staff roles and shifts. Designed the schema and relationships between tables.) Tj ET
+BT /F2 10.5 Tf 0.08 0.12 0.2 rg 50 263.5 Td (Algebra Project \(HTML / CSS / JavaScript\)) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 248.5 Td (Academic project presenting abstract algebra concepts in a structured, interactive web format.) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 234.0 Td (Data projects in progress: Python/Pandas exploratory analysis, SQL analysis, and an Excel/Power) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 219.5 Td (BI dashboard.) Tj ET
+BT /F2 12 Tf 0.1 0.3 0.65 rg 50 197.0 Td (GOAL & AVAILABILITY) Tj ET
+0.1 0.3 0.65 RG 1.2 w 50 192.0 m 545 192.0 l S
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 177.0 Td (To start as a Data Analyst / Python Developer, keep building real projects with real datasets,) Tj ET
+BT /F1 10.5 Tf 0.08 0.12 0.2 rg 50 162.5 Td (and grow into machine learning work. Available for internships and entry-level data roles.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000004816 00000 n 
+0000004886 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4961
+%%EOF
