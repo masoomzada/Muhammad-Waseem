@@ -387,5 +387,88 @@
     }
   });
 </script>
+<!-- WASEEM AI CHATBOT -->
+<style>
+  #waseemAiBtn{position:fixed;right:18px;bottom:18px;z-index:999;background:#2563eb;color:#fff;border:none;border-radius:999px;padding:.85rem 1.25rem;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  #waseemAiBtn:hover{background:#1d4ed8}
+  #waseemAiPanel{position:fixed;right:18px;bottom:82px;z-index:999;width:min(370px,calc(100vw - 36px));height:min(540px,calc(100vh - 120px));background:#0b1e38;border:1px solid rgba(255,255,255,.18);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);display:none;flex-direction:column;overflow:hidden}
+  #waseemAiPanel.open{display:flex}
+  .wai-head{background:#2563eb;color:#fff;padding:.9rem 1.1rem;display:flex;justify-content:space-between;align-items:center}
+  .wai-head b{font-size:1.05rem}
+  .wai-head small{display:block;opacity:.9}
+  #waseemAiClose{background:transparent;border:none;color:#fff;font-size:1.3rem;cursor:pointer;line-height:1}
+  #waseemAiMsgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+  .wai-msg{max-width:86%;padding:.65rem .85rem;border-radius:16px;line-height:1.45;font-size:.95rem;white-space:pre-line}
+  .wai-bot{background:#102a4f;color:#f2f6fc;align-self:flex-start;border-bottom-left-radius:4px}
+  .wai-user{background:#2563eb;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .wai-chips{display:flex;flex-wrap:wrap;gap:.45rem;padding:0 1rem .7rem}
+  .wai-chip{background:transparent;color:#5eead4;border:1px solid #5eead4;border-radius:999px;padding:.35rem .75rem;cursor:pointer;font-weight:700;font-size:.85rem}
+  .wai-chip:hover{background:rgba(94,234,212,.12)}
+  .wai-form{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid rgba(255,255,255,.14)}
+  #waseemAiInput{flex:1;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:#071426;color:#fff;padding:.65rem .95rem;font-size:.95rem}
+  .wai-send{background:#2563eb;color:#fff;border:none;border-radius:999px;padding:.65rem 1.05rem;font-weight:800;cursor:pointer}
+</style>
+<button id="waseemAiBtn" aria-haspopup="dialog" aria-expanded="false">💬 Waseem AI</button>
+<div id="waseemAiPanel" role="dialog" aria-label="Waseem AI chat">
+  <div class="wai-head">
+    <div><b>Waseem AI</b><small>Muhammad Waseem ke baare mein kuch bhi poochein</small></div>
+    <button id="waseemAiClose" aria-label="Close chat">×</button>
+  </div>
+  <div id="waseemAiMsgs" aria-live="polite"></div>
+  <div class="wai-chips">
+    <button class="wai-chip" type="button">Skills kya hain?</button>
+    <button class="wai-chip" type="button">Projects batao</button>
+    <button class="wai-chip" type="button">Education?</button>
+    <button class="wai-chip" type="button">Contact kaise karoon?</button>
+    <button class="wai-chip" type="button">Internship ke liye available hai?</button>
+  </div>
+  <form class="wai-form" id="waseemAiForm">
+    <input id="waseemAiInput" type="text" placeholder="Apna sawal likhein..." autocomplete="off" aria-label="Apna sawal likhein">
+    <button class="wai-send" type="submit">Bhejein</button>
+  </form>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('waseemAiBtn'),panel=document.getElementById('waseemAiPanel'),
+      closeBtn=document.getElementById('waseemAiClose'),msgs=document.getElementById('waseemAiMsgs'),
+      form=document.getElementById('waseemAiForm'),input=document.getElementById('waseemAiInput'),greeted=false;
+  function add(text,who){var d=document.createElement('div');d.className='wai-msg '+(who==='user'?'wai-user':'wai-bot');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+  function answer(q){
+    q=q.toLowerCase();
+    function has(){for(var i=0;i<arguments.length;i++){if(q.indexOf(arguments[i])!==-1)return true;}return false;}
+    if(has('salam','hello','hi','hey','assalam'))return 'Wa alaikum assalam! Main Waseem AI hoon. Aap Muhammad Waseem ki education, skills, projects ya contact ke baare mein kuch bhi pooch sakte hain.';
+    if(has('cgpa','gpa','marks','grade'))return 'CGPA website par likha nahi hai. Is ke liye aap Muhammad se email ya WhatsApp par rabta kar sakte hain: masoomzada09@gmail.com · +92 329 8487207';
+    if(has('education','taleem','parhai','university','degree','semester','bzu','student','study','college'))return 'Muhammad Waseem Bahauddin Zakariya University (BZU), Multan mein BS Mathematics ke student hain (2024–2028), is waqt 5th semester mein hain. Un ke ahem subjects mein Statistics, Probability, Linear Algebra, Numerical Analysis aur Calculus shamil hain.';
+    if(has('skill','hunar','python','sql','excel','power bi','pandas','database','mysql','machine learning','ml','technology','tools','aata hai','ata hai'))return 'Muhammad ki ahem skills ye hain:\n• Python (Pandas, NumPy, Matplotlib)\n• SQL, MySQL aur PostgreSQL — database design, joins, normalization\n• Excel aur Power BI (basic)\n• HTML, CSS aur foundational JavaScript\n• Machine Learning ke fundamentals\n• Mathematics, statistics aur problem solving';
+    if(has('project','hotel','algebra','kaam kiya','portfolio work'))return 'Muhammad ke projects:\n1) Hotel Management System — MySQL database project rooms, guests, bookings, billing aur staff roles ke saath, live demo website par mojood hai.\n2) Algebra Project — abstract algebra concepts ko interactive web format mein pesh karne ka academic project.\nIs ke ilawa Python/Pandas, SQL aur Power BI ke data projects par kaam jaari hai.';
+    if(has('contact','rabta','email','number','phone','whatsapp','call','message'))return 'Muhammad se rabta is tarah kar sakte hain:\nEmail: masoomzada09@gmail.com\nPhone / WhatsApp: +92 329 8487207\nGitHub: github.com/masoomzada\nLinkedIn website ke Contact section mein diya gaya hai.';
+    if(has('internship','job','nokri','naukri','hire','available','availability','opportunity'))return 'Ji haan, Muhammad internships aur entry-level Data Analyst / Python roles ke liye available hain, aur chhote data ya database projects bhi le sakte hain. Rabta: masoomzada09@gmail.com · WhatsApp +92 329 8487207';
+    if(has('service','madad','help','freelance','data analysis','dashboard'))return 'Muhammad in cheezon mein madad kar sakte hain: Data Analysis, Python Development, SQL & Database Management, Excel Data Management, simple Web Development aur Mathematics Support.';
+    if(has('cv','resume','résumé'))return 'Muhammad ka résumé website par mojood hai — upar "Download Résumé" button par click karke download kar sakte hain.';
+    if(has('kahan','location','sheher','city','multan','rehta','based'))return 'Muhammad Waseem Multan, Pakistan mein rehte hain aur BZU Multan mein parhte hain.';
+    if(has('goal','maqsad','future','banna','dream','career'))return 'Muhammad ka goal aik skilled Data Analyst aur Python Developer banna hai, Machine Learning mein maharat haasil karna aur data se asal masail hal karna hai.';
+    if(has('github','linkedin','social','profile'))return 'GitHub: github.com/masoomzada\nLinkedIn: linkedin.com/in/muhammad-waseem-63798a354';
+    if(has('kon','kaun','who','waseem','muhammad','about','baare','bare mein'))return 'Muhammad Waseem Multan se taalluq rakhne wale BS Mathematics student hain (BZU, 5th semester) aur aspiring Data Analyst & Python Developer hain. Wo Python, SQL, Excel aur Power BI ke saath data aur databases par kaam karte hain.';
+    if(has('shukriya','thank','thanks','acha','good','nice'))return 'Bohat shukriya! Agar Muhammad ke baare mein aur kuch poochna ho to main hazir hoon.';
+    return 'Is sawal ka jawab mujhe website par nahi mila. Aap Muhammad ki education, skills, projects, services ya contact ke baare mein pooch sakte hain — ya seedha rabta kar lein: masoomzada09@gmail.com · WhatsApp +92 329 8487207';
+  }
+  function ask(text){
+    if(!text.trim())return;
+    add(text,'user');
+    var typing=add('Waseem AI likh raha hai...','bot');
+    setTimeout(function(){typing.textContent=answer(text);msgs.scrollTop=msgs.scrollHeight;},550);
+  }
+  btn.addEventListener('click',function(){
+    var open=panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    if(open&&!greeted){greeted=true;add('Assalam o alaikum! Main Waseem AI hoon 🤖\nMuhammad Waseem ke baare mein kuch bhi poochein — education, skills, projects ya contact.','bot');}
+    if(open)input.focus();
+  });
+  closeBtn.addEventListener('click',function(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');});
+  form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);input.value='';});
+  var chips=document.querySelectorAll('.wai-chip');
+  for(var i=0;i<chips.length;i++){chips[i].addEventListener('click',function(){ask(this.textContent);});}
+})();
+</script>
 </body>
 </html>
