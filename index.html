@@ -584,7 +584,7 @@
   function answer(q){
     q=q.toLowerCase();
     function has(){for(var i=0;i<arguments.length;i++){if(q.indexOf(arguments[i])!==-1)return true;}return false;}
-    if(has('salam','hello','hi','hey','assalam'))return 'Hello! I am Wasii AI. You can ask me anything about Muhammad Waseem — his education, skills, projects or contact details.';
+    if(/\b(salam|hello|hi|hey|assalam)\b/.test(q))return 'Hello! I am Wasii AI. You can ask me anything about Muhammad Waseem — his education, skills, projects or contact details.';
     if(has('education','taleem','parhai','university','degree','semester','bzu','student','study','college'))return 'Muhammad Waseem is a BS Mathematics student at Bahauddin Zakariya University (BZU), Multan (2024–2028), currently in his 5th semester. His key subjects include Statistics, Probability, Linear Algebra, Numerical Analysis and Calculus.';
     if(has('sales','data project','pandas project','analysis project','dataset','chart','revenue'))return 'Muhammad\'s Sales Data Analysis project uses a clearly labelled sample dataset (667 orders, 2025). Key findings:\n• Total revenue PKR 4,581,126, average order value PKR 6,868\n• Best month: December 2025 (PKR 546,701)\n• Best category: Electronics (34.8%)\n• Best region: Punjab (46.5%)\nThe Python code (analysis.py), sample data (sales_sample.csv) and charts are in the Projects section.';
     if(has('excel','dashboard','xlsx','workbook','spreadsheet'))return 'There is also an Excel Sales Dashboard — the Dashboard sheet has live KPI formulas, summary tables by category, region and month, and two Excel charts. You can download sales-dashboard.xlsx from the Projects section.';
