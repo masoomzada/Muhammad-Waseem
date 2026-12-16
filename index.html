@@ -576,13 +576,55 @@
   for(var i=0;i<chips.length;i++){chips[i].addEventListener('click',function(){ask(this.textContent);});}
   var mic=document.getElementById('waseemAiMic');
   var SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SpeechRec){mic.style.display='none';}
-  else{
-    var rec=new SpeechRec();rec.lang='ur-PK';rec.interimResults=false;
-    rec.onresult=function(e){var t=e.results[0][0].transcript;input.value=t;ask(t);input.value='';};
-    rec.onend=function(){mic.classList.remove('listening');};
-    rec.onerror=function(){mic.classList.remove('listening');add('Awaaz samajh nahi aayi, baraye meharbani likh kar pooch lein.','bot');};
-    mic.addEventListener('click',function(){mic.classList.add('listening');try{rec.start();}catch(e){mic.classList.remove('listening');}});
+  var listening=false, triedFallback=false;
+  function micOff(){listening=false;mic.classList.remove('listening');mic.textContent='🎤';input.placeholder='Apna sawal likhein...';}
+  if(!SpeechRec){
+    mic.addEventListener('click',function(){
+      add('Maazrat, is browser mein awaaz se sawal poochne ki sahulat nahi hai. Baraye meharbani website ko Chrome browser mein kholein, ya sawal likh kar pooch lein.','bot');
+    });
+  } else {
+    var rec=new SpeechRec();
+    rec.lang='ur-PK';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+    rec.onstart=function(){listening=true;mic.classList.add('listening');mic.textContent='⏹️';input.placeholder='Sun raha hoon... boliye 🎤';};
+    rec.onresult=function(e){
+      var finalText='', interimText='';
+      for(var i=e.resultIndex;i<e.results.length;i++){
+        if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;
+        else interimText+=e.results[i][0].transcript;
+      }
+      if(interimText)input.value=interimText;
+      if(finalText.trim()){input.value='';micOff();ask(finalText.trim());}
+    };
+    rec.onend=function(){micOff();};
+    rec.onerror=function(e){
+      micOff();
+      if((e.error==='language-not-supported'||e.error==='network')&&!triedFallback){
+        triedFallback=true;rec.lang='en-US';
+        add('Urdu awaaz is browser mein kaam nahi kar rahi, English mein try kar raha hoon — dobara mic dabaa kar boliye.','bot');
+        return;
+      }
+      if(e.error==='not-allowed'||e.error==='service-not-allowed'){
+        add('Microphone ki ijazat nahi mili. Browser ki settings mein is website ko microphone ki ijazat dein, phir dobara mic dabayein.','bot');
+      }else if(e.error==='no-speech'){
+        add('Awaaz sunayi nahi di. Mic dabaa kar thoda qareeb se aur saaf boliye.','bot');
+      }else if(e.error==='audio-capture'){
+        add('Microphone nahi mila. Check karein ke phone ka mic theek hai aur koi aur app use nahi kar rahi.','bot');
+      }else if(e.error!=='aborted'){
+        add('Awaaz se sawal kaam nahi kar raha ('+e.error+'). Website ko Chrome browser mein khol kar try karein, ya sawal likh kar pooch lein.','bot');
+      }
+    };
+    mic.addEventListener('click',function(){
+      if(listening){try{rec.stop();}catch(e){}micOff();return;}
+      function startRec(){try{rec.start();}catch(e){micOff();add('Awaaz shuru nahi ho saki, aik lamha ruk kar dobara mic dabayein.','bot');}}
+      if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+        navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+          stream.getTracks().forEach(function(t){t.stop();});
+          startRec();
+        }).catch(function(){
+          add('Microphone ki ijazat nahi mili. Browser ki settings mein is website ko microphone ki ijazat dein, phir dobara mic dabayein.','bot');
+        });
+      }else{startRec();}
+    });
   }
 })();
 </script>
