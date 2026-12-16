@@ -13,6 +13,7 @@
 <meta property="og:url" content="https://muhammad-waseem-psi.vercel.app/">
 <meta property="og:image" content="portrait.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js-tabs');</script>
 <style>
   :root{
     --bg:#071426; --bg2:#0b1e38; --card:#0e2444; --card2:#102a4f;
@@ -112,6 +113,20 @@
     .nav-links.open{display:flex}
     section{padding:3rem 0}
   }
+
+  /* Dashboard / tabbed views: one section at a time */
+  .js-tabs .view{display:none}
+  .js-tabs .view.active{display:block}
+  .dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+  .dash-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.3rem;text-decoration:none;color:var(--text);display:block;transition:transform .15s ease,border-color .15s ease}
+  .dash-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .dash-icon{font-size:2rem;display:block;margin-bottom:.6rem}
+  .dash-card b{font-size:1.15rem;display:block;margin-bottom:.3rem}
+  .dash-card small{color:var(--muted);line-height:1.45;display:block}
+  .nav-links a.active{color:var(--accent)}
+  .back-dash{display:inline-block;margin-bottom:1.2rem;color:var(--accent);font-weight:800;text-decoration:none}
+  @media (max-width:900px){.dash-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:480px){.dash-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -122,6 +137,7 @@
     <a class="logo" href="#home">Muhammad <span>Waseem</span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Dashboard</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -137,7 +153,7 @@
 <main id="main">
 
   <!-- HERO -->
-  <section class="hero" id="home">
+  <section class="hero view" id="home" data-view="home">
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Portfolio</p>
@@ -163,12 +179,32 @@
     </div>
   </section>
 
-  <!-- ABOUT + EDUCATION (full-width two-column layout) -->
-  <section id="about">
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="view" data-view="home">
+    <div class="wrap">
+      <p class="eyebrow">Dashboard</p>
+      <h2>Jo dekhna hai, us par click karein</h2>
+      <p class="lead" style="margin-bottom:1.6rem">Har hissa alag khulega — About, Education, Skills, Projects aur baqi sab. Wapas aane ke liye upar Dashboard par click karein.</p>
+      <div class="dash-grid">
+        <a class="dash-card" href="#about"><span class="dash-icon">👤</span><b>About</b><small>Muhammad Waseem ke baare mein</small></a>
+        <a class="dash-card" href="#education"><span class="dash-icon">🎓</span><b>Education</b><small>BS Mathematics, BZU Multan</small></a>
+        <a class="dash-card" href="#skills"><span class="dash-icon">🛠️</span><b>Skills</b><small>Python, SQL, Excel, Power BI</small></a>
+        <a class="dash-card" href="#projects"><span class="dash-icon">📊</span><b>Projects</b><small>Data, database aur academic projects</small></a>
+        <a class="dash-card" href="#learning"><span class="dash-icon">📚</span><b>Learning</b><small>Jo seekh raha hoon</small></a>
+        <a class="dash-card" href="#notes"><span class="dash-icon">✍️</span><b>Notes</b><small>Data aur mathematics par notes</small></a>
+        <a class="dash-card" href="#services"><span class="dash-icon">🤝</span><b>Services</b><small>Main kis kaam mein madad kar sakta hoon</small></a>
+        <a class="dash-card" href="#contact"><span class="dash-icon">📩</span><b>Contact</b><small>Email, WhatsApp aur résumé</small></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="view" data-view="about">
     <div class="wrap">
       <p class="eyebrow">About</p>
       <h2>Mathematics first, data in practice</h2>
-      <div class="grid2">
+      <div>
         <article class="card">
           <h3>About me</h3>
           <p>I am a BS Mathematics student at Bahauddin Zakariya University (BZU), Multan. My degree has trained me to break problems into clear steps, check assumptions, and work carefully with numbers — the same habits good data analysis needs.</p>
@@ -179,7 +215,17 @@
             <li>Excel &amp; Power BI</li><li>Data Analytics</li><li>Problem Solving</li>
           </ul>
         </article>
-        <article class="card" id="education">
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="view" data-view="education">
+    <div class="wrap">
+      <p class="eyebrow">Education</p>
+      <h2>Academic background</h2>
+      <div>
+        <article class="card">
           <h3>Education</h3>
           <p><strong>Bachelor of Science in Mathematics</strong><br>
           Bahauddin Zakariya University (BZU), Multan, Pakistan<br>
@@ -199,7 +245,7 @@
   </section>
 
   <!-- SKILLS -->
-  <section id="skills">
+  <section id="skills" class="view" data-view="skills">
     <div class="wrap">
       <p class="eyebrow">Skills</p>
       <h2>What I bring</h2>
@@ -235,7 +281,7 @@
   </section>
 
   <!-- PROJECTS -->
-  <section id="projects">
+  <section id="projects" class="view" data-view="projects">
     <div class="wrap">
       <p class="eyebrow">Selected Work</p>
       <h2>Projects</h2>
@@ -320,7 +366,7 @@
   </section>
 
   <!-- CERTIFICATIONS & LEARNING (honest: no certificates claimed yet) -->
-  <section id="learning">
+  <section id="learning" class="view" data-view="learning">
     <div class="wrap">
       <p class="eyebrow">Certifications &amp; Learning</p>
       <h2>Currently learning</h2>
@@ -345,7 +391,7 @@
   </section>
 
   <!-- NOTES / BLOG -->
-  <section id="notes">
+  <section id="notes" class="view" data-view="notes">
     <div class="wrap">
       <p class="eyebrow">Notes</p>
       <h2>Short notes on data &amp; mathematics</h2>
@@ -372,7 +418,7 @@
   </section>
 
   <!-- SERVICES -->
-  <section id="services">
+  <section id="services" class="view" data-view="services">
     <div class="wrap">
       <p class="eyebrow">Services</p>
       <h2>How I can help</h2>
@@ -407,7 +453,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
+  <section id="contact" class="view" data-view="contact">
     <div class="wrap">
       <p class="eyebrow">Contact</p>
       <h2>Let’s talk</h2>
@@ -631,5 +677,39 @@
 <!-- Vercel Web Analytics: enable it in the Vercel dashboard
      (Project > Analytics > Enable) for visitor statistics to start recording. -->
 <script defer src="/_vercel/insights/script.js"></script>
+
+<script>
+(function(){
+  var views=document.querySelectorAll('.view');
+  var navLinks=document.querySelectorAll('.nav-links a');
+  var valid={home:1,about:1,education:1,skills:1,projects:1,learning:1,notes:1,services:1,contact:1};
+  // Add a back-to-dashboard link at the top of every non-home section
+  views.forEach(function(sec){
+    if(sec.getAttribute('data-view')!=='home'){
+      var wrap=sec.querySelector('.wrap');
+      if(wrap&&!wrap.querySelector('.back-dash')){
+        var a=document.createElement('a');
+        a.className='back-dash';a.href='#home';a.textContent='← Dashboard par wapas';
+        wrap.insertBefore(a,wrap.firstChild);
+      }
+    }
+  });
+  function show(){
+    var name=(location.hash||'#home').replace('#','');
+    if(!valid[name])name='home';
+    views.forEach(function(sec){
+      sec.classList.toggle('active',sec.getAttribute('data-view')===name);
+    });
+    navLinks.forEach(function(a){
+      var on=a.getAttribute('href')==='#'+name;
+      a.classList.toggle('active',on);
+      if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
 </body>
 </html>
