@@ -387,7 +387,7 @@
     }
   });
 </script>
-<!-- WASEEM AI CHATBOT -->
+<!-- WASII AI CHATBOT -->
 <style>
   #waseemAiBtn{position:fixed;right:18px;bottom:18px;z-index:999;background:#2563eb;color:#fff;border:none;border-radius:999px;padding:.85rem 1.25rem;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.45)}
   #waseemAiBtn:hover{background:#1d4ed8}
@@ -408,10 +408,10 @@
   #waseemAiInput{flex:1;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:#071426;color:#fff;padding:.65rem .95rem;font-size:.95rem}
   .wai-send{background:#2563eb;color:#fff;border:none;border-radius:999px;padding:.65rem 1.05rem;font-weight:800;cursor:pointer}
 </style>
-<button id="waseemAiBtn" aria-haspopup="dialog" aria-expanded="false">💬 Waseem AI</button>
-<div id="waseemAiPanel" role="dialog" aria-label="Waseem AI chat">
+<button id="waseemAiBtn" aria-haspopup="dialog" aria-expanded="false">💬 Wasii AI</button>
+<div id="waseemAiPanel" role="dialog" aria-label="Wasii AI chat">
   <div class="wai-head">
-    <div><b>Waseem AI</b><small>Muhammad Waseem ke baare mein kuch bhi poochein</small></div>
+    <div><b>Wasii AI</b><small>Muhammad Waseem ke baare mein kuch bhi poochein</small></div>
     <button id="waseemAiClose" aria-label="Close chat">×</button>
   </div>
   <div id="waseemAiMsgs" aria-live="polite"></div>
@@ -436,7 +436,7 @@
   function answer(q){
     q=q.toLowerCase();
     function has(){for(var i=0;i<arguments.length;i++){if(q.indexOf(arguments[i])!==-1)return true;}return false;}
-    if(has('salam','hello','hi','hey','assalam'))return 'Wa alaikum assalam! Main Waseem AI hoon. Aap Muhammad Waseem ki education, skills, projects ya contact ke baare mein kuch bhi pooch sakte hain.';
+    if(has('salam','hello','hi','hey','assalam'))return 'Wa alaikum assalam! Main Wasii AI hoon. Aap Muhammad Waseem ki education, skills, projects ya contact ke baare mein kuch bhi pooch sakte hain.';
     if(has('cgpa','gpa','marks','grade'))return 'CGPA website par likha nahi hai. Is ke liye aap Muhammad se email ya WhatsApp par rabta kar sakte hain: masoomzada09@gmail.com · +92 329 8487207';
     if(has('education','taleem','parhai','university','degree','semester','bzu','student','study','college'))return 'Muhammad Waseem Bahauddin Zakariya University (BZU), Multan mein BS Mathematics ke student hain (2024–2028), is waqt 5th semester mein hain. Un ke ahem subjects mein Statistics, Probability, Linear Algebra, Numerical Analysis aur Calculus shamil hain.';
     if(has('skill','hunar','python','sql','excel','power bi','pandas','database','mysql','machine learning','ml','technology','tools','aata hai','ata hai'))return 'Muhammad ki ahem skills ye hain:\n• Python (Pandas, NumPy, Matplotlib)\n• SQL, MySQL aur PostgreSQL — database design, joins, normalization\n• Excel aur Power BI (basic)\n• HTML, CSS aur foundational JavaScript\n• Machine Learning ke fundamentals\n• Mathematics, statistics aur problem solving';
@@ -455,13 +455,13 @@
   function ask(text){
     if(!text.trim())return;
     add(text,'user');
-    var typing=add('Waseem AI likh raha hai...','bot');
+    var typing=add('Wasii AI likh raha hai...','bot');
     setTimeout(function(){typing.textContent=answer(text);msgs.scrollTop=msgs.scrollHeight;},550);
   }
   btn.addEventListener('click',function(){
     var open=panel.classList.toggle('open');
     btn.setAttribute('aria-expanded',open?'true':'false');
-    if(open&&!greeted){greeted=true;add('Assalam o alaikum! Main Waseem AI hoon 🤖\nMuhammad Waseem ke baare mein kuch bhi poochein — education, skills, projects ya contact.','bot');}
+    if(open&&!greeted){greeted=true;add('Assalam o alaikum! Main Wasii AI hoon 🤖\nMuhammad Waseem ke baare mein kuch bhi poochein — education, skills, projects ya contact.','bot');}
     if(open)input.focus();
   });
   closeBtn.addEventListener('click',function(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');});
