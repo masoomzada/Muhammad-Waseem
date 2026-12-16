@@ -1,0 +1,668 @@
+order_id,date,region,category,product,units,unit_price_pkr,revenue_pkr
+1001,2025-01-02,Sindh,Grocery,Organic Honey 500g,2,1497,2994
+1002,2025-01-02,Punjab,Electronics,Power Bank,1,3883,3883
+1003,2025-01-02,Sindh,Fashion,Denim Jacket,1,6772,6772
+1004,2025-01-04,Islamabad,Grocery,Olive Oil 1L,1,2188,2188
+1005,2025-01-04,Punjab,Electronics,Wireless Earbuds,1,4275,4275
+1006,2025-01-05,Sindh,Electronics,Wireless Earbuds,3,4229,12687
+1007,2025-01-05,Khyber Pakhtunkhwa,Sports,Dumbbell Pair,1,5693,5693
+1008,2025-01-06,Khyber Pakhtunkhwa,Fashion,Cotton Kurta,1,3192,3192
+1009,2025-01-06,Punjab,Electronics,Wireless Earbuds,1,4644,4644
+1010,2025-01-07,Punjab,Grocery,Organic Honey 500g,1,1426,1426
+1011,2025-01-08,Sindh,Electronics,Smart Watch,2,8595,17190
+1012,2025-01-08,Punjab,Home & Living,Bed Sheet Set,1,4358,4358
+1013,2025-01-11,Punjab,Electronics,Bluetooth Speaker,1,6106,6106
+1014,2025-01-12,Khyber Pakhtunkhwa,Home & Living,Bed Sheet Set,2,4157,8314
+1015,2025-01-13,Punjab,Electronics,Bluetooth Speaker,1,6272,6272
+1016,2025-01-13,Punjab,Home & Living,Kitchen Organizer,1,2029,2029
+1017,2025-01-14,Punjab,Home & Living,Bed Sheet Set,2,3951,7902
+1018,2025-01-14,Punjab,Electronics,Bluetooth Speaker,1,6010,6010
+1019,2025-01-14,Punjab,Electronics,Power Bank,1,3699,3699
+1020,2025-01-15,Sindh,Sports,Cricket Bat,2,8881,17762
+1021,2025-01-15,Punjab,Home & Living,Kitchen Organizer,4,2140,8560
+1022,2025-01-15,Punjab,Home & Living,Wall Clock,1,2492,2492
+1023,2025-01-17,Balochistan,Grocery,Olive Oil 1L,2,2268,4536
+1024,2025-01-17,Balochistan,Fashion,Sneakers,3,7636,22908
+1025,2025-01-18,Punjab,Fashion,Cotton Kurta,1,2957,2957
+1026,2025-01-18,Khyber Pakhtunkhwa,Grocery,Olive Oil 1L,1,2246,2246
+1027,2025-01-18,Khyber Pakhtunkhwa,Electronics,Power Bank,3,3578,10734
+1028,2025-01-18,Punjab,Home & Living,Bed Sheet Set,4,4370,17480
+1029,2025-01-19,Islamabad,Electronics,Power Bank,2,3979,7958
+1030,2025-01-21,Punjab,Grocery,Dry Fruits Mix 1kg,1,2844,2844
+1031,2025-01-21,Sindh,Electronics,Smart Watch,2,8416,16832
+1032,2025-01-22,Khyber Pakhtunkhwa,Fashion,Handbag,1,5034,5034
+1033,2025-01-22,Punjab,Sports,Cricket Bat,1,8951,8951
+1034,2025-01-23,Punjab,Fashion,Denim Jacket,1,6714,6714
+1035,2025-01-24,Punjab,Fashion,Denim Jacket,4,6822,27288
+1036,2025-01-24,Sindh,Sports,Dumbbell Pair,1,6088,6088
+1037,2025-01-26,Balochistan,Electronics,Smart Watch,1,7975,7975
+1038,2025-01-28,Punjab,Fashion,Denim Jacket,2,6445,12890
+1039,2025-01-28,Khyber Pakhtunkhwa,Home & Living,Bed Sheet Set,1,4262,4262
+1040,2025-01-28,Punjab,Fashion,Handbag,1,5250,5250
+1041,2025-02-01,Punjab,Sports,Football,1,3497,3497
+1042,2025-02-01,Sindh,Grocery,Dry Fruits Mix 1kg,1,2601,2601
+1043,2025-02-03,Sindh,Grocery,Organic Honey 500g,1,1479,1479
+1044,2025-02-03,Islamabad,Electronics,Power Bank,2,3913,7826
+1045,2025-02-04,Punjab,Home & Living,Wall Clock,4,2645,10580
+1046,2025-02-04,Khyber Pakhtunkhwa,Electronics,Power Bank,1,3619,3619
+1047,2025-02-06,Punjab,Electronics,Smart Watch,1,8860,8860
+1048,2025-02-07,Punjab,Electronics,Power Bank,1,3876,3876
+1049,2025-02-08,Balochistan,Sports,Football,3,3139,9417
+1050,2025-02-09,Punjab,Home & Living,Kitchen Organizer,2,2018,4036
+1051,2025-02-10,Sindh,Fashion,Denim Jacket,1,6426,6426
+1052,2025-02-11,Islamabad,Electronics,Bluetooth Speaker,1,6480,6480
+1053,2025-02-11,Punjab,Sports,Football,2,3227,6454
+1054,2025-02-12,Balochistan,Grocery,Olive Oil 1L,1,2247,2247
+1055,2025-02-13,Punjab,Home & Living,Bed Sheet Set,3,4334,13002
+1056,2025-02-15,Punjab,Home & Living,Table Lamp,2,2813,5626
+1057,2025-02-16,Punjab,Grocery,Basmati Rice 5kg,1,2002,2002
+1058,2025-02-16,Sindh,Grocery,Olive Oil 1L,2,2272,4544
+1059,2025-02-17,Balochistan,Fashion,Cotton Kurta,4,2977,11908
+1060,2025-02-17,Punjab,Electronics,Bluetooth Speaker,1,6023,6023
+1061,2025-02-17,Sindh,Sports,Dumbbell Pair,3,5897,17691
+1062,2025-02-18,Khyber Pakhtunkhwa,Home & Living,Bed Sheet Set,2,4167,8334
+1063,2025-02-18,Punjab,Electronics,Smart Watch,2,8045,16090
+1064,2025-02-18,Khyber Pakhtunkhwa,Fashion,Sneakers,1,7465,7465
+1065,2025-02-19,Punjab,Home & Living,Bed Sheet Set,1,4183,4183
+1066,2025-02-19,Islamabad,Electronics,Smart Watch,1,7966,7966
+1067,2025-02-19,Sindh,Fashion,Cotton Kurta,1,3318,3318
+1068,2025-02-20,Islamabad,Electronics,Smart Watch,1,8603,8603
+1069,2025-02-20,Punjab,Grocery,Basmati Rice 5kg,1,1976,1976
+1070,2025-02-21,Balochistan,Fashion,Denim Jacket,3,7004,21012
+1071,2025-02-21,Islamabad,Electronics,Power Bank,1,3707,3707
+1072,2025-02-21,Punjab,Fashion,Sneakers,1,7674,7674
+1073,2025-02-22,Sindh,Fashion,Cotton Kurta,1,3202,3202
+1074,2025-02-22,Punjab,Grocery,Olive Oil 1L,1,2148,2148
+1075,2025-02-22,Islamabad,Home & Living,Bed Sheet Set,2,4028,8056
+1076,2025-02-22,Islamabad,Home & Living,Table Lamp,1,2781,2781
+1077,2025-02-24,Islamabad,Grocery,Basmati Rice 5kg,2,2013,4026
+1078,2025-02-26,Islamabad,Electronics,Bluetooth Speaker,1,5905,5905
+1079,2025-02-26,Punjab,Electronics,Wireless Earbuds,1,4163,4163
+1080,2025-02-26,Khyber Pakhtunkhwa,Home & Living,Kitchen Organizer,1,2105,2105
+1081,2025-02-28,Punjab,Electronics,Smart Watch,1,8128,8128
+1082,2025-02-28,Punjab,Electronics,Power Bank,2,3984,7968
+1083,2025-03-01,Islamabad,Home & Living,Wall Clock,1,2634,2634
+1084,2025-03-01,Punjab,Home & Living,Wall Clock,1,2470,2470
+1085,2025-03-02,Islamabad,Home & Living,Table Lamp,2,2952,5904
+1086,2025-03-02,Punjab,Grocery,Organic Honey 500g,2,1410,2820
+1087,2025-03-03,Punjab,Fashion,Handbag,1,5113,5113
+1088,2025-03-03,Sindh,Electronics,Power Bank,1,3625,3625
+1089,2025-03-03,Sindh,Grocery,Dry Fruits Mix 1kg,1,2857,2857
+1090,2025-03-03,Sindh,Home & Living,Table Lamp,1,2880,2880
+1091,2025-03-04,Sindh,Fashion,Handbag,2,5274,10548
+1092,2025-03-04,Balochistan,Home & Living,Wall Clock,1,2507,2507
+1093,2025-03-05,Islamabad,Fashion,Handbag,1,5433,5433
+1094,2025-03-07,Khyber Pakhtunkhwa,Home & Living,Table Lamp,1,2920,2920
+1095,2025-03-07,Punjab,Grocery,Dry Fruits Mix 1kg,1,2845,2845
+1096,2025-03-07,Punjab,Electronics,Smart Watch,1,7903,7903
+1097,2025-03-08,Khyber Pakhtunkhwa,Fashion,Handbag,1,5381,5381
+1098,2025-03-09,Khyber Pakhtunkhwa,Sports,Yoga Mat,4,2262,9048
+1099,2025-03-10,Punjab,Electronics,Wireless Earbuds,2,4214,8428
+1100,2025-03-10,Punjab,Electronics,Power Bank,1,3887,3887
+1101,2025-03-11,Punjab,Fashion,Handbag,1,5636,5636
+1102,2025-03-11,Punjab,Electronics,Bluetooth Speaker,1,6414,6414
+1103,2025-03-11,Punjab,Fashion,Denim Jacket,1,6363,6363
+1104,2025-03-12,Punjab,Electronics,Wireless Earbuds,2,4696,9392
+1105,2025-03-12,Punjab,Home & Living,Bed Sheet Set,2,4313,8626
+1106,2025-03-13,Sindh,Sports,Yoga Mat,2,2268,4536
+1107,2025-03-14,Punjab,Grocery,Organic Honey 500g,2,1478,2956
+1108,2025-03-14,Punjab,Electronics,Wireless Earbuds,2,4170,8340
+1109,2025-03-14,Punjab,Home & Living,Bed Sheet Set,3,3977,11931
+1110,2025-03-16,Punjab,Fashion,Handbag,2,5558,11116
+1111,2025-03-16,Sindh,Electronics,Power Bank,2,3738,7476
+1112,2025-03-18,Punjab,Electronics,Power Bank,2,3845,7690
+1113,2025-03-19,Islamabad,Fashion,Denim Jacket,2,6404,12808
+1114,2025-03-19,Punjab,Grocery,Organic Honey 500g,1,1419,1419
+1115,2025-03-19,Punjab,Home & Living,Kitchen Organizer,1,2136,2136
+1116,2025-03-20,Islamabad,Home & Living,Table Lamp,4,2709,10836
+1117,2025-03-21,Punjab,Fashion,Denim Jacket,1,6553,6553
+1118,2025-03-21,Punjab,Electronics,Smart Watch,1,8003,8003
+1119,2025-03-23,Balochistan,Home & Living,Table Lamp,1,2939,2939
+1120,2025-03-23,Punjab,Grocery,Organic Honey 500g,2,1508,3016
+1121,2025-03-24,Sindh,Home & Living,Wall Clock,1,2671,2671
+1122,2025-03-25,Sindh,Home & Living,Wall Clock,1,2559,2559
+1123,2025-03-26,Punjab,Electronics,Power Bank,2,3647,7294
+1124,2025-03-26,Khyber Pakhtunkhwa,Home & Living,Table Lamp,1,2873,2873
+1125,2025-03-27,Punjab,Grocery,Dry Fruits Mix 1kg,1,2675,2675
+1126,2025-03-28,Sindh,Grocery,Organic Honey 500g,1,1415,1415
+1127,2025-04-01,Sindh,Electronics,Wireless Earbuds,1,4209,4209
+1128,2025-04-01,Khyber Pakhtunkhwa,Fashion,Sneakers,1,7662,7662
+1129,2025-04-01,Punjab,Grocery,Olive Oil 1L,1,2245,2245
+1130,2025-04-02,Punjab,Fashion,Handbag,1,5434,5434
+1131,2025-04-03,Punjab,Home & Living,Kitchen Organizer,4,2136,8544
+1132,2025-04-03,Balochistan,Fashion,Handbag,1,5061,5061
+1133,2025-04-04,Punjab,Home & Living,Table Lamp,2,2785,5570
+1134,2025-04-04,Sindh,Electronics,Smart Watch,3,8620,25860
+1135,2025-04-07,Punjab,Electronics,Bluetooth Speaker,1,6267,6267
+1136,2025-04-07,Islamabad,Electronics,Power Bank,1,3879,3879
+1137,2025-04-08,Sindh,Home & Living,Table Lamp,1,2698,2698
+1138,2025-04-09,Sindh,Grocery,Dry Fruits Mix 1kg,1,2813,2813
+1139,2025-04-09,Punjab,Home & Living,Wall Clock,4,2551,10204
+1140,2025-04-09,Punjab,Home & Living,Bed Sheet Set,2,4329,8658
+1141,2025-04-09,Sindh,Home & Living,Table Lamp,2,3009,6018
+1142,2025-04-09,Sindh,Fashion,Denim Jacket,1,6983,6983
+1143,2025-04-10,Sindh,Grocery,Olive Oil 1L,1,2256,2256
+1144,2025-04-10,Khyber Pakhtunkhwa,Sports,Dumbbell Pair,1,5787,5787
+1145,2025-04-10,Sindh,Fashion,Cotton Kurta,1,3075,3075
+1146,2025-04-10,Khyber Pakhtunkhwa,Home & Living,Wall Clock,3,2543,7629
+1147,2025-04-10,Sindh,Electronics,Power Bank,3,3984,11952
+1148,2025-04-10,Sindh,Fashion,Denim Jacket,1,6523,6523
+1149,2025-04-11,Punjab,Grocery,Organic Honey 500g,2,1436,2872
+1150,2025-04-11,Balochistan,Grocery,Basmati Rice 5kg,1,2025,2025
+1151,2025-04-13,Balochistan,Electronics,Power Bank,1,3780,3780
+1152,2025-04-13,Islamabad,Grocery,Olive Oil 1L,1,2234,2234
+1153,2025-04-14,Khyber Pakhtunkhwa,Home & Living,Bed Sheet Set,1,4389,4389
+1154,2025-04-14,Punjab,Home & Living,Table Lamp,1,2930,2930
+1155,2025-04-14,Punjab,Fashion,Handbag,2,5502,11004
+1156,2025-04-14,Punjab,Grocery,Olive Oil 1L,2,2201,4402
+1157,2025-04-14,Islamabad,Grocery,Organic Honey 500g,1,1465,1465
+1158,2025-04-15,Sindh,Fashion,Cotton Kurta,3,3138,9414
+1159,2025-04-16,Punjab,Home & Living,Wall Clock,1,2501,2501
+1160,2025-04-18,Balochistan,Fashion,Denim Jacket,2,6483,12966
+1161,2025-04-20,Sindh,Grocery,Organic Honey 500g,1,1483,1483
+1162,2025-04-21,Punjab,Grocery,Organic Honey 500g,1,1472,1472
+1163,2025-04-22,Khyber Pakhtunkhwa,Sports,Dumbbell Pair,2,6017,12034
+1164,2025-04-23,Punjab,Sports,Dumbbell Pair,1,5763,5763
+1165,2025-04-25,Khyber Pakhtunkhwa,Home & Living,Kitchen Organizer,1,1984,1984
+1166,2025-04-27,Balochistan,Home & Living,Bed Sheet Set,4,4231,16924
+1167,2025-04-27,Punjab,Sports,Yoga Mat,1,2102,2102
+1168,2025-04-27,Sindh,Fashion,Handbag,1,5237,5237
+1169,2025-04-27,Sindh,Electronics,Wireless Earbuds,1,4705,4705
+1170,2025-04-27,Islamabad,Sports,Yoga Mat,2,2121,4242
+1171,2025-04-28,Sindh,Sports,Dumbbell Pair,3,5363,16089
+1172,2025-04-28,Punjab,Home & Living,Wall Clock,3,2440,7320
+1173,2025-05-01,Punjab,Grocery,Olive Oil 1L,1,2195,2195
+1174,2025-05-01,Punjab,Fashion,Handbag,1,5207,5207
+1175,2025-05-02,Islamabad,Grocery,Basmati Rice 5kg,2,1918,3836
+1176,2025-05-02,Sindh,Fashion,Cotton Kurta,3,3184,9552
+1177,2025-05-03,Sindh,Grocery,Olive Oil 1L,2,2282,4564
+1178,2025-05-03,Sindh,Electronics,Power Bank,1,3755,3755
+1179,2025-05-04,Islamabad,Grocery,Organic Honey 500g,2,1455,2910
+1180,2025-05-04,Punjab,Home & Living,Bed Sheet Set,2,4177,8354
+1181,2025-05-05,Sindh,Grocery,Organic Honey 500g,2,1339,2678
+1182,2025-05-05,Khyber Pakhtunkhwa,Fashion,Cotton Kurta,1,3268,3268
+1183,2025-05-06,Balochistan,Home & Living,Wall Clock,1,2642,2642
+1184,2025-05-07,Punjab,Electronics,Wireless Earbuds,1,4592,4592
+1185,2025-05-08,Punjab,Electronics,Wireless Earbuds,1,4716,4716
+1186,2025-05-09,Punjab,Electronics,Power Bank,1,3907,3907
+1187,2025-05-10,Punjab,Electronics,Power Bank,1,3684,3684
+1188,2025-05-11,Balochistan,Electronics,Wireless Earbuds,2,4412,8824
+1189,2025-05-11,Khyber Pakhtunkhwa,Fashion,Cotton Kurta,1,3074,3074
+1190,2025-05-11,Punjab,Sports,Dumbbell Pair,2,6030,12060
+1191,2025-05-12,Punjab,Electronics,Wireless Earbuds,1,4692,4692
+1192,2025-05-12,Punjab,Fashion,Sneakers,2,7119,14238
+1193,2025-05-12,Punjab,Fashion,Cotton Kurta,3,3009,9027
+1194,2025-05-13,Balochistan,Grocery,Dry Fruits Mix 1kg,1,2637,2637
+1195,2025-05-15,Sindh,Electronics,Bluetooth Speaker,1,6257,6257
+1196,2025-05-15,Punjab,Electronics,Smart Watch,1,8124,8124
+1197,2025-05-15,Sindh,Fashion,Cotton Kurta,2,3215,6430
+1198,2025-05-16,Punjab,Electronics,Smart Watch,1,8230,8230
+1199,2025-05-16,Sindh,Home & Living,Wall Clock,2,2690,5380
+1200,2025-05-17,Sindh,Fashion,Sneakers,3,6942,20826
+1201,2025-05-17,Sindh,Fashion,Sneakers,3,7241,21723
+1202,2025-05-18,Balochistan,Home & Living,Bed Sheet Set,1,3968,3968
+1203,2025-05-19,Punjab,Grocery,Dry Fruits Mix 1kg,1,2872,2872
+1204,2025-05-19,Islamabad,Home & Living,Bed Sheet Set,1,4341,4341
+1205,2025-05-19,Punjab,Home & Living,Kitchen Organizer,1,1938,1938
+1206,2025-05-20,Islamabad,Electronics,Bluetooth Speaker,1,5805,5805
+1207,2025-05-20,Sindh,Electronics,Wireless Earbuds,1,4205,4205
+1208,2025-05-20,Punjab,Electronics,Smart Watch,2,8664,17328
+1209,2025-05-21,Sindh,Home & Living,Wall Clock,4,2571,10284
+1210,2025-05-22,Sindh,Fashion,Denim Jacket,1,6605,6605
+1211,2025-05-23,Punjab,Fashion,Sneakers,1,6936,6936
+1212,2025-05-23,Punjab,Electronics,Bluetooth Speaker,3,5987,17961
+1213,2025-05-23,Punjab,Home & Living,Kitchen Organizer,1,2167,2167
+1214,2025-05-24,Khyber Pakhtunkhwa,Fashion,Sneakers,3,7539,22617
+1215,2025-05-24,Islamabad,Home & Living,Table Lamp,1,2723,2723
+1216,2025-05-25,Sindh,Grocery,Basmati Rice 5kg,1,1852,1852
+1217,2025-05-25,Sindh,Sports,Cricket Bat,4,9482,37928
+1218,2025-05-25,Sindh,Home & Living,Kitchen Organizer,1,2048,2048
+1219,2025-05-26,Balochistan,Home & Living,Kitchen Organizer,1,2195,2195
+1220,2025-05-26,Sindh,Home & Living,Bed Sheet Set,1,4223,4223
+1221,2025-05-27,Sindh,Fashion,Denim Jacket,1,6584,6584
+1222,2025-06-01,Punjab,Fashion,Denim Jacket,1,7135,7135
+1223,2025-06-01,Sindh,Electronics,Power Bank,1,3826,3826
+1224,2025-06-02,Balochistan,Fashion,Cotton Kurta,2,3126,6252
+1225,2025-06-03,Punjab,Fashion,Denim Jacket,2,6848,13696
+1226,2025-06-03,Sindh,Sports,Football,1,3270,3270
+1227,2025-06-03,Punjab,Electronics,Power Bank,1,3707,3707
+1228,2025-06-03,Sindh,Sports,Dumbbell Pair,4,5947,23788
+1229,2025-06-04,Islamabad,Grocery,Dry Fruits Mix 1kg,2,2586,5172
+1230,2025-06-05,Islamabad,Fashion,Denim Jacket,4,6331,25324
+1231,2025-06-05,Balochistan,Fashion,Handbag,1,5466,5466
+1232,2025-06-05,Sindh,Home & Living,Wall Clock,1,2489,2489
+1233,2025-06-06,Khyber Pakhtunkhwa,Electronics,Power Bank,1,3596,3596
+1234,2025-06-07,Punjab,Electronics,Wireless Earbuds,1,4601,4601
+1235,2025-06-08,Sindh,Fashion,Handbag,3,5104,15312
+1236,2025-06-08,Khyber Pakhtunkhwa,Home & Living,Kitchen Organizer,1,2028,2028
+1237,2025-06-09,Punjab,Fashion,Denim Jacket,1,6347,6347
+1238,2025-06-10,Punjab,Electronics,Power Bank,1,3909,3909
+1239,2025-06-10,Balochistan,Home & Living,Table Lamp,2,2860,5720
+1240,2025-06-11,Khyber Pakhtunkhwa,Electronics,Power Bank,4,3732,14928
+1241,2025-06-12,Punjab,Fashion,Sneakers,1,7647,7647
+1242,2025-06-12,Punjab,Fashion,Cotton Kurta,2,3214,6428
+1243,2025-06-12,Sindh,Electronics,Smart Watch,1,8260,8260
+1244,2025-06-13,Khyber Pakhtunkhwa,Sports,Dumbbell Pair,1,5477,5477
+1245,2025-06-13,Islamabad,Electronics,Smart Watch,2,8868,17736
+1246,2025-06-13,Balochistan,Electronics,Bluetooth Speaker,2,5877,11754
+1247,2025-06-15,Sindh,Grocery,Organic Honey 500g,1,1348,1348
+1248,2025-06-15,Sindh,Electronics,Bluetooth Speaker,1,6401,6401
+1249,2025-06-16,Sindh,Electronics,Smart Watch,2,8142,16284
+1250,2025-06-17,Khyber Pakhtunkhwa,Grocery,Organic Honey 500g,2,1499,2998
+1251,2025-06-17,Sindh,Sports,Football,2,3189,6378
+1252,2025-06-17,Punjab,Fashion,Sneakers,2,7763,15526
+1253,2025-06-17,Islamabad,Electronics,Wireless Earbuds,1,4415,4415
+1254,2025-06-17,Khyber Pakhtunkhwa,Home & Living,Bed Sheet Set,1,4196,4196
+1255,2025-06-18,Sindh,Electronics,Smart Watch,1,8773,8773
+1256,2025-06-18,Sindh,Fashion,Sneakers,1,6984,6984
+1257,2025-06-20,Punjab,Fashion,Denim Jacket,1,6941,6941
+1258,2025-06-20,Punjab,Fashion,Sneakers,1,7576,7576
+1259,2025-06-20,Khyber Pakhtunkhwa,Electronics,Power Bank,1,3676,3676
+1260,2025-06-20,Punjab,Sports,Dumbbell Pair,1,5438,5438
+1261,2025-06-21,Sindh,Home & Living,Kitchen Organizer,1,1951,1951
+1262,2025-06-21,Punjab,Electronics,Power Bank,4,3755,15020
+1263,2025-06-21,Punjab,Fashion,Cotton Kurta,1,2972,2972
+1264,2025-06-21,Islamabad,Sports,Cricket Bat,2,9242,18484
+1265,2025-06-21,Punjab,Sports,Cricket Bat,2,9356,18712
+1266,2025-06-22,Sindh,Grocery,Olive Oil 1L,1,2144,2144
+1267,2025-06-22,Punjab,Electronics,Smart Watch,1,8464,8464
+1268,2025-06-22,Islamabad,Sports,Dumbbell Pair,2,5923,11846
+1269,2025-06-23,Sindh,Home & Living,Bed Sheet Set,1,3982,3982
+1270,2025-06-23,Sindh,Sports,Yoga Mat,2,2232,4464
+1271,2025-06-23,Sindh,Fashion,Denim Jacket,1,6640,6640
+1272,2025-06-24,Punjab,Fashion,Denim Jacket,2,6949,13898
+1273,2025-06-26,Khyber Pakhtunkhwa,Electronics,Smart Watch,1,8346,8346
+1274,2025-06-26,Punjab,Electronics,Power Bank,2,3565,7130
+1275,2025-06-26,Punjab,Electronics,Bluetooth Speaker,1,6501,6501
+1276,2025-06-26,Sindh,Electronics,Smart Watch,2,8225,16450
+1277,2025-06-27,Islamabad,Sports,Cricket Bat,2,9263,18526
+1278,2025-06-28,Punjab,Home & Living,Wall Clock,1,2579,2579
+1279,2025-06-28,Sindh,Electronics,Wireless Earbuds,2,4300,8600
+1280,2025-06-28,Islamabad,Home & Living,Bed Sheet Set,1,4023,4023
+1281,2025-07-02,Islamabad,Grocery,Olive Oil 1L,2,2345,4690
+1282,2025-07-02,Sindh,Home & Living,Table Lamp,1,2786,2786
+1283,2025-07-02,Khyber Pakhtunkhwa,Fashion,Denim Jacket,4,6679,26716
+1284,2025-07-02,Islamabad,Fashion,Handbag,1,5494,5494
+1285,2025-07-03,Punjab,Fashion,Denim Jacket,2,6445,12890
+1286,2025-07-04,Sindh,Sports,Yoga Mat,2,2129,4258
+1287,2025-07-05,Punjab,Electronics,Power Bank,3,3860,11580
+1288,2025-07-06,Punjab,Home & Living,Kitchen Organizer,3,2074,6222
+1289,2025-07-06,Sindh,Fashion,Sneakers,1,7040,7040
+1290,2025-07-06,Punjab,Home & Living,Kitchen Organizer,1,2070,2070
+1291,2025-07-06,Punjab,Sports,Dumbbell Pair,1,5486,5486
+1292,2025-07-08,Khyber Pakhtunkhwa,Home & Living,Kitchen Organizer,1,2120,2120
+1293,2025-07-08,Punjab,Electronics,Power Bank,3,3703,11109
+1294,2025-07-08,Punjab,Electronics,Bluetooth Speaker,2,6272,12544
+1295,2025-07-10,Punjab,Home & Living,Wall Clock,1,2652,2652
+1296,2025-07-10,Khyber Pakhtunkhwa,Electronics,Bluetooth Speaker,1,5948,5948
+1297,2025-07-10,Punjab,Home & Living,Bed Sheet Set,2,3991,7982
+1298,2025-07-11,Sindh,Sports,Yoga Mat,2,2231,4462
+1299,2025-07-11,Punjab,Sports,Dumbbell Pair,3,5437,16311
+1300,2025-07-12,Sindh,Electronics,Smart Watch,1,8116,8116
+1301,2025-07-12,Khyber Pakhtunkhwa,Fashion,Denim Jacket,2,6432,12864
+1302,2025-07-12,Islamabad,Grocery,Olive Oil 1L,1,2402,2402
+1303,2025-07-13,Punjab,Home & Living,Kitchen Organizer,1,1952,1952
+1304,2025-07-13,Punjab,Electronics,Bluetooth Speaker,1,6249,6249
+1305,2025-07-14,Sindh,Electronics,Bluetooth Speaker,2,5947,11894
+1306,2025-07-14,Punjab,Fashion,Sneakers,1,7437,7437
+1307,2025-07-16,Sindh,Electronics,Smart Watch,1,8497,8497
+1308,2025-07-17,Balochistan,Electronics,Wireless Earbuds,1,4318,4318
+1309,2025-07-17,Sindh,Grocery,Basmati Rice 5kg,1,2034,2034
+1310,2025-07-17,Sindh,Electronics,Bluetooth Speaker,1,5931,5931
+1311,2025-07-17,Sindh,Fashion,Cotton Kurta,1,2984,2984
+1312,2025-07-17,Punjab,Electronics,Wireless Earbuds,1,4335,4335
+1313,2025-07-17,Sindh,Home & Living,Kitchen Organizer,1,1937,1937
+1314,2025-07-17,Sindh,Electronics,Wireless Earbuds,1,4568,4568
+1315,2025-07-18,Punjab,Home & Living,Table Lamp,1,2903,2903
+1316,2025-07-19,Punjab,Electronics,Smart Watch,2,7878,15756
+1317,2025-07-20,Punjab,Sports,Cricket Bat,2,8775,17550
+1318,2025-07-20,Balochistan,Home & Living,Wall Clock,1,2395,2395
+1319,2025-07-21,Khyber Pakhtunkhwa,Grocery,Basmati Rice 5kg,1,1967,1967
+1320,2025-07-21,Punjab,Electronics,Bluetooth Speaker,2,6162,12324
+1321,2025-07-22,Sindh,Electronics,Smart Watch,2,7963,15926
+1322,2025-07-23,Sindh,Home & Living,Kitchen Organizer,4,2146,8584
+1323,2025-07-23,Khyber Pakhtunkhwa,Fashion,Denim Jacket,1,7082,7082
+1324,2025-07-24,Punjab,Electronics,Power Bank,3,3691,11073
+1325,2025-07-24,Khyber Pakhtunkhwa,Sports,Football,1,3498,3498
+1326,2025-07-25,Sindh,Electronics,Wireless Earbuds,1,4240,4240
+1327,2025-07-25,Punjab,Home & Living,Wall Clock,2,2566,5132
+1328,2025-07-27,Sindh,Electronics,Bluetooth Speaker,2,6067,12134
+1329,2025-07-27,Sindh,Sports,Yoga Mat,1,2200,2200
+1330,2025-07-28,Khyber Pakhtunkhwa,Grocery,Olive Oil 1L,4,2155,8620
+1331,2025-07-28,Balochistan,Grocery,Olive Oil 1L,1,2164,2164
+1332,2025-07-28,Khyber Pakhtunkhwa,Home & Living,Kitchen Organizer,1,1984,1984
+1333,2025-07-28,Islamabad,Grocery,Organic Honey 500g,1,1448,1448
+1334,2025-08-01,Punjab,Electronics,Bluetooth Speaker,4,5947,23788
+1335,2025-08-01,Khyber Pakhtunkhwa,Electronics,Power Bank,2,3660,7320
+1336,2025-08-02,Sindh,Fashion,Handbag,1,5360,5360
+1337,2025-08-02,Islamabad,Electronics,Power Bank,1,3698,3698
+1338,2025-08-03,Punjab,Electronics,Smart Watch,1,8854,8854
+1339,2025-08-03,Islamabad,Home & Living,Bed Sheet Set,1,4324,4324
+1340,2025-08-04,Sindh,Electronics,Bluetooth Speaker,2,6219,12438
+1341,2025-08-04,Punjab,Home & Living,Bed Sheet Set,1,3901,3901
+1342,2025-08-04,Khyber Pakhtunkhwa,Grocery,Dry Fruits Mix 1kg,2,2832,5664
+1343,2025-08-05,Khyber Pakhtunkhwa,Fashion,Cotton Kurta,1,3293,3293
+1344,2025-08-05,Punjab,Home & Living,Kitchen Organizer,2,2005,4010
+1345,2025-08-07,Sindh,Electronics,Bluetooth Speaker,2,6060,12120
+1346,2025-08-07,Sindh,Electronics,Bluetooth Speaker,2,6140,12280
+1347,2025-08-07,Punjab,Fashion,Cotton Kurta,3,3022,9066
+1348,2025-08-08,Sindh,Electronics,Smart Watch,3,8621,25863
+1349,2025-08-08,Khyber Pakhtunkhwa,Grocery,Olive Oil 1L,1,2347,2347
+1350,2025-08-08,Punjab,Electronics,Smart Watch,1,8232,8232
+1351,2025-08-08,Punjab,Grocery,Organic Honey 500g,2,1496,2992
+1352,2025-08-10,Punjab,Electronics,Smart Watch,1,8323,8323
+1353,2025-08-10,Sindh,Home & Living,Wall Clock,1,2670,2670
+1354,2025-08-11,Sindh,Sports,Yoga Mat,1,2231,2231
+1355,2025-08-11,Punjab,Sports,Football,3,3553,10659
+1356,2025-08-12,Punjab,Home & Living,Bed Sheet Set,2,4357,8714
+1357,2025-08-12,Punjab,Fashion,Handbag,1,5532,5532
+1358,2025-08-13,Sindh,Home & Living,Table Lamp,2,2953,5906
+1359,2025-08-13,Balochistan,Home & Living,Kitchen Organizer,1,2078,2078
+1360,2025-08-13,Punjab,Sports,Dumbbell Pair,1,6083,6083
+1361,2025-08-14,Punjab,Electronics,Smart Watch,2,8292,16584
+1362,2025-08-14,Punjab,Electronics,Smart Watch,2,8343,16686
+1363,2025-08-15,Balochistan,Sports,Dumbbell Pair,1,6063,6063
+1364,2025-08-15,Punjab,Electronics,Wireless Earbuds,1,4721,4721
+1365,2025-08-16,Punjab,Fashion,Handbag,2,5192,10384
+1366,2025-08-17,Khyber Pakhtunkhwa,Home & Living,Table Lamp,1,2704,2704
+1367,2025-08-18,Punjab,Fashion,Sneakers,1,7149,7149
+1368,2025-08-18,Sindh,Electronics,Bluetooth Speaker,1,5935,5935
+1369,2025-08-19,Balochistan,Grocery,Organic Honey 500g,1,1510,1510
+1370,2025-08-19,Khyber Pakhtunkhwa,Electronics,Smart Watch,1,8240,8240
+1371,2025-08-20,Punjab,Home & Living,Wall Clock,2,2663,5326
+1372,2025-08-20,Punjab,Home & Living,Bed Sheet Set,1,3888,3888
+1373,2025-08-20,Sindh,Sports,Dumbbell Pair,2,5348,10696
+1374,2025-08-22,Punjab,Home & Living,Bed Sheet Set,3,4107,12321
+1375,2025-08-22,Khyber Pakhtunkhwa,Home & Living,Wall Clock,1,2393,2393
+1376,2025-08-23,Balochistan,Fashion,Cotton Kurta,3,3229,9687
+1377,2025-08-24,Sindh,Electronics,Bluetooth Speaker,2,5754,11508
+1378,2025-08-24,Sindh,Grocery,Dry Fruits Mix 1kg,1,2727,2727
+1379,2025-08-24,Sindh,Fashion,Sneakers,2,7243,14486
+1380,2025-08-25,Punjab,Home & Living,Wall Clock,1,2693,2693
+1381,2025-08-25,Sindh,Home & Living,Table Lamp,1,2996,2996
+1382,2025-08-25,Punjab,Fashion,Handbag,1,5007,5007
+1383,2025-08-27,Punjab,Electronics,Wireless Earbuds,1,4449,4449
+1384,2025-08-27,Punjab,Fashion,Sneakers,4,7408,29632
+1385,2025-08-27,Punjab,Home & Living,Kitchen Organizer,1,2156,2156
+1386,2025-08-28,Sindh,Home & Living,Kitchen Organizer,1,2203,2203
+1387,2025-08-28,Punjab,Grocery,Dry Fruits Mix 1kg,2,2909,5818
+1388,2025-08-28,Islamabad,Sports,Cricket Bat,1,9853,9853
+1389,2025-09-01,Islamabad,Home & Living,Wall Clock,3,2493,7479
+1390,2025-09-01,Islamabad,Fashion,Handbag,2,5199,10398
+1391,2025-09-01,Khyber Pakhtunkhwa,Electronics,Wireless Earbuds,1,4608,4608
+1392,2025-09-02,Punjab,Electronics,Wireless Earbuds,1,4590,4590
+1393,2025-09-03,Punjab,Fashion,Sneakers,2,7209,14418
+1394,2025-09-04,Punjab,Sports,Dumbbell Pair,1,5539,5539
+1395,2025-09-04,Punjab,Sports,Cricket Bat,1,9902,9902
+1396,2025-09-04,Sindh,Home & Living,Kitchen Organizer,1,1944,1944
+1397,2025-09-04,Punjab,Home & Living,Wall Clock,1,2439,2439
+1398,2025-09-05,Punjab,Fashion,Handbag,1,5031,5031
+1399,2025-09-05,Punjab,Fashion,Sneakers,1,7240,7240
+1400,2025-09-05,Punjab,Grocery,Organic Honey 500g,3,1513,4539
+1401,2025-09-07,Islamabad,Electronics,Smart Watch,1,8924,8924
+1402,2025-09-08,Sindh,Fashion,Sneakers,1,7281,7281
+1403,2025-09-08,Punjab,Electronics,Bluetooth Speaker,1,6073,6073
+1404,2025-09-09,Balochistan,Home & Living,Bed Sheet Set,1,4328,4328
+1405,2025-09-10,Punjab,Home & Living,Wall Clock,2,2417,4834
+1406,2025-09-10,Balochistan,Home & Living,Table Lamp,1,2758,2758
+1407,2025-09-10,Sindh,Sports,Cricket Bat,1,9666,9666
+1408,2025-09-11,Sindh,Grocery,Dry Fruits Mix 1kg,1,2796,2796
+1409,2025-09-12,Khyber Pakhtunkhwa,Grocery,Organic Honey 500g,1,1381,1381
+1410,2025-09-12,Punjab,Fashion,Sneakers,2,7588,15176
+1411,2025-09-13,Khyber Pakhtunkhwa,Electronics,Wireless Earbuds,1,4710,4710
+1412,2025-09-13,Punjab,Electronics,Bluetooth Speaker,1,5755,5755
+1413,2025-09-13,Punjab,Home & Living,Table Lamp,1,2830,2830
+1414,2025-09-13,Sindh,Fashion,Sneakers,1,7377,7377
+1415,2025-09-14,Punjab,Electronics,Smart Watch,1,8007,8007
+1416,2025-09-14,Punjab,Electronics,Wireless Earbuds,1,4692,4692
+1417,2025-09-14,Punjab,Electronics,Smart Watch,2,8710,17420
+1418,2025-09-14,Balochistan,Sports,Football,2,3187,6374
+1419,2025-09-15,Sindh,Fashion,Handbag,1,5445,5445
+1420,2025-09-15,Punjab,Fashion,Sneakers,1,7541,7541
+1421,2025-09-15,Punjab,Grocery,Organic Honey 500g,1,1521,1521
+1422,2025-09-16,Sindh,Home & Living,Wall Clock,1,2590,2590
+1423,2025-09-16,Punjab,Grocery,Basmati Rice 5kg,1,1919,1919
+1424,2025-09-18,Punjab,Home & Living,Kitchen Organizer,3,1935,5805
+1425,2025-09-18,Punjab,Fashion,Handbag,1,5439,5439
+1426,2025-09-18,Khyber Pakhtunkhwa,Fashion,Cotton Kurta,2,3128,6256
+1427,2025-09-19,Punjab,Grocery,Basmati Rice 5kg,2,1931,3862
+1428,2025-09-19,Punjab,Electronics,Smart Watch,1,8598,8598
+1429,2025-09-20,Punjab,Grocery,Organic Honey 500g,2,1482,2964
+1430,2025-09-20,Sindh,Fashion,Handbag,1,5523,5523
+1431,2025-09-21,Punjab,Grocery,Basmati Rice 5kg,1,1819,1819
+1432,2025-09-22,Punjab,Grocery,Olive Oil 1L,2,2329,4658
+1433,2025-09-22,Khyber Pakhtunkhwa,Electronics,Power Bank,3,3600,10800
+1434,2025-09-22,Punjab,Home & Living,Bed Sheet Set,1,4216,4216
+1435,2025-09-23,Punjab,Fashion,Handbag,4,5173,20692
+1436,2025-09-23,Sindh,Sports,Football,1,3252,3252
+1437,2025-09-23,Punjab,Grocery,Organic Honey 500g,2,1365,2730
+1438,2025-09-23,Khyber Pakhtunkhwa,Fashion,Cotton Kurta,1,3275,3275
+1439,2025-09-24,Sindh,Home & Living,Table Lamp,1,2719,2719
+1440,2025-09-24,Punjab,Electronics,Smart Watch,1,8291,8291
+1441,2025-09-24,Khyber Pakhtunkhwa,Fashion,Cotton Kurta,1,3055,3055
+1442,2025-09-25,Sindh,Home & Living,Table Lamp,1,2677,2677
+1443,2025-09-25,Khyber Pakhtunkhwa,Electronics,Bluetooth Speaker,3,6196,18588
+1444,2025-09-26,Punjab,Electronics,Smart Watch,1,8423,8423
+1445,2025-09-26,Punjab,Home & Living,Wall Clock,2,2439,4878
+1446,2025-10-01,Punjab,Fashion,Cotton Kurta,1,3350,3350
+1447,2025-10-01,Punjab,Electronics,Bluetooth Speaker,2,5900,11800
+1448,2025-10-02,Khyber Pakhtunkhwa,Grocery,Dry Fruits Mix 1kg,1,2617,2617
+1449,2025-10-02,Punjab,Grocery,Dry Fruits Mix 1kg,1,2834,2834
+1450,2025-10-02,Sindh,Fashion,Sneakers,1,7836,7836
+1451,2025-10-02,Sindh,Sports,Dumbbell Pair,1,5523,5523
+1452,2025-10-02,Punjab,Grocery,Organic Honey 500g,4,1347,5388
+1453,2025-10-03,Punjab,Grocery,Olive Oil 1L,1,2262,2262
+1454,2025-10-03,Khyber Pakhtunkhwa,Electronics,Bluetooth Speaker,1,5945,5945
+1455,2025-10-03,Sindh,Electronics,Smart Watch,1,8618,8618
+1456,2025-10-03,Islamabad,Electronics,Wireless Earbuds,1,4236,4236
+1457,2025-10-03,Khyber Pakhtunkhwa,Sports,Dumbbell Pair,1,5847,5847
+1458,2025-10-04,Islamabad,Fashion,Sneakers,1,7123,7123
+1459,2025-10-04,Punjab,Electronics,Power Bank,1,3708,3708
+1460,2025-10-04,Punjab,Fashion,Cotton Kurta,2,2949,5898
+1461,2025-10-05,Khyber Pakhtunkhwa,Grocery,Basmati Rice 5kg,1,1940,1940
+1462,2025-10-05,Punjab,Grocery,Basmati Rice 5kg,1,1967,1967
+1463,2025-10-06,Punjab,Electronics,Wireless Earbuds,3,4534,13602
+1464,2025-10-07,Sindh,Fashion,Denim Jacket,1,6767,6767
+1465,2025-10-08,Balochistan,Fashion,Denim Jacket,1,6917,6917
+1466,2025-10-09,Sindh,Fashion,Cotton Kurta,2,3310,6620
+1467,2025-10-09,Punjab,Sports,Dumbbell Pair,1,5810,5810
+1468,2025-10-09,Khyber Pakhtunkhwa,Electronics,Power Bank,2,3771,7542
+1469,2025-10-10,Punjab,Home & Living,Table Lamp,2,2779,5558
+1470,2025-10-10,Sindh,Grocery,Organic Honey 500g,1,1463,1463
+1471,2025-10-12,Sindh,Fashion,Sneakers,2,7433,14866
+1472,2025-10-13,Khyber Pakhtunkhwa,Grocery,Dry Fruits Mix 1kg,2,2822,5644
+1473,2025-10-14,Punjab,Home & Living,Table Lamp,3,2782,8346
+1474,2025-10-14,Sindh,Home & Living,Bed Sheet Set,1,3907,3907
+1475,2025-10-14,Sindh,Electronics,Bluetooth Speaker,1,5958,5958
+1476,2025-10-15,Balochistan,Grocery,Olive Oil 1L,1,2281,2281
+1477,2025-10-15,Punjab,Electronics,Bluetooth Speaker,4,5871,23484
+1478,2025-10-16,Sindh,Electronics,Wireless Earbuds,4,4686,18744
+1479,2025-10-16,Islamabad,Sports,Football,2,3169,6338
+1480,2025-10-17,Khyber Pakhtunkhwa,Fashion,Handbag,1,5345,5345
+1481,2025-10-18,Punjab,Fashion,Sneakers,1,6960,6960
+1482,2025-10-19,Punjab,Grocery,Organic Honey 500g,2,1420,2840
+1483,2025-10-19,Balochistan,Grocery,Organic Honey 500g,1,1452,1452
+1484,2025-10-19,Punjab,Home & Living,Bed Sheet Set,1,4052,4052
+1485,2025-10-19,Punjab,Electronics,Power Bank,1,3777,3777
+1486,2025-10-20,Punjab,Electronics,Wireless Earbuds,1,4259,4259
+1487,2025-10-21,Punjab,Fashion,Denim Jacket,2,6924,13848
+1488,2025-10-21,Khyber Pakhtunkhwa,Sports,Dumbbell Pair,2,5401,10802
+1489,2025-10-21,Punjab,Fashion,Denim Jacket,1,7016,7016
+1490,2025-10-21,Khyber Pakhtunkhwa,Grocery,Olive Oil 1L,1,2313,2313
+1491,2025-10-22,Khyber Pakhtunkhwa,Grocery,Basmati Rice 5kg,1,1903,1903
+1492,2025-10-23,Punjab,Fashion,Denim Jacket,1,6948,6948
+1493,2025-10-24,Sindh,Grocery,Organic Honey 500g,2,1458,2916
+1494,2025-10-24,Punjab,Fashion,Denim Jacket,2,6360,12720
+1495,2025-10-24,Punjab,Grocery,Olive Oil 1L,1,2317,2317
+1496,2025-10-25,Sindh,Sports,Cricket Bat,1,8823,8823
+1497,2025-10-26,Punjab,Electronics,Wireless Earbuds,1,4492,4492
+1498,2025-10-26,Punjab,Fashion,Cotton Kurta,1,3126,3126
+1499,2025-10-26,Punjab,Electronics,Power Bank,1,3764,3764
+1500,2025-10-26,Punjab,Grocery,Olive Oil 1L,1,2197,2197
+1501,2025-10-27,Sindh,Electronics,Smart Watch,1,7821,7821
+1502,2025-10-27,Khyber Pakhtunkhwa,Home & Living,Table Lamp,2,2792,5584
+1503,2025-10-28,Islamabad,Electronics,Bluetooth Speaker,1,6004,6004
+1504,2025-10-28,Punjab,Electronics,Power Bank,1,3798,3798
+1505,2025-10-28,Khyber Pakhtunkhwa,Fashion,Sneakers,1,7132,7132
+1506,2025-11-02,Punjab,Home & Living,Wall Clock,1,2521,2521
+1507,2025-11-02,Khyber Pakhtunkhwa,Grocery,Basmati Rice 5kg,2,1967,3934
+1508,2025-11-03,Khyber Pakhtunkhwa,Home & Living,Kitchen Organizer,1,2004,2004
+1509,2025-11-03,Punjab,Sports,Dumbbell Pair,2,5661,11322
+1510,2025-11-03,Punjab,Electronics,Bluetooth Speaker,3,5914,17742
+1511,2025-11-04,Punjab,Home & Living,Wall Clock,1,2514,2514
+1512,2025-11-04,Punjab,Fashion,Handbag,4,5382,21528
+1513,2025-11-04,Khyber Pakhtunkhwa,Grocery,Olive Oil 1L,3,2195,6585
+1514,2025-11-05,Punjab,Home & Living,Table Lamp,2,2856,5712
+1515,2025-11-05,Punjab,Electronics,Bluetooth Speaker,1,5823,5823
+1516,2025-11-06,Punjab,Home & Living,Kitchen Organizer,1,2148,2148
+1517,2025-11-06,Punjab,Grocery,Olive Oil 1L,1,2334,2334
+1518,2025-11-06,Balochistan,Electronics,Wireless Earbuds,1,4665,4665
+1519,2025-11-06,Sindh,Sports,Dumbbell Pair,2,5568,11136
+1520,2025-11-06,Punjab,Fashion,Sneakers,1,7157,7157
+1521,2025-11-06,Islamabad,Electronics,Smart Watch,2,7959,15918
+1522,2025-11-06,Punjab,Home & Living,Wall Clock,1,2680,2680
+1523,2025-11-06,Sindh,Electronics,Bluetooth Speaker,1,6464,6464
+1524,2025-11-07,Punjab,Home & Living,Kitchen Organizer,2,2013,4026
+1525,2025-11-08,Punjab,Fashion,Denim Jacket,3,6434,19302
+1526,2025-11-08,Khyber Pakhtunkhwa,Fashion,Cotton Kurta,2,2964,5928
+1527,2025-11-09,Punjab,Sports,Yoga Mat,2,2310,4620
+1528,2025-11-09,Khyber Pakhtunkhwa,Home & Living,Kitchen Organizer,1,1946,1946
+1529,2025-11-09,Sindh,Fashion,Cotton Kurta,1,2999,2999
+1530,2025-11-09,Khyber Pakhtunkhwa,Home & Living,Table Lamp,3,3007,9021
+1531,2025-11-12,Sindh,Grocery,Olive Oil 1L,3,2266,6798
+1532,2025-11-13,Punjab,Electronics,Smart Watch,1,8716,8716
+1533,2025-11-13,Punjab,Grocery,Dry Fruits Mix 1kg,1,2792,2792
+1534,2025-11-13,Sindh,Sports,Yoga Mat,1,2180,2180
+1535,2025-11-13,Khyber Pakhtunkhwa,Home & Living,Table Lamp,1,2937,2937
+1536,2025-11-14,Punjab,Electronics,Smart Watch,1,8313,8313
+1537,2025-11-14,Punjab,Grocery,Basmati Rice 5kg,1,1801,1801
+1538,2025-11-14,Punjab,Home & Living,Table Lamp,4,2904,11616
+1539,2025-11-14,Khyber Pakhtunkhwa,Grocery,Olive Oil 1L,2,2270,4540
+1540,2025-11-15,Khyber Pakhtunkhwa,Sports,Dumbbell Pair,1,5622,5622
+1541,2025-11-15,Punjab,Grocery,Organic Honey 500g,1,1465,1465
+1542,2025-11-15,Punjab,Fashion,Sneakers,1,7703,7703
+1543,2025-11-15,Punjab,Grocery,Olive Oil 1L,1,2366,2366
+1544,2025-11-15,Punjab,Fashion,Handbag,1,4973,4973
+1545,2025-11-16,Sindh,Electronics,Wireless Earbuds,1,4276,4276
+1546,2025-11-16,Sindh,Electronics,Bluetooth Speaker,1,6432,6432
+1547,2025-11-17,Punjab,Sports,Cricket Bat,1,9344,9344
+1548,2025-11-18,Sindh,Electronics,Power Bank,1,3595,3595
+1549,2025-11-18,Khyber Pakhtunkhwa,Sports,Yoga Mat,1,2192,2192
+1550,2025-11-18,Punjab,Grocery,Dry Fruits Mix 1kg,1,2603,2603
+1551,2025-11-18,Punjab,Fashion,Handbag,4,5450,21800
+1552,2025-11-18,Punjab,Electronics,Power Bank,3,3502,10506
+1553,2025-11-19,Sindh,Home & Living,Table Lamp,2,2974,5948
+1554,2025-11-19,Sindh,Grocery,Organic Honey 500g,3,1440,4320
+1555,2025-11-19,Punjab,Electronics,Smart Watch,2,8096,16192
+1556,2025-11-20,Sindh,Home & Living,Bed Sheet Set,1,4344,4344
+1557,2025-11-21,Punjab,Home & Living,Bed Sheet Set,1,3899,3899
+1558,2025-11-21,Sindh,Electronics,Bluetooth Speaker,1,6463,6463
+1559,2025-11-21,Punjab,Sports,Football,1,3274,3274
+1560,2025-11-21,Sindh,Home & Living,Bed Sheet Set,1,4084,4084
+1561,2025-11-22,Punjab,Electronics,Bluetooth Speaker,1,6491,6491
+1562,2025-11-22,Islamabad,Grocery,Olive Oil 1L,1,2148,2148
+1563,2025-11-22,Sindh,Grocery,Olive Oil 1L,1,2369,2369
+1564,2025-11-23,Balochistan,Grocery,Olive Oil 1L,4,2228,8912
+1565,2025-11-23,Islamabad,Fashion,Cotton Kurta,1,3076,3076
+1566,2025-11-23,Punjab,Home & Living,Table Lamp,1,2953,2953
+1567,2025-11-23,Sindh,Fashion,Handbag,1,5073,5073
+1568,2025-11-23,Punjab,Grocery,Olive Oil 1L,3,2122,6366
+1569,2025-11-23,Islamabad,Home & Living,Wall Clock,3,2680,8040
+1570,2025-11-23,Islamabad,Home & Living,Table Lamp,1,2957,2957
+1571,2025-11-24,Punjab,Sports,Football,1,3562,3562
+1572,2025-11-24,Islamabad,Grocery,Basmati Rice 5kg,2,1838,3676
+1573,2025-11-24,Punjab,Fashion,Denim Jacket,1,7039,7039
+1574,2025-11-24,Punjab,Home & Living,Table Lamp,1,3012,3012
+1575,2025-11-24,Punjab,Fashion,Denim Jacket,1,6626,6626
+1576,2025-11-25,Islamabad,Electronics,Power Bank,1,3807,3807
+1577,2025-11-26,Sindh,Home & Living,Bed Sheet Set,4,4291,17164
+1578,2025-11-26,Khyber Pakhtunkhwa,Fashion,Cotton Kurta,2,3090,6180
+1579,2025-11-26,Islamabad,Electronics,Wireless Earbuds,3,4222,12666
+1580,2025-11-27,Sindh,Fashion,Cotton Kurta,1,3175,3175
+1581,2025-11-27,Khyber Pakhtunkhwa,Fashion,Handbag,2,5449,10898
+1582,2025-11-27,Sindh,Home & Living,Kitchen Organizer,1,1967,1967
+1583,2025-11-28,Punjab,Electronics,Bluetooth Speaker,4,5764,23056
+1584,2025-11-28,Punjab,Fashion,Handbag,2,5193,10386
+1585,2025-11-28,Sindh,Sports,Football,2,3428,6856
+1586,2025-12-01,Punjab,Electronics,Power Bank,1,3766,3766
+1587,2025-12-01,Sindh,Electronics,Smart Watch,1,7883,7883
+1588,2025-12-02,Khyber Pakhtunkhwa,Electronics,Wireless Earbuds,1,4405,4405
+1589,2025-12-04,Punjab,Home & Living,Wall Clock,1,2520,2520
+1590,2025-12-04,Islamabad,Grocery,Organic Honey 500g,1,1412,1412
+1591,2025-12-05,Islamabad,Fashion,Handbag,1,5573,5573
+1592,2025-12-05,Islamabad,Grocery,Organic Honey 500g,2,1353,2706
+1593,2025-12-05,Islamabad,Electronics,Wireless Earbuds,1,4393,4393
+1594,2025-12-05,Islamabad,Home & Living,Table Lamp,1,2930,2930
+1595,2025-12-05,Islamabad,Home & Living,Kitchen Organizer,1,2088,2088
+1596,2025-12-06,Khyber Pakhtunkhwa,Fashion,Sneakers,1,6957,6957
+1597,2025-12-06,Punjab,Fashion,Sneakers,2,7369,14738
+1598,2025-12-06,Sindh,Grocery,Basmati Rice 5kg,1,1949,1949
+1599,2025-12-07,Punjab,Grocery,Dry Fruits Mix 1kg,1,2860,2860
+1600,2025-12-07,Sindh,Fashion,Denim Jacket,1,6921,6921
+1601,2025-12-08,Punjab,Grocery,Olive Oil 1L,1,2231,2231
+1602,2025-12-08,Punjab,Home & Living,Bed Sheet Set,2,4229,8458
+1603,2025-12-08,Sindh,Grocery,Olive Oil 1L,2,2130,4260
+1604,2025-12-08,Balochistan,Home & Living,Table Lamp,4,2925,11700
+1605,2025-12-09,Sindh,Fashion,Denim Jacket,1,6300,6300
+1606,2025-12-09,Punjab,Electronics,Power Bank,1,3612,3612
+1607,2025-12-09,Khyber Pakhtunkhwa,Electronics,Bluetooth Speaker,2,5822,11644
+1608,2025-12-10,Sindh,Electronics,Power Bank,1,3934,3934
+1609,2025-12-10,Sindh,Sports,Cricket Bat,1,8955,8955
+1610,2025-12-10,Punjab,Fashion,Denim Jacket,1,6706,6706
+1611,2025-12-11,Khyber Pakhtunkhwa,Fashion,Cotton Kurta,2,3205,6410
+1612,2025-12-11,Islamabad,Fashion,Sneakers,1,7784,7784
+1613,2025-12-11,Sindh,Home & Living,Bed Sheet Set,1,4261,4261
+1614,2025-12-11,Khyber Pakhtunkhwa,Grocery,Basmati Rice 5kg,1,2033,2033
+1615,2025-12-11,Punjab,Grocery,Organic Honey 500g,1,1436,1436
+1616,2025-12-12,Punjab,Electronics,Wireless Earbuds,1,4647,4647
+1617,2025-12-12,Sindh,Grocery,Dry Fruits Mix 1kg,1,2754,2754
+1618,2025-12-12,Punjab,Home & Living,Table Lamp,4,2864,11456
+1619,2025-12-13,Punjab,Sports,Yoga Mat,4,2039,8156
+1620,2025-12-14,Khyber Pakhtunkhwa,Electronics,Wireless Earbuds,1,4221,4221
+1621,2025-12-14,Sindh,Electronics,Bluetooth Speaker,1,6404,6404
+1622,2025-12-15,Punjab,Grocery,Dry Fruits Mix 1kg,1,2634,2634
+1623,2025-12-15,Punjab,Fashion,Handbag,2,5423,10846
+1624,2025-12-15,Sindh,Home & Living,Bed Sheet Set,2,4108,8216
+1625,2025-12-15,Punjab,Grocery,Dry Fruits Mix 1kg,1,2705,2705
+1626,2025-12-16,Punjab,Electronics,Smart Watch,2,8870,17740
+1627,2025-12-16,Khyber Pakhtunkhwa,Electronics,Wireless Earbuds,1,4527,4527
+1628,2025-12-16,Punjab,Home & Living,Wall Clock,1,2671,2671
+1629,2025-12-16,Balochistan,Electronics,Power Bank,1,3659,3659
+1630,2025-12-16,Punjab,Sports,Football,1,3164,3164
+1631,2025-12-17,Punjab,Fashion,Cotton Kurta,1,3210,3210
+1632,2025-12-17,Khyber Pakhtunkhwa,Electronics,Wireless Earbuds,2,4431,8862
+1633,2025-12-17,Khyber Pakhtunkhwa,Home & Living,Table Lamp,4,2921,11684
+1634,2025-12-17,Punjab,Home & Living,Kitchen Organizer,2,2187,4374
+1635,2025-12-17,Punjab,Electronics,Bluetooth Speaker,1,5809,5809
+1636,2025-12-17,Sindh,Home & Living,Bed Sheet Set,1,4053,4053
+1637,2025-12-18,Sindh,Grocery,Olive Oil 1L,3,2284,6852
+1638,2025-12-19,Sindh,Home & Living,Wall Clock,3,2561,7683
+1639,2025-12-19,Punjab,Electronics,Wireless Earbuds,1,4310,4310
+1640,2025-12-19,Punjab,Sports,Dumbbell Pair,2,6057,12114
+1641,2025-12-19,Sindh,Fashion,Sneakers,2,7069,14138
+1642,2025-12-19,Khyber Pakhtunkhwa,Electronics,Power Bank,2,3572,7144
+1643,2025-12-20,Punjab,Electronics,Smart Watch,1,8273,8273
+1644,2025-12-20,Punjab,Home & Living,Table Lamp,1,2845,2845
+1645,2025-12-20,Balochistan,Grocery,Olive Oil 1L,1,2219,2219
+1646,2025-12-20,Balochistan,Grocery,Dry Fruits Mix 1kg,2,2780,5560
+1647,2025-12-21,Punjab,Fashion,Denim Jacket,1,7040,7040
+1648,2025-12-21,Punjab,Fashion,Handbag,4,5156,20624
+1649,2025-12-21,Sindh,Sports,Yoga Mat,2,2258,4516
+1650,2025-12-21,Islamabad,Electronics,Bluetooth Speaker,2,5741,11482
+1651,2025-12-21,Punjab,Electronics,Bluetooth Speaker,2,6446,12892
+1652,2025-12-22,Sindh,Home & Living,Table Lamp,1,3007,3007
+1653,2025-12-23,Punjab,Grocery,Organic Honey 500g,3,1492,4476
+1654,2025-12-23,Punjab,Grocery,Olive Oil 1L,3,2242,6726
+1655,2025-12-23,Khyber Pakhtunkhwa,Fashion,Sneakers,2,7840,15680
+1656,2025-12-24,Sindh,Fashion,Handbag,3,5667,17001
+1657,2025-12-24,Punjab,Grocery,Dry Fruits Mix 1kg,1,2722,2722
+1658,2025-12-24,Punjab,Home & Living,Wall Clock,2,2700,5400
+1659,2025-12-25,Sindh,Electronics,Wireless Earbuds,2,4522,9044
+1660,2025-12-26,Khyber Pakhtunkhwa,Electronics,Power Bank,2,3695,7390
+1661,2025-12-26,Punjab,Electronics,Smart Watch,1,7844,7844
+1662,2025-12-26,Punjab,Electronics,Wireless Earbuds,4,4634,18536
+1663,2025-12-26,Sindh,Fashion,Handbag,1,5123,5123
+1664,2025-12-27,Punjab,Electronics,Bluetooth Speaker,1,6249,6249
+1665,2025-12-27,Punjab,Fashion,Denim Jacket,1,6596,6596
+1666,2025-12-28,Sindh,Fashion,Handbag,1,5568,5568
+1667,2025-12-28,Sindh,Home & Living,Wall Clock,2,2515,5030

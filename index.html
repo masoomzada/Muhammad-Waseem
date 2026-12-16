@@ -88,6 +88,20 @@
   .foot{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
   .foot a{color:var(--muted);font-weight:700;text-decoration:none}
   .foot a:hover{color:var(--text)}
+
+  .btn-whatsapp{background:#128c4a;color:#fff}
+  .btn-whatsapp:hover{background:#0e733c}
+  .project-img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin:1rem 0 .4rem;display:block;background:#fff}
+  .findings{margin:1rem 0 0 1.15rem;color:var(--muted)}
+  .findings li{padding:.28rem 0}
+  .findings b{color:var(--text)}
+  .card-wide{grid-column:1/-1}
+  details.note-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.5rem;margin-bottom:1rem}
+  details.note-card summary{cursor:pointer;font-weight:800;font-size:1.08rem;color:var(--text)}
+  details.note-card summary:hover{color:var(--accent)}
+  details.note-card p{color:var(--muted);margin-top:.8rem}
+  details.note-card code{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:.08rem .4rem;color:var(--accent)}
+  .learning-status{display:inline-block;background:rgba(250,204,21,.16);color:#fde68a;font-weight:800;font-size:.8rem;border-radius:999px;padding:.22rem .7rem;margin-left:.5rem;vertical-align:middle}
   @media (max-width:900px){
     .hero-grid,.grid2,.contact-grid{grid-template-columns:1fr}
     .grid3{grid-template-columns:1fr}
@@ -112,6 +126,8 @@
       <li><a href="#education">Education</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#learning">Learning</a></li>
+      <li><a href="#notes">Notes</a></li>
       <li><a href="#services">Services</a></li>
       <li><a class="pill" href="#contact">Contact</a></li>
     </ul>
@@ -222,8 +238,8 @@
   <section id="projects">
     <div class="wrap">
       <p class="eyebrow">Selected Work</p>
-      <h2>Academic projects</h2>
-      <p class="lead" style="margin-bottom:1.6rem">Projects that connect classroom learning with practical application.</p>
+      <h2>Projects</h2>
+      <p class="lead" style="margin-bottom:1.6rem">Data, database and academic projects — with code, data and charts you can open and check.</p>
       <div class="grid2">
         <article class="card">
           <span class="tag">01 · Database</span>
@@ -236,12 +252,13 @@
                  demo on this page, copy the demo iframe/embed code from your original
                  index.html and paste it here. -->
             <a class="btn btn-primary" href="https://muhammad-waseem-psi.vercel.app/#projects" target="_blank" rel="noopener">▶ Live Demo</a>
+            <a class="btn btn-plain" href="hotel-queries.sql" target="_blank" rel="noopener">SQL Queries</a>
             <!-- TODO (Muhammad): add your code and ERD links, for example:
             <a class="btn btn-plain" href="https://github.com/masoomzada/YOUR-REPO" target="_blank" rel="noopener">GitHub Code</a>
             <a class="btn btn-plain" href="YOUR-ERD-IMAGE-OR-PDF" target="_blank" rel="noopener">ERD / Schema</a>
             -->
           </div>
-          <p class="note">Demo opens on the current live site. Code and ERD links will be added here.</p>
+          <p class="note">Demo opens on the current live site. The SQL file documents the schema (tables, keys, relationships) and 10 useful queries.</p>
         </article>
         <article class="card">
           <span class="tag">02 · Mathematics</span>
@@ -257,31 +274,100 @@
         </article>
       </div>
 
-      <h2 style="margin-top:3rem">Data projects — in progress</h2>
-      <p class="lead" style="margin-bottom:1.6rem">These are projects I am currently building to strengthen my data portfolio. They are <strong>not finished yet</strong> — each card will be updated with screenshots, findings and a GitHub link when the work is complete.</p>
-      <div class="grid3">
-        <article class="card">
-          <span class="tag tag-progress">In Progress</span>
-          <h3>Python / Pandas Data Analysis</h3>
-          <p>Exploratory data analysis of a real dataset with Python, Pandas and Matplotlib: cleaning the data, asking questions, and charting what the data shows.</p>
-          <ul class="pills"><li>Python</li><li>Pandas</li><li>Matplotlib</li></ul>
-          <p class="note">Status: in progress — results and GitHub link coming when finished.</p>
+      <h2 style="margin-top:3rem">Data projects</h2>
+      <p class="lead" style="margin-bottom:1.6rem">Completed practice projects with open code and data. The sales dataset is a <strong>clearly-labelled sample</strong> created for learning — not real company data — and every number below was computed by the linked Python script.</p>
+      <div class="grid2">
+        <article class="card card-wide">
+          <span class="tag">03 · Python / Pandas</span>
+          <h3>Sales Data Analysis</h3>
+          <p>Exploratory analysis of a sample e-commerce sales dataset (667 orders, January–December 2025) using Python, Pandas and Matplotlib: cleaning checks, monthly/category/region revenue, and charts.</p>
+          <img class="project-img" src="sales-chart-month.png" width="1600" height="736" alt="Bar chart of sample sales revenue by month in 2025, with December highlighted as the highest month" loading="lazy">
+          <img class="project-img" src="sales-chart-category.png" width="1440" height="736" alt="Bar chart of sample sales revenue by category, with Electronics highest, followed by Fashion" loading="lazy">
+          <ul class="findings">
+            <li><b>Total revenue:</b> PKR 4,581,126 from 667 orders (1,054 units); average order value PKR 6,868.</li>
+            <li><b>Best month:</b> December 2025 — PKR 546,701.</li>
+            <li><b>Best category:</b> Electronics — PKR 1,595,447 (34.8% of revenue), followed by Fashion.</li>
+            <li><b>Best region:</b> Punjab — PKR 2,130,241 (46.5% of revenue).</li>
+            <li><b>Top product:</b> Smart Watch — PKR 559,463. Second-half revenue was 31.9% higher than the first half.</li>
+          </ul>
+          <ul class="pills"><li>Python</li><li>Pandas</li><li>Matplotlib</li><li>Sample Dataset</li></ul>
+          <div class="project-links">
+            <a class="btn btn-primary" href="analysis.py" target="_blank" rel="noopener">View Python Code</a>
+            <a class="btn btn-plain" href="sales_sample.csv" download>Download Sample Data (CSV)</a>
+          </div>
         </article>
         <article class="card">
-          <span class="tag tag-progress">In Progress</span>
-          <h3>SQL Analysis Project</h3>
-          <p>Answering business-style questions from a relational database using joins, GROUP BY, subqueries and aggregation, with the queries documented step by step.</p>
-          <ul class="pills"><li>SQL</li><li>MySQL</li><li>PostgreSQL</li></ul>
-          <p class="note">Status: in progress — queries and findings coming when finished.</p>
+          <span class="tag">04 · SQL / Database</span>
+          <h3>Hotel SQL Queries</h3>
+          <p>A documented MySQL file for the Hotel Management System: schema highlights (tables, primary/foreign keys, junction table) plus 10 practical queries — revenue by room type, monthly trend, occupancy, top guests, available rooms with NOT EXISTS, and a subquery for above-average guests.</p>
+          <ul class="pills"><li>MySQL</li><li>JOINs</li><li>GROUP BY</li><li>Subqueries</li></ul>
+          <div class="project-links">
+            <a class="btn btn-primary" href="hotel-queries.sql" target="_blank" rel="noopener">View SQL File</a>
+          </div>
         </article>
         <article class="card">
-          <span class="tag tag-progress">In Progress</span>
-          <h3>Excel / Power BI Dashboard</h3>
-          <p>A reporting dashboard built from spreadsheet data: cleaned tables, PivotTables and charts in Excel, then an interactive view in Power BI.</p>
-          <ul class="pills"><li>Excel</li><li>Power BI</li><li>Dashboard</li></ul>
-          <p class="note">Status: in progress — dashboard screenshots coming when finished.</p>
+          <span class="tag">05 · Excel</span>
+          <h3>Excel Sales Dashboard</h3>
+          <p>The same sample sales data as an Excel workbook: a Dashboard sheet with live KPI formulas (total revenue, orders, units, average order value), category/region/month summary tables using SUMIF and SUMPRODUCT, and two native Excel charts — plus the full Data sheet with filters.</p>
+          <ul class="pills"><li>Excel</li><li>Formulas</li><li>Dashboard</li><li>Charts</li></ul>
+          <div class="project-links">
+            <a class="btn btn-primary" href="sales-dashboard.xlsx" download>Download Dashboard (.xlsx)</a>
+            <a class="btn btn-plain" href="sales_sample.csv" download>Sample Data (CSV)</a>
+          </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS & LEARNING (honest: no certificates claimed yet) -->
+  <section id="learning">
+    <div class="wrap">
+      <p class="eyebrow">Certifications &amp; Learning</p>
+      <h2>Currently learning</h2>
+      <p class="lead" style="margin-bottom:1.6rem">I do not claim certificates I have not earned. This is what I am actively studying alongside my degree, with project practice for each topic.</p>
+      <!-- TODO (Muhammad): when you complete a real certificate/course, add it here
+           with the issuer, date and verification link. -->
+      <div class="grid3">
+        <article class="card">
+          <h3>Power BI <span class="learning-status">In Progress</span></h3>
+          <p>Building interactive dashboards: importing and modelling data, basic DAX measures, and clear visual reporting. Current level: basic, practising with the sample sales data from my projects.</p>
+        </article>
+        <article class="card">
+          <h3>Machine Learning Fundamentals <span class="learning-status">In Progress</span></h3>
+          <p>Linear and logistic regression and gradient descent, connecting the mathematics from my degree (linear algebra, calculus, probability) to how models actually learn.</p>
+        </article>
+        <article class="card">
+          <h3>Data Analytics Practice <span class="learning-status">Ongoing</span></h3>
+          <p>Regular hands-on practice in Python/Pandas, SQL and Excel — cleaning data, asking precise questions, and presenting findings honestly, as shown in the projects above.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTES / BLOG -->
+  <section id="notes">
+    <div class="wrap">
+      <p class="eyebrow">Notes</p>
+      <h2>Short notes on data &amp; mathematics</h2>
+      <p class="lead" style="margin-bottom:1.6rem">Small write-ups from my studies — click a title to read.</p>
+
+      <details class="note-card">
+        <summary>Why statistics matters in data analysis</summary>
+        <p>Data analysis is not only making charts; it is deciding what the numbers can and cannot prove. Statistics gives us the language for that: averages describe the centre, spread (like standard deviation) shows how much values vary, and probability reminds us that a difference between two groups can happen by chance.</p>
+        <p>In my sample sales project, for example, December had the highest revenue. Before calling December “the best month” for a real business, a statistician would ask: is this a real seasonal pattern, or one lucky month? That habit — checking uncertainty before concluding — is exactly what my mathematics degree trains, and it is why statistics is the first tool I reach for in data work.</p>
+      </details>
+
+      <details class="note-card">
+        <summary>SQL JOINs in simple words</summary>
+        <p>A JOIN connects rows from two tables using a shared key. In my Hotel Management System, the <code>bookings</code> table stores only IDs, so to answer “who is checking in today, and into which room?” I join three tables:</p>
+        <p><code>bookings → guests</code> (for the guest name) and <code>bookings → rooms</code> (for the room number). An <code>INNER JOIN</code> keeps only rows that match on both sides, while a <code>LEFT JOIN</code> keeps every row from the left table even when there is no match — useful for questions like “which rooms have never been booked?” You can see both ideas in my <a href="hotel-queries.sql">hotel-queries.sql</a> file.</p>
+      </details>
+
+      <details class="note-card">
+        <summary>Cleaning data with Pandas</summary>
+        <p>Real data is messy: duplicate rows, missing values, dates stored as text. In Pandas my first steps are always the same — load the file, check its shape, remove duplicate IDs with <code>drop_duplicates</code>, drop or fill missing values deliberately (never silently), and convert dates with <code>pd.to_datetime</code> so months can be grouped correctly.</p>
+        <p>Only after cleaning do I calculate totals and draw charts. Skipping cleaning is how wrong numbers get published with confidence. My <a href="analysis.py">analysis.py</a> shows this workflow on the sample sales dataset, from raw CSV to findings and charts.</p>
+      </details>
     </div>
   </section>
 
@@ -338,6 +424,7 @@
             <li><b>Availability:</b> Open to internships and entry-level data roles</li>
           </ul>
           <div class="cta-row">
+            <a class="btn btn-whatsapp" href="https://wa.me/923298487207?text=Assalam%20o%20alaikum%20Muhammad%2C%20main%20aap%20ki%20portfolio%20website%20se%20rabta%20kar%20raha%20hoon." target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
             <a class="btn btn-primary" href="mailto:masoomzada09@gmail.com">Email Me</a>
             <a class="btn btn-ghost" href="resume.pdf" download>Download Résumé</a>
           </div>
@@ -345,6 +432,10 @@
         <article class="card">
           <h3>Send a message</h3>
           <p>This form opens your own email app with the message filled in — no account or sign-up needed.</p>
+          <!-- NOTE: This form uses mailto (opens the visitor's email app) because a static
+               site has no backend. For a real in-page form, create a free account with a
+               form service (e.g. Formspree/Web3Forms), activate/verify the email, and
+               replace the form action with the endpoint they give you. -->
           <form action="mailto:masoomzada09@gmail.com" method="post" enctype="text/plain">
             <label for="f-name">Your name</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required>
@@ -407,6 +498,10 @@
   .wai-form{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid rgba(255,255,255,.14)}
   #waseemAiInput{flex:1;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:#071426;color:#fff;padding:.65rem .95rem;font-size:.95rem}
   .wai-send{background:#2563eb;color:#fff;border:none;border-radius:999px;padding:.65rem 1.05rem;font-weight:800;cursor:pointer}
+  .wai-wa{display:block;margin:0 1rem .7rem;background:#128c4a;color:#fff;text-align:center;text-decoration:none;font-weight:800;border-radius:999px;padding:.6rem 1rem}
+  .wai-wa:hover{background:#0e733c}
+  .wai-mic{background:#102a4f;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;width:44px;cursor:pointer;font-size:1.05rem}
+  .wai-mic.listening{background:#b91c1c}
 </style>
 <button id="waseemAiBtn" aria-haspopup="dialog" aria-expanded="false">💬 Wasii AI</button>
 <div id="waseemAiPanel" role="dialog" aria-label="Wasii AI chat">
@@ -421,8 +516,12 @@
     <button class="wai-chip" type="button">Education?</button>
     <button class="wai-chip" type="button">Contact kaise karoon?</button>
     <button class="wai-chip" type="button">Internship ke liye available hai?</button>
+    <button class="wai-chip" type="button">Data project batao</button>
+    <button class="wai-chip" type="button">Excel dashboard?</button>
   </div>
+  <a class="wai-wa" href="https://wa.me/923298487207?text=Assalam%20o%20alaikum%20Muhammad%2C%20main%20aap%20ki%20website%20se%20rabta%20kar%20raha%20hoon." target="_blank" rel="noopener">💬 Muhammad se WhatsApp par baat karein</a>
   <form class="wai-form" id="waseemAiForm">
+    <button class="wai-mic" id="waseemAiMic" type="button" aria-label="Awaaz se sawal poochein" title="Awaaz se sawal poochein">🎤</button>
     <input id="waseemAiInput" type="text" placeholder="Apna sawal likhein..." autocomplete="off" aria-label="Apna sawal likhein">
     <button class="wai-send" type="submit">Bhejein</button>
   </form>
@@ -437,10 +536,17 @@
     q=q.toLowerCase();
     function has(){for(var i=0;i<arguments.length;i++){if(q.indexOf(arguments[i])!==-1)return true;}return false;}
     if(has('salam','hello','hi','hey','assalam'))return 'Wa alaikum assalam! Main Wasii AI hoon. Aap Muhammad Waseem ki education, skills, projects ya contact ke baare mein kuch bhi pooch sakte hain.';
-    if(has('cgpa','gpa','marks','grade'))return 'CGPA website par likha nahi hai. Is ke liye aap Muhammad se email ya WhatsApp par rabta kar sakte hain: masoomzada09@gmail.com · +92 329 8487207';
     if(has('education','taleem','parhai','university','degree','semester','bzu','student','study','college'))return 'Muhammad Waseem Bahauddin Zakariya University (BZU), Multan mein BS Mathematics ke student hain (2024–2028), is waqt 5th semester mein hain. Un ke ahem subjects mein Statistics, Probability, Linear Algebra, Numerical Analysis aur Calculus shamil hain.';
+    if(has('sales','data project','pandas project','analysis project','dataset','chart','revenue'))return 'Muhammad ka Sales Data Analysis project aik clearly-labelled sample dataset par hai (667 orders, 2025). Ahem findings:\n• Total revenue PKR 4,581,126, average order value PKR 6,868\n• Best month: December 2025 (PKR 546,701)\n• Best category: Electronics (34.8%)\n• Best region: Punjab (46.5%)\nPython code (analysis.py), sample data (sales_sample.csv) aur charts Projects section mein mojood hain.';
+    if(has('excel','dashboard','xlsx','workbook','spreadsheet'))return 'Excel Sales Dashboard bhi mojood hai — Dashboard sheet mein live KPI formulas, category/region/month ki summary tables aur do Excel charts hain. Projects section se sales-dashboard.xlsx download kar sakte hain.';
+    if(has('sql quer','queries','hotel-queries','join','group by','subquer'))return 'Hotel SQL project mein hotel-queries.sql file hai: schema (tables, keys, relationships) aur 10 queries — revenue by room type, occupancy, top guests, available rooms aur subqueries. Projects section mein link mojood hai.';
+    if(has('blog','notes','article','likha','post'))return 'Website ke Notes section mein teen short articles hain: statistics data analysis mein kyun ahem hai, SQL JOINs asaan alfaaz mein, aur Pandas se data saaf karna. Upar menu mein Notes par click karein.';
+    if(has('certificate','certification','course','seekh','learning','power bi seekh'))return 'Muhammad is waqt Power BI, Machine Learning fundamentals aur Data Analytics practice seekh rahe hain. Website par koi aisa certificate claim nahi kiya gaya jo haasil na ho — tafseel Learning section mein hai.';
+    if(has('analytics','visitor','traffic','kitne log'))return 'Website par Vercel Web Analytics ka script laga diya gaya hai. Vercel dashboard mein Analytics enable karne ke baad visitors ki tadaad wahan nazar aayegi.';
+    if(has('domain','website kis','kis ne banayi','vercel'))return 'Ye portfolio website Vercel par live hai: muhammad-waseem-psi.vercel.app. Is mein Muhammad ke projects, skills, résumé aur main — Wasii AI — shamil hoon.';
+    if(has('voice','awaaz','mic','bol kar'))return 'Aap neeche mic 🎤 button daba kar awaaz se bhi sawal pooch sakte hain, agar aap ka browser voice input support karta ho.';
     if(has('skill','hunar','python','sql','excel','power bi','pandas','database','mysql','machine learning','ml','technology','tools','aata hai','ata hai'))return 'Muhammad ki ahem skills ye hain:\n• Python (Pandas, NumPy, Matplotlib)\n• SQL, MySQL aur PostgreSQL — database design, joins, normalization\n• Excel aur Power BI (basic)\n• HTML, CSS aur foundational JavaScript\n• Machine Learning ke fundamentals\n• Mathematics, statistics aur problem solving';
-    if(has('project','hotel','algebra','kaam kiya','portfolio work'))return 'Muhammad ke projects:\n1) Hotel Management System — MySQL database project rooms, guests, bookings, billing aur staff roles ke saath, live demo website par mojood hai.\n2) Algebra Project — abstract algebra concepts ko interactive web format mein pesh karne ka academic project.\nIs ke ilawa Python/Pandas, SQL aur Power BI ke data projects par kaam jaari hai.';
+    if(has('project','hotel','algebra','kaam kiya','portfolio work'))return 'Muhammad ke projects:\n1) Hotel Management System — MySQL database project rooms, guests, bookings, billing aur staff roles ke saath, live demo website par mojood hai.\n2) Algebra Project — abstract algebra concepts ko interactive web format mein pesh karne ka academic project.\n3) Sales Data Analysis (Python/Pandas, sample dataset, charts aur findings ke saath).\n4) Hotel SQL Queries file.\n5) Excel Sales Dashboard download ke liye mojood hai.';
     if(has('contact','rabta','email','number','phone','whatsapp','call','message'))return 'Muhammad se rabta is tarah kar sakte hain:\nEmail: masoomzada09@gmail.com\nPhone / WhatsApp: +92 329 8487207\nGitHub: github.com/masoomzada\nLinkedIn website ke Contact section mein diya gaya hai.';
     if(has('internship','job','nokri','naukri','hire','available','availability','opportunity'))return 'Ji haan, Muhammad internships aur entry-level Data Analyst / Python roles ke liye available hain, aur chhote data ya database projects bhi le sakte hain. Rabta: masoomzada09@gmail.com · WhatsApp +92 329 8487207';
     if(has('service','madad','help','freelance','data analysis','dashboard'))return 'Muhammad in cheezon mein madad kar sakte hain: Data Analysis, Python Development, SQL & Database Management, Excel Data Management, simple Web Development aur Mathematics Support.';
@@ -468,7 +574,20 @@
   form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);input.value='';});
   var chips=document.querySelectorAll('.wai-chip');
   for(var i=0;i<chips.length;i++){chips[i].addEventListener('click',function(){ask(this.textContent);});}
+  var mic=document.getElementById('waseemAiMic');
+  var SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRec){mic.style.display='none';}
+  else{
+    var rec=new SpeechRec();rec.lang='ur-PK';rec.interimResults=false;
+    rec.onresult=function(e){var t=e.results[0][0].transcript;input.value=t;ask(t);input.value='';};
+    rec.onend=function(){mic.classList.remove('listening');};
+    rec.onerror=function(){mic.classList.remove('listening');add('Awaaz samajh nahi aayi, baraye meharbani likh kar pooch lein.','bot');};
+    mic.addEventListener('click',function(){mic.classList.add('listening');try{rec.start();}catch(e){mic.classList.remove('listening');}});
+  }
 })();
 </script>
+<!-- Vercel Web Analytics: enable it in the Vercel dashboard
+     (Project > Analytics > Enable) for visitor statistics to start recording. -->
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
