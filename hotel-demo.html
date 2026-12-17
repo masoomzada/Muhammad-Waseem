@@ -28,12 +28,12 @@ h2{font-size:1.05rem;margin:22px 0 10px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .badge{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
 .Available,.Checked-Out{color:var(--ok)}.Occupied,.Checked-In{color:var(--accent)}.Maintenance,.Cancelled{color:var(--bad)}.Reserved{color:var(--warn)}
-button.b,select,input{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+button.b,select,input{font:inherit;min-width:0;max-width:100%;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 button.b{cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
 button.g{background:none;color:var(--text);border-color:var(--line)}
 button.d{background:none;color:var(--bad);border-color:var(--bad)}
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
-label{font-size:.8rem;color:var(--muted);display:grid;gap:4px}
+label{font-size:.8rem;color:var(--muted);display:grid;gap:4px;min-width:0}
 details.card summary{cursor:pointer;font-weight:600}
 details form{margin-top:12px}
 dialog{width:min(520px,calc(100% - 24px));border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);padding:18px}
@@ -59,6 +59,7 @@ td{padding:5px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:ri
 .cal-day .dn{font-weight:700;font-size:.85rem;margin-bottom:4px}
 .cal-chip{display:block;font-size:.68rem;line-height:1.35;border:1px solid currentColor;border-radius:6px;padding:1px 5px;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:640px){.cal-day{min-height:64px;padding:4px}.cal-chip{font-size:.6rem;padding:0 3px}}
+.alert{cursor:pointer}.alert:hover{border-color:var(--accent)}.alert b{color:var(--warn)}.roomopt{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:var(--card);cursor:pointer}.roomopt.sel{border-color:var(--accent);outline:2px solid var(--accent)}.bigbtn{display:block;width:100%;padding:14px;font-size:1.05rem;text-align:center}
 .live{color:#ff5d5d;font-size:.72rem;font-weight:700}.cam.off .live{color:var(--muted)}
 </style>
 </head>
@@ -82,7 +83,7 @@ function seed(){
   const rn=[['101',1],['102',1],['201',2],['202',2],['203',2],['301',3],['302',3],['303',3],['401',4],['402',4]];
   const rooms=rn.map(([no,t],i)=>({id:i+1,no,type:t,maint:no==='303'}));
   const gn=[['Ali','Raza','Multan'],['Ayesha','Khan','Lahore'],['Usman','Ahmed','Karachi'],['Fatima','Noor','Islamabad'],['Hassan','Iqbal','Faisalabad'],['Sara','Malik','Multan'],['Bilal','Hussain','Lahore'],['Zainab','Tariq','Rawalpindi']];
-  const guests=gn.map(([f,l,c],i)=>({id:i+1,name:f+' '+l,phone:'030'+(i+1)+'-2000'+(i+1)+'00',city:c}));
+  const guests=gn.map(([f,l,c],i)=>({id:i+1,name:f+' '+l,phone:'030'+(i+1)+'-2000'+(i+1)+'00',city:c,cnic:'3520'+(i+1)+'-123456'+(i+1)+'-'+((i%9)+1)}));
   const services=[['Breakfast',800],['Laundry',500],['Airport Pickup',2500],['Spa Session',4000],['Room Service',1500],['Extra Bed',3000]].map(([name,price],i)=>({id:i+1,name,price}));
   const B=(id,g,r,a,b,n,st,sv=[],pay=[])=>({id,guest:g,room:r,in:add(a),out:add(b),n,status:st,rate:types.find(t=>t.id===rooms[r-1].type).price,svc:sv,pay:pay.map(([amt,m])=>({amt,m,date:add(a)}))});
   const bookings=[
@@ -95,7 +96,7 @@ function seed(){
     B(7,8,10,8,11,4,'Reserved',[],[[20000,'Bank Transfer']]),
     B(8,1,3,13,16,2,'Reserved',[],[[5000,'Online']]),
     B(9,3,1,-4,-2,1,'Cancelled')];
-  return {types,rooms,guests,services,bookings};
+  return {types,rooms,guests,services,bookings,settings:{taxRate:0}};
 }
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.rooms)S=seed();
@@ -108,7 +109,10 @@ const guest=id=>S.guests.find(g=>g.id===id);
 const nights=b=>days(b.in,b.out);
 const roomChg=b=>b.status==='Cancelled'?0:nights(b)*b.rate;
 const svcChg=b=>b.svc.reduce((t,x)=>t+x.q*S.services.find(s=>s.id===x.s).price,0);
-const total=b=>roomChg(b)+svcChg(b);
+const subtotal=b=>roomChg(b)+svcChg(b);
+const taxRate=()=>Math.max(0,Math.min(100,+(S.settings&&S.settings.taxRate)||0));
+const taxAmt=b=>b.status==='Cancelled'?0:Math.round(subtotal(b)*taxRate()/100);
+const total=b=>subtotal(b)+taxAmt(b);
 const paid=b=>b.pay.reduce((t,p)=>t+p.amt,0);
 const due=b=>total(b)-paid(b);
 const roomStatus=r=>r.maint?'Maintenance':S.bookings.some(b=>b.room===r.id&&b.status==='Checked-In')?'Occupied':'Available';
@@ -119,9 +123,10 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
 const badge=s=>`<span class="badge ${s}">${s}</span>`;
 
 let tab='Dashboard',filter='All',q='',bq='',calSel=TODAY,calY=+TODAY.slice(0,4),calM=+TODAY.slice(5,7)-1;
+let pubMode=false,pbDone=null;let pb={a:add(1),b:add(3),n:1,typeId:0,roomId:0};
 const LABEL={Home:'My Dashboard',Menu:'Menu Card',Eye:'Hotel Eye',orders:'Orders',hk:'Housekeeping',elec:'Electrical',plumb:'Plumbing',promo:'Promotion',bell:'Bell Boy'};
 function draw(){
-  ensure();if(!me){loginView();return}const TABS=tabsFor(me.role);if(!TABS.includes(tab))tab=TABS[0];who();document.getElementById('nav').innerHTML=TABS.map(t=>`<button class="${t===tab?'on':''}" onclick="go('${t}')">${LABEL[t]||t}</button>`).join('');
+  ensure();if(!me){if(pubMode)publicView();else loginView();return}const TABS=tabsFor(me.role);if(!TABS.includes(tab))tab=TABS[0];who();document.getElementById('nav').innerHTML=TABS.map(t=>`<button class="${t===tab?'on':''}" onclick="go('${t}')">${LABEL[t]||t}</button>`).join('');
   const v=document.getElementById('view');
   v.innerHTML=({Dashboard:dash,Rooms:rooms,Guests:guests,Bookings:bookings,Staff:staffView,Payroll:payroll,Expenses:expenses,Devices:devices,Home:home,Menu:menuView,Attendance:attView,Eye:eye,Reports:reports,Calendar:calendarView}[tab]||(()=>modView(tab)))();
   if(tab==='Reports')drawCharts();
@@ -139,20 +144,28 @@ function dash(){
   const arr=S.bookings.filter(b=>b.status==='Reserved'&&b.in<=TODAY),dep=S.bookings.filter(b=>b.status==='Checked-In'&&b.out<=TODAY);
   const st=(a,b)=>`<div class="card stat"><b>${a}</b><span>${b}</span></div>`;
   return `<div class="grid">${st(Math.round(100*occ/S.rooms.length)+'%','Occupancy')}${st(act.length-occ,'Rooms available')}${st(S.bookings.filter(b=>b.status==='Checked-In').length,'Guests in house')}${st(money(rec),'Received')}${st(money(out),'Outstanding')}</div>
+  ${alertsHtml()}
   <h2>Arrivals due</h2><div class="list">${arr.map(bookRow).join('')||'<div class="empty">No arrivals due.</div>'}</div>
   <h2>Departures due</h2><div class="list">${dep.map(bookRow).join('')||'<div class="empty">No departures due.</div>'}</div>
-  ${can(['GM'])?`<h2>Data</h2><div class="acts" style="margin-top:0"><button class="b g" onclick="backupData()">⬇ Backup data (JSON)</button><label class="b g" style="cursor:pointer">⬆ Restore backup<input type="file" accept=".json,application/json" style="display:none" onchange="restoreData(this)"></label>${can([])?'<button class="b d" id="rst" onclick="reset()">Reset sample data</button>':''}</div>`:''}`}
+  ${can(['GM'])?`<h2>Data</h2><div class="acts" style="margin-top:0"><button class="b g" onclick="backupData()">⬇ Backup data (JSON)</button><label class="b g" style="cursor:pointer">⬆ Restore backup<input type="file" accept=".json,application/json" style="display:none" onchange="restoreData(this)"></label>${can([])?'<button class="b d" id="rst" onclick="reset()">Reset sample data</button>':''}</div>
+  ${me.role==='Admin'?`<h2>Settings (Admin only)</h2><div class="card row"><div><b>Invoice tax rate</b><div class="sub">Applied to room + service charges on bills and invoices. 0% = no tax.</div></div><div class="row"><input id="taxRate" type="number" min="0" max="100" step="0.5" value="${taxRate()}" style="width:90px"><span>%</span><button class="b" onclick="setTax()">Save tax rate</button></div></div>`:''}`:''}`}
 
 function rooms(){
   return `<div class="grid">${S.rooms.map(r=>{const s=roomStatus(r);return `<div class="card"><b>Room ${r.no}</b><div class="sub">${type(r).name} · ${type(r).cap} guest(s)<br>${money(type(r).price)}/night</div><div class="row" style="margin-top:8px">${badge(s)}${s!=='Occupied'&&can(['Receptionist','HK Head'])?`<button class="b g" onclick="maint(${r.id})">${r.maint?'Reopen':'Maintenance'}</button>`:''}</div></div>`}).join('')}</div>`}
 function maint(id){const r=room(id);r.maint=!r.maint;save();draw()}
 
 function guests(){
-  const list=S.guests.filter(g=>g.name.toLowerCase().includes(q.toLowerCase()));
-  return `<details class="card"><summary>＋ Add guest</summary><form onsubmit="addGuest(event)"><label>Name<input name="n" required></label><label>Phone<input name="p" required inputmode="tel"></label><label>City<input name="c"></label><button class="b">Save guest</button></form></details>
-  <div class="row"><h2>Guests (${S.guests.length})</h2><button class="b g" onclick="exportGuests()">⬇ Export CSV</button></div><input style="width:100%;margin-bottom:10px" placeholder="Search by name" value="${esc(q)}" oninput="q=this.value;draw();const i=document.querySelector('#view input[placeholder]');i.focus();i.setSelectionRange(q.length,q.length)">
-  <div class="list">${list.map(g=>{const n=S.bookings.filter(b=>b.guest===g.id&&b.status!=='Cancelled').length;return `<div class="card row"><div><b>${esc(g.name)}</b><div class="sub">${esc(g.phone)} · ${esc(g.city||'-')}</div></div><span class="sub">${n} stay(s)</span></div>`}).join('')||'<div class="empty">No guests found.</div>'}</div>`}
-function addGuest(e){e.preventDefault();const f=e.target;S.guests.push({id:Math.max(0,...S.guests.map(g=>g.id))+1,name:f.n.value.trim(),phone:f.p.value.trim(),city:f.c.value.trim()});save();toast('Guest added');draw()}
+  const needle=q.toLowerCase(),digits=q.replace(/\D/g,'');
+  const list=S.guests.filter(g=>g.name.toLowerCase().includes(needle)||(g.phone||'').toLowerCase().includes(needle)||(g.city||'').toLowerCase().includes(needle)||(digits&&(g.cnic||'').replace(/\D/g,'').includes(digits)));
+  return `<details class="card"><summary>＋ Add guest</summary><form onsubmit="addGuest(event)"><label>Name<input name="n" required></label><label>Phone<input name="p" required inputmode="tel"></label><label>CNIC<input name="cnic" required inputmode="numeric" placeholder="35202-1234567-1" maxlength="15" oninput="fmtCnic(this)"></label><label>City<input name="c"></label><button class="b">Save guest</button></form></details>
+  <div class="row"><h2>Guests (${S.guests.length})</h2><button class="b g" onclick="exportGuests()">⬇ Export CSV</button></div><input style="width:100%;margin-bottom:10px" placeholder="Search by name, phone, CNIC or city" value="${esc(q)}" oninput="q=this.value;draw();const i=document.querySelector('#view input[placeholder^=Search]');i.focus();i.setSelectionRange(q.length,q.length)">
+  <div class="list">${list.map(g=>{const n=S.bookings.filter(b=>b.guest===g.id&&b.status!=='Cancelled').length;return `<div class="card row"><div><b>${esc(g.name)}</b><div class="sub">${esc(g.phone)} · ${esc(g.city||'-')}<br>CNIC ${maskCnic(g.cnic)}</div></div><div class="row"><span class="sub">${n} stay(s)</span><button class="b g" onclick="editGuest(${g.id})">Edit</button></div></div>`}).join('')||'<div class="empty">No guests found.</div>'}</div>`}
+function fmtCnic(el){const d=el.value.replace(/\D/g,'').slice(0,13);el.value=d.length>12?d.slice(0,5)+'-'+d.slice(5,12)+'-'+d.slice(12):d.length>5?d.slice(0,5)+'-'+d.slice(5):d}
+const validCnic=v=>/^\d{5}-\d{7}-\d$/.test((v||'').trim());
+const maskCnic=v=>validCnic(v)?v.slice(0,5)+'-*******-'+v.slice(14):'Not recorded';
+function addGuest(e){e.preventDefault();const f=e.target;if(!validCnic(f.cnic.value))return toast('Enter CNIC as 35202-1234567-1');S.guests.push({id:Math.max(0,...S.guests.map(g=>g.id))+1,name:f.n.value.trim(),phone:f.p.value.trim(),cnic:f.cnic.value.trim(),city:f.c.value.trim()});save();toast('Guest added');draw()}
+function editGuest(id){const g=guest(id),d=document.getElementById('dlg');d.innerHTML=`<b>Edit guest</b><form onsubmit="saveGuest(event,${id})" style="grid-template-columns:1fr;margin-top:10px"><label>Name<input name="n" value="${esc(g.name)}" required></label><label>Phone<input name="p" value="${esc(g.phone)}" required inputmode="tel"></label><label>CNIC<input name="cnic" value="${esc(g.cnic||'')}" required inputmode="numeric" placeholder="35202-1234567-1" maxlength="15" oninput="fmtCnic(this)"></label><label>City<input name="c" value="${esc(g.city||'')}"></label><div class="acts"><button class="b">Save</button><button type="button" class="b g" onclick="document.getElementById('dlg').close()">Cancel</button></div></form>`;d.showModal()}
+function saveGuest(e,id){e.preventDefault();const f=e.target;if(!validCnic(f.cnic.value))return toast('Enter CNIC as 35202-1234567-1');Object.assign(guest(id),{name:f.n.value.trim(),phone:f.p.value.trim(),cnic:f.cnic.value.trim(),city:f.c.value.trim()});save();document.getElementById('dlg').close();toast('Guest updated');draw()}
 
 function bookings(){
   const st=['All','Reserved','Checked-In','Checked-Out','Cancelled'];
@@ -179,10 +192,10 @@ function addBooking(e){e.preventDefault();const f=e.target,a=f.a.value,b=f.b.val
 function bill(id){const b=S.bookings.find(x=>x.id===id),g=guest(b.guest),r=room(b.room),d=document.getElementById('dlg');
   const ck=can('Receptionist'),act=!can(['Receptionist','Reservation'])||!ck&&b.status!=='Reserved'?'':!ck?`<button class="b d" onclick="setSt(${id},'Cancelled')">Cancel</button>`:b.status==='Reserved'?`<button class="b" onclick="setSt(${id},'Checked-In')">Check in</button><button class="b d" onclick="setSt(${id},'Cancelled')">Cancel</button>`:b.status==='Checked-In'?`<button class="b" onclick="setSt(${id},'Checked-Out')">Check out</button>`:'';
   const live=can(['Receptionist','Accountant'])&&(b.status!=='Cancelled'&&b.status!=='Checked-Out'||due(b)>0&&b.status!=='Cancelled');
-  d.innerHTML=`<div class="row"><b>Booking #${b.id}</b>${badge(b.status)}</div><div class="sub">${esc(g.name)} · Room ${r.no} (${type(r).name})<br>${b.in} → ${b.out}</div>
+  d.innerHTML=`<div class="row"><b>Booking #${b.id}</b>${badge(b.status)}</div><div class="sub">${esc(g.name)} · ${esc(g.phone)}${g.cnic?' · CNIC '+esc(g.cnic):''} · Room ${r.no} (${type(r).name})<br>${b.in} → ${b.out}</div>
   <table style="margin-top:10px"><tr><td>Room: ${nights(b)} × ${money(b.rate)}</td><td>${money(roomChg(b))}</td></tr>
   ${b.svc.map(x=>{const s=S.services.find(v=>v.id===x.s);return `<tr><td>${s.name} × ${x.q}</td><td>${money(x.q*s.price)}</td></tr>`}).join('')}
-  <tr class="tot"><td>Total</td><td>${money(total(b))}</td></tr><tr><td>Paid</td><td>${money(paid(b))}</td></tr><tr class="tot"><td>Balance due</td><td>${money(due(b))}</td></tr></table>
+  <tr><td>Subtotal</td><td>${money(subtotal(b))}</td></tr>${taxRate()>0?`<tr><td>Tax (${taxRate()}%)</td><td>${money(taxAmt(b))}</td></tr>`:''}<tr class="tot"><td>Total</td><td>${money(total(b))}</td></tr><tr><td>Paid</td><td>${money(paid(b))}</td></tr><tr class="tot"><td>Balance due</td><td>${money(due(b))}</td></tr></table>
   ${b.pay.length?`<div class="sub">Payments: ${b.pay.map(p=>money(p.amt)+' ('+p.m+')').join(', ')}</div>`:''}
   ${live?`<div class="inline"><select id="sv">${S.services.map(s=>`<option value="${s.id}">${s.name} · ${money(s.price)}</option>`).join('')}</select><input id="sq" type="number" value="1" min="1" style="max-width:70px"><button class="b g" onclick="addSvc(${id})">Add service</button></div>
   <div class="inline"><input id="pa" type="number" min="1" placeholder="Amount"><select id="pm"><option>Cash</option><option>Card</option><option>Bank Transfer</option><option>Online</option></select><button class="b g" onclick="addPay(${id})">Add payment</button></div>`:''}
@@ -196,13 +209,13 @@ function reset(){const b=document.getElementById('rst');if(b.dataset.c){S=Object
 function seed2(){
   const U=(u,name,role,shift,salary)=>({u,name,role,shift,salary,pw:'1234'});
   const J=(id,mod,text,status,by)=>({id,mod,text,status,by,date:TODAY});
-  return{users:[U('admin','System Admin','Admin','Day',150000),U('gm','Imran Shah','GM','Day',140000),U('reception','Hina Butt','Receptionist','Day',60000),U('reception2','Kamran Javed','Receptionist','Night',58000),U('reservation','Sana Yousaf','Reservation','Day',55000),U('waiter','Asif Ali','Waiter','Day',35000),U('waiter2','Noman Khan','Waiter','Night',35000),U('captain','Farhan Mir','Captain','Day',48000),U('chef','Chef Rashid','Chef','Day',80000),U('hkhead','Rubina Akhtar','HK Head','Day',55000),U('housekeeping','Nazia Bibi','Housekeeping','Day',32000),U('accountant','Tahir Mehmood','Accountant','Day',75000),U('it','Danish Raza','IT','Day',70000),U('electrician','Shahid Ali','Electrician','Night',42000),U('plumber','Rafiq Ahmed','Plumber','Day',40000),U('bellboy','Adnan Shah','Bell Boy','Day',30000)],
+  return{users:[U('admin','Muhammad Wasii','Admin','Day',150000),U('gm','Imran Shah','GM','Day',140000),U('reception','Hina Butt','Receptionist','Day',60000),U('reception2','Kamran Javed','Receptionist','Night',58000),U('reservation','Sana Yousaf','Reservation','Day',55000),U('waiter','Asif Ali','Waiter','Day',35000),U('waiter2','Noman Khan','Waiter','Night',35000),U('captain','Farhan Mir','Captain','Day',48000),U('chef','Chef Rashid','Chef','Day',80000),U('hkhead','Rubina Akhtar','HK Head','Day',55000),U('housekeeping','Nazia Bibi','Housekeeping','Day',32000),U('accountant','Tahir Mehmood','Accountant','Day',75000),U('it','Danish Raza','IT','Day',70000),U('electrician','Shahid Ali','Electrician','Night',42000),U('plumber','Rafiq Ahmed','Plumber','Day',40000),U('bellboy','Adnan Shah','Bell Boy','Day',30000)],
   jobs:[J(1,'orders','Room 202: 2 tea, 1 sandwich','Placed','waiter'),J(2,'orders','Room 302: dinner for 2','Preparing','waiter2'),J(3,'hk','20 bath towels','Requested','housekeeping'),J(4,'elec','Room 101: light not working','Reported','reception'),J(5,'plumb','Room 203: tap leaking','In Progress','reception'),J(6,'promo','Winter offer video','Editing','it'),J(7,'bell','Luggage to Room 402','Assigned','reception')],
   exp:[{id:1,cat:'Utilities',desc:'Electricity bill',amt:185000,date:add(-6)},{id:2,cat:'Food & Kitchen',desc:'Groceries',amt:64000,date:add(-4)},{id:3,cat:'Maintenance',desc:'AC repair',amt:22000,date:add(-3)},{id:4,cat:'Marketing',desc:'Social media ads',amt:15000,date:add(-1)}],
   paid:{},dev:['Lobby AC','Generator','CCTV System','Corridor Lights','Elevator','WiFi Router'].map((name,i)=>({id:i+1,name,st:name==='Elevator'?'Faulty':'On'}))};
 }
 const ALL=['Dashboard','Rooms','Guests','Bookings','Calendar','Reports','orders','hk','elec','plumb','promo','bell','Devices','Staff','Payroll','Expenses'];
-const ACCESS={Admin:ALL,GM:['Staff'],Receptionist:['Dashboard','Rooms','Guests','Bookings','bell','elec','plumb'],Reservation:['Dashboard','Guests','Bookings'],Waiter:['orders'],Captain:['orders'],Chef:['orders'],'HK Head':['hk','Rooms','elec','plumb'],Housekeeping:['hk','elec','plumb'],Accountant:['Dashboard','Payroll','Expenses'],IT:['promo'],Electrician:['elec','Devices'],Plumber:['plumb'],'Bell Boy':['bell']};
+const ACCESS={Admin:ALL,GM:['Dashboard','Staff'],Receptionist:['Dashboard','Rooms','Guests','Bookings','bell','elec','plumb'],Reservation:['Dashboard','Guests','Bookings'],Waiter:['orders'],Captain:['orders'],Chef:['orders'],'HK Head':['hk','Rooms','elec','plumb'],Housekeeping:['hk','elec','plumb'],Accountant:['Dashboard','Payroll','Expenses'],IT:['promo'],Electrician:['elec','Devices'],Plumber:['plumb'],'Bell Boy':['bell']};
 const ROLES=['GM','Receptionist','Reservation','Waiter','Captain','Chef','HK Head','Housekeeping','Accountant','IT','Electrician','Plumber','Bell Boy'];
 const MOD={
  orders:{t:'Restaurant Orders',ph:'Order, e.g. Room 202: 2 tea',flow:['Placed','Preparing','Ready','Delivered'],create:['Waiter','Captain'],step:{Preparing:['Chef'],Ready:['Chef'],Delivered:['Captain']}},
@@ -217,21 +230,29 @@ function loginView(){document.getElementById('nav').innerHTML='';document.getEle
  document.getElementById('view').innerHTML=`<div class="card" style="max-width:420px;margin:20px auto"><h2 style="margin-top:0">Staff login</h2><form onsubmit="login(event)" style="grid-template-columns:1fr"><label>Username<input name="u" autocapitalize="none" required></label><label>Password<input name="p" type="password" required></label><button class="b">Log in</button></form><p class="sub">Demo usernames: ${S.users.map(u=>u.u+' ('+u.role+')').join(', ')}. Password for all: 1234</p></div>`}
 function login(e){e.preventDefault();const f=e.target,u=S.users.find(x=>x.u===f.u.value.trim().toLowerCase()&&x.pw===f.p.value);if(!u)return toast('Wrong username or password');me=u;try{sessionStorage.setItem('hms_me',u.u)}catch(x){}tab='';draw();toast('Welcome, '+u.name)}
 function logout(){me=null;try{sessionStorage.removeItem('hms_me')}catch(x){}draw()}
-function who(){document.getElementById('who').innerHTML=`<span class="sub">${esc(me.name)} · ${me.role} · ${me.shift} shift</span><button class="b g" onclick="pwDlg()">Password</button><button class="b g" onclick="logout()">Logout</button>`}
-function pwDlg(){const d=document.getElementById('dlg');d.innerHTML=`<b>Change my password</b><form onsubmit="setPw(event)" style="grid-template-columns:1fr;margin-top:10px"><label>New password<input name="p" type="password" minlength="4" required></label><div class="acts"><button class="b">Save</button><button type="button" class="b g" onclick="document.getElementById('dlg').close()">Cancel</button></div></form>`;d.showModal()}
-function setPw(e){e.preventDefault();me.pw=e.target.p.value;save();document.getElementById('dlg').close();toast('Password changed')}
+function who(){document.getElementById('who').innerHTML=`<span class="sub">${esc(me.name)} · ${me.role} · ${me.shift} shift</span>${me.role==='Admin'?'<button class="b g" onclick="credDlg(\''+me.u+'\')">My credentials</button>':''}<button class="b g" onclick="logout()">Logout</button>`}
+function credDlg(u){if(!me||me.role!=='Admin')return toast('Only Admin can change usernames and passwords');const x=S.users.find(y=>y.u===u),d=document.getElementById('dlg');
+ d.innerHTML=`<b>Login credentials — ${esc(x.name)} (${x.role})</b><p class="sub">Only Admin (Muhammad Wasii) can change usernames and passwords.</p><form onsubmit="saveCred(event,'${x.u}')" style="grid-template-columns:1fr;margin-top:10px"><label>Username<input name="u" value="${esc(x.u)}" autocapitalize="none" required></label><label>New password (leave blank to keep current)<input name="p" type="password" minlength="4" placeholder="••••"></label><div class="acts"><button class="b">Save credentials</button><button type="button" class="b g" onclick="document.getElementById('dlg').close()">Cancel</button></div></form>`;d.showModal()}
+function saveCred(e,oldU){e.preventDefault();if(!me||me.role!=='Admin')return toast('Only Admin can change usernames and passwords');const f=e.target,x=S.users.find(y=>y.u===oldU),nu=f.u.value.trim().toLowerCase().replace(/\s+/g,'');
+ if(!nu)return toast('Username is required');if(S.users.some(y=>y!==x&&y.u===nu))return toast('Username already exists');
+ const wasMe=me===x;x.u=nu;if(f.p.value)x.pw=f.p.value;
+ // keep attendance/payroll references working after a username change
+ if(oldU!==nu){Object.values(S.att||{}).forEach(day=>{if(day[oldU]){day[nu]=day[oldU];delete day[oldU]}});Object.values(S.paid||{}).forEach(list=>{const i=list.indexOf(oldU);if(i>=0)list[i]=nu});(S.jobs||[]).forEach(j=>{if(j.by===oldU)j.by=nu})}
+ if(wasMe)try{sessionStorage.setItem('hms_me',nu)}catch(err){}
+ save();document.getElementById('dlg').close();toast('Credentials updated for '+x.name);draw()}
+function pwDlg(){if(!me||me.role!=='Admin')return toast('Only Admin can change usernames and passwords');credDlg(me.u)}
 
 /* Staff: GM + Admin */
 function staffView(){const h=new Date().getHours(),cur=h>=7&&h<19?'Day':'Night',on=S.users.filter(u=>u.shift===cur).length,st=(a,b)=>`<div class="card stat"><b>${a}</b><span>${b}</span></div>`;
  return `<div class="grid">${st(cur,'Current shift')}${st(on,'On duty now')}${st(S.users.length,'Total staff')}</div>
- <details class="card" style="margin-top:12px"><summary>＋ Add staff</summary><form onsubmit="addStaff(event)"><label>Name<input name="n" required></label><label>Username<input name="u" autocapitalize="none" required></label><label>Role<select name="r">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select></label><label>Shift<select name="s"><option>Day</option><option>Night</option></select></label><button class="b">Add (password 1234)</button></form></details>
- <h2>All staff</h2>${can([])?'<button class="b d" id="rall" onclick="resetAll()">Reset ALL logins to 1234</button>':''}
- <div class="list" style="margin-top:10px">${S.users.map(u=>`<div class="card row"><div><b>${esc(u.name)}</b><div class="sub">${u.role} · @${esc(u.u)}</div></div><div class="row"><span class="badge ${u.shift==='Day'?'Reserved':'Checked-In'}">${u.shift==='Day'?'Day shift':'Night shift'}</span><button class="b g" onclick="flip('${u.u}')">Switch shift</button>${can([])?`<button class="b g" onclick="resetPw('${u.u}')">Reset login</button>`:''}${u.role!=='Admin'?`<button class="b d" onclick="delStaff('${u.u}')">Remove</button>`:''}</div></div>`).join('')}</div>`}
-function addStaff(e){e.preventDefault();const f=e.target,u=f.u.value.trim().toLowerCase().replace(/\s+/g,'');if(S.users.some(x=>x.u===u))return toast('Username already exists');S.users.push({u,name:f.n.value.trim(),role:f.r.value,shift:f.s.value,salary:0,pw:'1234'});save();toast('Staff added');draw()}
+ ${me.role==='Admin'?`<details class="card" style="margin-top:12px"><summary>＋ Add staff</summary><form onsubmit="addStaff(event)"><label>Name<input name="n" required></label><label>Username<input name="u" autocapitalize="none" required></label><label>Role<select name="r">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select></label><label>Shift<select name="s"><option>Day</option><option>Night</option></select></label><button class="b">Add (password 1234)</button></form></details>`:'<p class="sub" style="margin-top:12px">Only Admin (Muhammad Wasii) can add staff logins and change usernames/passwords.</p>'}
+ <h2>All staff</h2>${can([])?'<button class="b d" id="rall" onclick="resetAll()">Reset ALL passwords to 1234</button>':''}
+ <div class="list" style="margin-top:10px">${S.users.map(u=>`<div class="card row"><div><b>${esc(u.name)}</b><div class="sub">${u.role} · @${esc(u.u)}</div></div><div class="row"><span class="badge ${u.shift==='Day'?'Reserved':'Checked-In'}">${u.shift==='Day'?'Day shift':'Night shift'}</span><button class="b g" onclick="flip('${u.u}')">Switch shift</button>${me.role==='Admin'?`<button class="b g" onclick="credDlg('${u.u}')">Edit login</button><button class="b g" onclick="resetPw('${u.u}')">Reset password</button>`:''}${u.role!=='Admin'?`<button class="b d" onclick="delStaff('${u.u}')">Remove</button>`:''}</div></div>`).join('')}</div>`}
+function addStaff(e){e.preventDefault();if(!me||me.role!=='Admin')return toast('Only Admin can add staff logins');const f=e.target,u=f.u.value.trim().toLowerCase().replace(/\s+/g,'');if(S.users.some(x=>x.u===u))return toast('Username already exists');S.users.push({u,name:f.n.value.trim(),role:f.r.value,shift:f.s.value,salary:0,pw:'1234'});save();toast('Staff added');draw()}
 function flip(u){const x=S.users.find(y=>y.u===u);x.shift=x.shift==='Day'?'Night':'Day';save();draw()}
 function delStaff(u){if(u===me.u)return toast('You cannot remove yourself');S.users=S.users.filter(x=>x.u!==u);save();draw();toast('Staff removed')}
-function resetPw(u){S.users.find(x=>x.u===u).pw='1234';save();toast('Login reset to 1234')}
-function resetAll(){const b=document.getElementById('rall');if(b.dataset.c){S.users.forEach(x=>x.pw='1234');save();toast('All logins reset to 1234');draw()}else{b.dataset.c=1;b.textContent='Tap again to confirm';setTimeout(()=>{b.dataset.c='';b.textContent='Reset ALL logins to 1234'},3000)}}
+function resetPw(u){if(!me||me.role!=='Admin')return toast('Only Admin can change passwords');S.users.find(x=>x.u===u).pw='1234';save();toast('Password reset to 1234')}
+function resetAll(){if(!me||me.role!=='Admin')return toast('Only Admin can change passwords');const b=document.getElementById('rall');if(b.dataset.c){S.users.forEach(x=>x.pw='1234');save();toast('All passwords reset to 1234');draw()}else{b.dataset.c=1;b.textContent='Tap again to confirm';setTimeout(()=>{b.dataset.c='';b.textContent='Reset ALL passwords to 1234'},3000)}}
 
 /* Department work boards (orders, housekeeping, electrical, plumbing, promotion, bell boy) */
 function modView(k){const M=MOD[k];if(!M)return '';const items=S.jobs.filter(j=>j.mod===k).sort((a,b)=>b.id-a.id),L=M.flow.length-1;
@@ -263,11 +284,12 @@ const hhmm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+'
 const isLate=(u,t)=>{const[h,m]=t.split(':').map(Number);return h*60+m>(u.shift==='Day'?435:1155)};
 function seedMenu(){return[['Starters','Chicken Soup',450],['Starters','Seekh Kebab',900],['Starters','Samosa Chaat',350],['Main Course','Chicken Karahi',2200],['Main Course','Mutton Karahi',3200,0],['Main Course','Chicken Biryani',850],['Main Course','Daal Mash',600],['BBQ','Chicken Tikka',1200],['BBQ','Beef Boti',1600],['BBQ','Malai Boti',1500],['Desserts','Gulab Jamun',400],['Desserts','Kheer',450],['Desserts','Ice Cream',350],['Beverages','Chai',200],['Beverages','Fresh Lime',300],['Beverages','Mineral Water',150],['Beverages','Cold Drink',180]].map(([cat,name,price,on],i)=>({id:i+1,cat,name,price,on:on!==0}))}
 function seedAtt(){const o={};[1,2].forEach(n=>{const r={};S.users.forEach((u,i)=>{if(i===5&&n===1)return;const d=u.shift==='Day';r[u.u]={in:(d?'07:0':'19:0')+(i%6),out:(d?'19:0':'07:0')+(i%4)}});o[add(-n)]=r});const t={};S.users.forEach((u,i)=>{if(i%2===0&&u.shift==='Day')t[u.u]={in:i===4?'07:40':'07:0'+(i%9)}});o[TODAY]=t;return o}
-function ensure(){if(!S.menu)S.menu=seedMenu();if(!S.cams)S.cams=['Main Gate','Lobby','Reception','Restaurant','Parking','Corridor F1','Corridor F2','Corridor F3','Back Gate'].map((name,i)=>({id:i+1,name,on:name!=='Corridor F3'}));if(!S.att)S.att=seedAtt()}
+function ensure(){let mig=false;if(!S.settings){S.settings={taxRate:0};mig=true}const adm=S.users&&S.users.find(u=>u.role==='Admin');if(adm&&adm.name!=='Muhammad Wasii'){adm.name='Muhammad Wasii';mig=true}(S.guests||[]).forEach((g,i)=>{if(!g.cnic){mig=true;g.cnic='3520'+((i%9)+1)+'-123456'+((i%9)+1)+'-'+((i%9)+1)}});if(mig)save();if(!S.menu)S.menu=seedMenu();if(!S.cams)S.cams=['Main Gate','Lobby','Reception','Restaurant','Parking','Corridor F1','Corridor F2','Corridor F3','Back Gate'].map((name,i)=>({id:i+1,name,on:name!=='Corridor F3'}));if(!S.att)S.att=seedAtt()}
 
 /* Cover page (shown before login) - overrides the earlier simple login screen */
 function loginView(){document.getElementById('nav').innerHTML='';document.getElementById('who').innerHTML='';const cats=[...new Set(S.menu.map(m=>m.cat))];
  document.getElementById('view').innerHTML=`<section class="hero"><div class="sub" style="letter-spacing:.14em;text-transform:uppercase">Staff &amp; member portal</div><h2 style="font-size:1.9rem;margin:6px 0">Welcome to our Hotel</h2><p class="sub">Log in to open your own dashboard.</p></section>
+ <div style="max-width:440px;margin:0 auto 14px"><button class="b bigbtn" onclick="pubMode=true;pbDone=null;draw();window.scrollTo(0,0)">🛎 Book a Room</button><p class="sub" style="text-align:center">Guests: book online, no login needed · Hotel WhatsApp: <a href="https://wa.me/923298487207" target="_blank" rel="noopener">+92 329 8487207</a></p></div>
  <div class="card" style="max-width:440px;margin:0 auto"><form onsubmit="login(event)" style="grid-template-columns:1fr"><label>Username<input id="lu" name="u" autocapitalize="none" required></label><label>Password<input name="p" type="password" required></label><button class="b">Log in</button></form></div>
  <h2>Members</h2><p class="sub" style="margin-top:-6px">Tap your role to fill in your username. Demo password: 1234</p><div class="acts" style="margin-top:0">${S.users.map(u=>`<button class="b g" onclick="fillU('${u.u}')">${u.role}${u.shift==='Night'?' (Night)':''}</button>`).join('')}</div>
  <h2>Menu Card</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${cats.map(c=>`<div class="card"><b>${c}</b>${S.menu.filter(m=>m.cat===c&&m.on).map(m=>`<div class="row sub" style="margin-top:6px"><span>${esc(m.name)}</span><span>${money(m.price)}</span></div>`).join('')}</div>`).join('')}</div>`}
@@ -280,6 +302,7 @@ function home(){const a=(S.att[TODAY]||{})[me.u]||{},tabs=tabsFor(me.role).filte
  return `<div class="card"><h2 style="margin:0">Welcome, ${esc(me.name)}</h2><div class="sub">${me.role} · ${me.shift} shift · ${TODAY}</div></div>
  <h2>My attendance</h2><div class="card row"><div><b>${s}</b><div class="sub">In ${a.in||'-'} · Out ${a.out||'-'}</div></div><div class="row"><button class="b" onclick="clock('in')">Clock in</button><button class="b g" onclick="clock('out')">Clock out</button></div></div>
  <h2>Waiting for you</h2><div class="list">${wait.map(([k,n])=>`<div class="card row"><span><b>${n}</b> item(s) in ${LABEL[k]||k}</span><button class="b g" onclick="go('${k}')">Open</button></div>`).join('')||'<div class="empty">Nothing pending.</div>'}</div>
+ ${me.role!=='Admin'?'<p class="sub">Username/password changes are handled by Admin (Muhammad Wasii) only.</p>':''}
  <h2>My workspace</h2><div class="grid">${tabs.map(t=>`<button class="b g" style="padding:16px" onclick="go('${t}')">${LABEL[t]||t}</button>`).join('')}</div>`}
 function clock(k){const d=(S.att[TODAY]=S.att[TODAY]||{}),r=(d[me.u]=d[me.u]||{});if(k==='in'){if(r.in)return toast('Already clocked in');r.in=hhmm()}else{if(!r.in)return toast('Clock in first');if(r.out)return toast('Already clocked out');r.out=hhmm()}save();draw();toast(k==='in'?'Clocked in '+r.in:'Clocked out '+r.out)}
 
@@ -313,8 +336,8 @@ const PALETTE=['#1f6feb','#14804a','#f59e0b','#c62828','#7c3aed','#0891b2'];
 function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},400)}
 const csvCell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
 const toCSV=rows=>rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
-function exportBookings(){download('bookings.csv',toCSV([['Booking ID','Guest','Phone','Room','Room Type','Check-in','Check-out','Nights','Guests','Status','Room Charges','Service Charges','Total','Paid','Balance Due'],...S.bookings.map(b=>[b.id,guest(b.guest).name,guest(b.guest).phone,room(b.room).no,type(room(b.room)).name,b.in,b.out,nights(b),b.n,b.status,roomChg(b),svcChg(b),total(b),paid(b),due(b)])]),'text/csv');toast('Bookings CSV downloaded')}
-function exportGuests(){download('guests.csv',toCSV([['Guest ID','Name','Phone','City','Stays'],...S.guests.map(g=>[g.id,g.name,g.phone,g.city||'',S.bookings.filter(b=>b.guest===g.id&&b.status!=='Cancelled').length])]),'text/csv');toast('Guests CSV downloaded')}
+function exportBookings(){download('bookings.csv',toCSV([['Booking ID','Guest','Phone','Room','Room Type','Check-in','Check-out','Nights','Guests','Status','Room Charges','Service Charges','Subtotal','Tax','Total','Paid','Balance Due','Guest CNIC'],...S.bookings.map(b=>[b.id,guest(b.guest).name,guest(b.guest).phone,room(b.room).no,type(room(b.room)).name,b.in,b.out,nights(b),b.n,b.status,roomChg(b),svcChg(b),subtotal(b),taxAmt(b),total(b),paid(b),due(b),guest(b.guest).cnic||''])]),'text/csv');toast('Bookings CSV downloaded')}
+function exportGuests(){download('guests.csv',toCSV([['Guest ID','Name','Phone','CNIC','City','Stays'],...S.guests.map(g=>[g.id,g.name,g.phone,g.cnic||'',g.city||'',S.bookings.filter(b=>b.guest===g.id&&b.status!=='Cancelled').length])]),'text/csv');toast('Guests CSV downloaded')}
 function allPayments(){return S.bookings.filter(b=>b.status!=='Cancelled').flatMap(b=>b.pay.map(p=>({date:p.date||b.in,amt:p.amt,m:p.m,booking:b.id,guest:guest(b.guest).name,room:room(b.room).no})))}
 function exportPayments(){download('payments.csv',toCSV([['Date','Booking ID','Guest','Room','Method','Amount'],...allPayments().sort((a,b)=>a.date.localeCompare(b.date)).map(p=>[p.date,p.booking,p.guest,p.room,p.m,p.amt])]),'text/csv');toast('Payments CSV downloaded')}
 function backupData(){download('hotel-backup-'+TODAY+'.json',JSON.stringify({app:'Hotel Management System',version:1,exported:new Date().toISOString(),data:S},null,2),'application/json');toast('Backup downloaded')}
@@ -394,13 +417,85 @@ function printInvoice(id){const b=S.bookings.find(x=>x.id===id);if(!b)return;con
   button{background:#1f6feb;color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
   @media print{button{display:none}body{margin:10px auto}}</style></head><body>
   <div class="head"><div><h1>🏨 Our Hotel</h1><div class="sub">Hotel Management System</div></div><div style="text-align:right"><b>INVOICE #${b.id}</b><div class="sub">Date: ${TODAY}<br>Status: ${b.status}</div></div></div>
-  <div class="grid"><div><b>Guest</b><br>${esc(g.name)}<br><span class="sub">${esc(g.phone)}${g.city?' · '+esc(g.city):''}</span></div>
+  <div class="grid"><div><b>Guest</b><br>${esc(g.name)}<br><span class="sub">${esc(g.phone)}${g.city?' · '+esc(g.city):''}${g.cnic?'<br>CNIC '+esc(g.cnic):''}</span></div>
   <div><b>Stay</b><br>Room ${r.no} (${type(r).name}) · ${b.n} guest(s)<br><span class="sub">Check-in ${b.in} → Check-out ${b.out} · ${nights(b)} night(s)</span></div></div>
-  <table><tr><td><b>Charges</b></td><td></td></tr>${rows}<tr class="tot"><td>Total charges</td><td>${money(total(b))}</td></tr>${pays}
+  <table><tr><td><b>Charges</b></td><td></td></tr>${rows}<tr><td>Subtotal</td><td>${money(subtotal(b))}</td></tr>${taxRate()>0?`<tr><td>Tax (${taxRate()}%)</td><td>${money(taxAmt(b))}</td></tr>`:''}<tr class="tot"><td>Grand total</td><td>${money(total(b))}</td></tr>${pays}
   <tr class="tot"><td>Balance due</td><td>${money(due(b))}</td></tr></table>
   <p class="sub">Thank you for staying with us.</p><button onclick="window.print()">🖨 Print invoice</button>
   <script>window.onload=function(){setTimeout(function(){window.print()},350)}<\/script></body></html>`);
   w.document.close()}
+
+
+/* ===== PHASE 1: ALERTS, TAX SETTING, PUBLIC ONLINE BOOKING ===== */
+function setTax(){if(!me||me.role!=='Admin')return toast('Only Admin can change the tax rate');const v=+document.getElementById('taxRate').value;if(!(v>=0&&v<=100))return toast('Tax rate must be 0-100%');S.settings.taxRate=v;save();toast('Invoice tax rate set to '+v+'%');draw()}
+function alertsHtml(){
+  if(!can(['GM','Receptionist']))return '';
+  const items=[];
+  S.bookings.filter(b=>b.status==='Checked-In'&&b.out<TODAY).forEach(b=>items.push({t:'⚠ Overdue checkout',d:guest(b.guest).name+' · Room '+room(b.room).no+' · was due '+b.out,act:`bill(${b.id})`}));
+  S.bookings.filter(b=>b.status==='Checked-In'&&b.out===TODAY).forEach(b=>items.push({t:'Checkout due today',d:guest(b.guest).name+' · Room '+room(b.room).no+(due(b)>0?' · balance '+money(due(b)):''),act:`bill(${b.id})`}));
+  S.bookings.filter(b=>b.status==='Reserved'&&b.in===TODAY).forEach(b=>items.push({t:'Arrival today',d:guest(b.guest).name+' · Room '+room(b.room).no,act:`bill(${b.id})`}));
+  S.bookings.filter(b=>b.status!=='Cancelled'&&due(b)>0&&(b.status==='Checked-Out'||b.out<=TODAY)).forEach(b=>{if(!items.some(i=>i.act===`bill(${b.id})`))items.push({t:'Pending payment '+money(due(b)),d:guest(b.guest).name+' · Room '+room(b.room).no+' · '+b.status,act:`bill(${b.id})`})});
+  S.rooms.filter(r=>r.maint).forEach(r=>items.push({t:'Room in maintenance',d:'Room '+r.no+' ('+type(r).name+') is out of service',act:`go('Rooms')`}));
+  const hk=(S.jobs||[]).filter(j=>j.mod==='hk'&&j.status!=='Supplied');
+  if(hk.length)items.push({t:'Housekeeping pending: '+hk.length+' item(s)',d:hk.slice(0,3).map(j=>j.text).join(' · '),act:tabsFor(me.role).includes('hk')?`go('hk')`:`toast('Housekeeping board is not in your workspace')`});
+  if(!items.length)return `<h2>Alerts</h2><div class="card">✅ All clear — no alerts right now.</div>`;
+  return `<h2>Alerts (${items.length})</h2><div class="list">${items.map(i=>`<div class="card alert" onclick="${i.act}"><b>${esc(i.t)}</b><div class="sub">${esc(i.d)} · tap to open</div></div>`).join('')}</div>`;
+}
+const waNum=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.startsWith('0'))d='92'+d.slice(1);return d};
+function pbRooms(){if(!(pb.b>pb.a))return [];return free(pb.a,pb.b).filter(r=>type(r).cap>=pb.n&&(!pb.typeId||r.type===pb.typeId))}
+function publicView(){
+  document.getElementById('nav').innerHTML='';document.getElementById('who').innerHTML='';
+  const v=document.getElementById('view');
+  if(pbDone){const b=S.bookings.find(x=>x.id===pbDone),g=guest(b.guest),r=room(b.room);
+    const msg=encodeURIComponent(`Assalam o alaikum ${g.name}, your booking at our hotel is confirmed. Room ${r.no} (${type(r).name}), check-in ${b.in}, check-out ${b.out}, ${nights(b)} night(s), total ${money(total(b))}. Booking #${b.id}. Please bring your CNIC at check-in.`);
+    v.innerHTML=`<section class="hero"><div style="font-size:2.4rem">✅</div><h2 style="font-size:1.7rem;margin:6px 0">Booking confirmed!</h2><p class="sub">Booking #${b.id} · Reserved</p></section>
+    <div class="card" style="max-width:520px;margin:0 auto"><table>
+    <tr><td>Guest</td><td>${esc(g.name)}</td></tr><tr><td>Phone</td><td>${esc(g.phone)}</td></tr><tr><td>CNIC</td><td>${esc(g.cnic||'')}</td></tr>
+    <tr><td>Room</td><td>${r.no} (${type(r).name})</td></tr><tr><td>Check-in → Check-out</td><td>${b.in} → ${b.out}</td></tr>
+    <tr><td>Nights · Guests</td><td>${nights(b)} · ${b.n}</td></tr>
+    ${taxRate()>0?`<tr><td>Subtotal</td><td>${money(subtotal(b))}</td></tr><tr><td>Tax (${taxRate()}%)</td><td>${money(taxAmt(b))}</td></tr>`:''}
+    <tr class="tot"><td>Total to pay at hotel</td><td>${money(total(b))}</td></tr></table>
+    <div class="acts"><a class="b" style="text-decoration:none" href="https://wa.me/${waNum(g.phone)}?text=${msg}" target="_blank" rel="noopener">💬 WhatsApp confirmation</a>
+    <a class="b g" style="text-decoration:none" href="https://wa.me/923298487207?text=${encodeURIComponent('Assalam o alaikum, I just booked Room '+r.no+' online (Booking #'+b.id+', '+b.in+' to '+b.out+').')}" target="_blank" rel="noopener">Message the hotel</a>
+    <button class="b g" onclick="pbDone=null;pubMode=false;draw()">Back to login</button></div></div>`;return}
+  const list=pbRooms(),nn=Math.max(0,days(pb.a,pb.b));
+  if(pb.roomId&&!list.some(r=>r.id===pb.roomId))pb.roomId=0;
+  v.innerHTML=`<section class="hero"><div class="sub" style="letter-spacing:.14em;text-transform:uppercase">Online booking</div><h2 style="font-size:1.9rem;margin:6px 0">Book a Room</h2><p class="sub">Choose your dates and room. Pay at the hotel. Hotel WhatsApp: <a href="https://wa.me/923298487207" target="_blank" rel="noopener">+92 329 8487207</a></p></section>
+  <div class="card" style="max-width:640px;margin:0 auto">
+  <form id="pbf" onsubmit="submitPublic(event)" style="grid-template-columns:1fr">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+  <label>Check-in<input type="date" id="pbA" value="${pb.a}" min="${TODAY}" onchange="pb.a=this.value;pb.roomId=0;draw()" required></label>
+  <label>Check-out<input type="date" id="pbB" value="${pb.b}" min="${TODAY}" onchange="pb.b=this.value;pb.roomId=0;draw()" required></label>
+  <label>Guests<input type="number" id="pbN" value="${pb.n}" min="1" max="4" onchange="pb.n=+this.value||1;pb.roomId=0;draw()" required></label>
+  <label>Room type<select id="pbT" onchange="pb.typeId=+this.value;pb.roomId=0;draw()"><option value="0">Any type</option>${S.types.map(t=>`<option value="${t.id}" ${pb.typeId===t.id?'selected':''}>${t.name} · ${money(t.price)}/night · up to ${t.cap}</option>`).join('')}</select></label>
+  </div>
+  <h2 style="margin:14px 0 4px">Available rooms ${nn>0?'· '+nn+' night(s)':''}</h2>
+  ${pb.b<=pb.a?'<div class="empty">Check-out must be after check-in.</div>':pb.a<TODAY?'<div class="empty">Check-in cannot be in the past.</div>':list.length?list.map(r=>{const sub=nn*type(r).price,tax=Math.round(sub*taxRate()/100);return `<label class="roomopt ${pb.roomId===r.id?'sel':''}"><span><input type="radio" name="pbRoom" value="${r.id}" ${pb.roomId===r.id?'checked':''} onchange="pb.roomId=${r.id};draw()"> <b>Room ${r.no}</b> · ${type(r).name}<div class="sub">Up to ${type(r).cap} guest(s) · ${money(type(r).price)}/night</div></span><b>${money(sub+tax)}${tax?' <span class="sub">(incl. tax)</span>':''}</b></label>`}).join(''):'<div class="empty">No rooms available for these dates. Try different dates or room type.</div>'}
+  <h2 style="margin:14px 0 4px">Your details</h2>
+  <label>Full name<input name="n" required autocomplete="name"></label>
+  <label>Phone (WhatsApp)<input name="p" required inputmode="tel" placeholder="03XX-XXXXXXX" autocomplete="tel"></label>
+  <label>CNIC<input name="cnic" required inputmode="numeric" placeholder="35202-1234567-1" maxlength="15" oninput="fmtCnic(this)"></label>
+  <label>City<input name="c"></label>
+  <button class="b bigbtn" ${list.length?'':'disabled style="opacity:.5"'}>Confirm booking</button>
+  </form>
+  <div class="acts"><button class="b g" onclick="pubMode=false;draw()">← Back to staff login</button></div>
+  </div>`;
+}
+function submitPublic(e){e.preventDefault();const f=e.target;
+  if(pb.a<TODAY)return toast('Check-in cannot be in the past');
+  if(pb.b<=pb.a)return toast('Check-out must be after check-in');
+  if(!pb.roomId)return toast('Please select a room');
+  const r=room(pb.roomId);if(!r||r.maint)return toast('That room is not available');
+  if(pb.n>type(r).cap)return toast('Too many guests for this room (max '+type(r).cap+')');
+  if(clash(pb.roomId,pb.a,pb.b))return toast('Sorry, that room was just booked for these dates');
+  if(!validCnic(f.cnic.value))return toast('Enter CNIC as 35202-1234567-1');
+  const name=f.n.value.trim(),phone=f.p.value.trim(),cnic=f.cnic.value.trim(),city=f.c.value.trim();
+  if(waNum(phone).length<10)return toast('Enter a valid phone number');
+  let g=S.guests.find(x=>(x.cnic&&x.cnic===cnic)||waNum(x.phone)===waNum(phone));
+  if(g){g.name=name;g.phone=phone;g.cnic=cnic;if(city)g.city=city}
+  else{g={id:Math.max(0,...S.guests.map(x=>x.id))+1,name,phone,cnic,city};S.guests.push(g)}
+  const b={id:Math.max(0,...S.bookings.map(x=>x.id))+1,guest:g.id,room:r.id,in:pb.a,out:pb.b,n:pb.n,status:'Reserved',rate:type(r).price,svc:[],pay:[],source:'Online'};
+  S.bookings.push(b);save();pbDone=b.id;draw();window.scrollTo(0,0);toast('Booking confirmed')}
 
 draw();
 </script>
