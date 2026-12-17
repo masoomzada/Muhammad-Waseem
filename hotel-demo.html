@@ -49,6 +49,16 @@ td{padding:5px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:ri
 #who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#who .sub{font-size:.8rem}
 .hero{text-align:center;padding:26px 0 18px}
 .cam{padding:10px}.cam .feed{background:repeating-linear-gradient(0deg,#0d1522,#0d1522 3px,#111c2e 3px,#111c2e 6px);color:#7fe0d0;border-radius:8px;height:78px;display:grid;place-items:center;font:12px monospace;margin:8px 0}.cam.off .feed{color:#888}
+.acts label.b{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-weight:600;color:var(--text)}
+.rep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.chart{width:100%;height:230px;display:block}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-h{font-size:.72rem;font-weight:700;color:var(--muted);text-align:center;text-transform:uppercase}
+.cal-day{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:86px;padding:6px;cursor:pointer;overflow:hidden}
+.cal-day.other{opacity:.45}.cal-day.today{outline:2px solid var(--accent);outline-offset:-2px}.cal-day.sel{background:var(--bg);border-color:var(--accent)}
+.cal-day .dn{font-weight:700;font-size:.85rem;margin-bottom:4px}
+.cal-chip{display:block;font-size:.68rem;line-height:1.35;border:1px solid currentColor;border-radius:6px;padding:1px 5px;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){.cal-day{min-height:64px;padding:4px}.cal-chip{font-size:.6rem;padding:0 3px}}
 .live{color:#ff5d5d;font-size:.72rem;font-weight:700}.cam.off .live{color:var(--muted)}
 </style>
 </head>
@@ -108,12 +118,13 @@ const free=(a,b)=>S.rooms.filter(r=>!r.maint&&!clash(r.id,a,b));
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
 const badge=s=>`<span class="badge ${s}">${s}</span>`;
 
-let tab='Dashboard',filter='All',q='';
+let tab='Dashboard',filter='All',q='',bq='',calSel=TODAY,calY=+TODAY.slice(0,4),calM=+TODAY.slice(5,7)-1;
 const LABEL={Home:'My Dashboard',Menu:'Menu Card',Eye:'Hotel Eye',orders:'Orders',hk:'Housekeeping',elec:'Electrical',plumb:'Plumbing',promo:'Promotion',bell:'Bell Boy'};
 function draw(){
   ensure();if(!me){loginView();return}const TABS=tabsFor(me.role);if(!TABS.includes(tab))tab=TABS[0];who();document.getElementById('nav').innerHTML=TABS.map(t=>`<button class="${t===tab?'on':''}" onclick="go('${t}')">${LABEL[t]||t}</button>`).join('');
   const v=document.getElementById('view');
-  v.innerHTML=({Dashboard:dash,Rooms:rooms,Guests:guests,Bookings:bookings,Staff:staffView,Payroll:payroll,Expenses:expenses,Devices:devices,Home:home,Menu:menuView,Attendance:attView,Eye:eye}[tab]||(()=>modView(tab)))();
+  v.innerHTML=({Dashboard:dash,Rooms:rooms,Guests:guests,Bookings:bookings,Staff:staffView,Payroll:payroll,Expenses:expenses,Devices:devices,Home:home,Menu:menuView,Attendance:attView,Eye:eye,Reports:reports,Calendar:calendarView}[tab]||(()=>modView(tab)))();
+  if(tab==='Reports')drawCharts();
   if(tab==='Bookings')refreshRooms();
 }
 function go(t){tab=t;draw();window.scrollTo(0,0)}
@@ -130,7 +141,7 @@ function dash(){
   return `<div class="grid">${st(Math.round(100*occ/S.rooms.length)+'%','Occupancy')}${st(act.length-occ,'Rooms available')}${st(S.bookings.filter(b=>b.status==='Checked-In').length,'Guests in house')}${st(money(rec),'Received')}${st(money(out),'Outstanding')}</div>
   <h2>Arrivals due</h2><div class="list">${arr.map(bookRow).join('')||'<div class="empty">No arrivals due.</div>'}</div>
   <h2>Departures due</h2><div class="list">${dep.map(bookRow).join('')||'<div class="empty">No departures due.</div>'}</div>
-  ${can([])?'<h2>Data</h2><button class="b d" id="rst" onclick="reset()">Reset sample data</button>':''}`}
+  ${can(['GM'])?`<h2>Data</h2><div class="acts" style="margin-top:0"><button class="b g" onclick="backupData()">⬇ Backup data (JSON)</button><label class="b g" style="cursor:pointer">⬆ Restore backup<input type="file" accept=".json,application/json" style="display:none" onchange="restoreData(this)"></label>${can([])?'<button class="b d" id="rst" onclick="reset()">Reset sample data</button>':''}</div>`:''}`}
 
 function rooms(){
   return `<div class="grid">${S.rooms.map(r=>{const s=roomStatus(r);return `<div class="card"><b>Room ${r.no}</b><div class="sub">${type(r).name} · ${type(r).cap} guest(s)<br>${money(type(r).price)}/night</div><div class="row" style="margin-top:8px">${badge(s)}${s!=='Occupied'&&can(['Receptionist','HK Head'])?`<button class="b g" onclick="maint(${r.id})">${r.maint?'Reopen':'Maintenance'}</button>`:''}</div></div>`}).join('')}</div>`}
@@ -139,20 +150,20 @@ function maint(id){const r=room(id);r.maint=!r.maint;save();draw()}
 function guests(){
   const list=S.guests.filter(g=>g.name.toLowerCase().includes(q.toLowerCase()));
   return `<details class="card"><summary>＋ Add guest</summary><form onsubmit="addGuest(event)"><label>Name<input name="n" required></label><label>Phone<input name="p" required inputmode="tel"></label><label>City<input name="c"></label><button class="b">Save guest</button></form></details>
-  <h2>Guests (${S.guests.length})</h2><input style="width:100%;margin-bottom:10px" placeholder="Search by name" value="${esc(q)}" oninput="q=this.value;draw();const i=document.querySelector('#view input[placeholder]');i.focus();i.setSelectionRange(q.length,q.length)">
+  <div class="row"><h2>Guests (${S.guests.length})</h2><button class="b g" onclick="exportGuests()">⬇ Export CSV</button></div><input style="width:100%;margin-bottom:10px" placeholder="Search by name" value="${esc(q)}" oninput="q=this.value;draw();const i=document.querySelector('#view input[placeholder]');i.focus();i.setSelectionRange(q.length,q.length)">
   <div class="list">${list.map(g=>{const n=S.bookings.filter(b=>b.guest===g.id&&b.status!=='Cancelled').length;return `<div class="card row"><div><b>${esc(g.name)}</b><div class="sub">${esc(g.phone)} · ${esc(g.city||'-')}</div></div><span class="sub">${n} stay(s)</span></div>`}).join('')||'<div class="empty">No guests found.</div>'}</div>`}
 function addGuest(e){e.preventDefault();const f=e.target;S.guests.push({id:Math.max(0,...S.guests.map(g=>g.id))+1,name:f.n.value.trim(),phone:f.p.value.trim(),city:f.c.value.trim()});save();toast('Guest added');draw()}
 
 function bookings(){
   const st=['All','Reserved','Checked-In','Checked-Out','Cancelled'];
-  const list=S.bookings.filter(b=>filter==='All'||b.status===filter).sort((a,b)=>b.in.localeCompare(a.in));
+  const list=S.bookings.filter(b=>(filter==='All'||b.status===filter)&&(!bq||(guest(b.guest).name+' room '+room(b.room).no+' '+b.status).toLowerCase().includes(bq.toLowerCase()))).sort((a,b)=>b.in.localeCompare(a.in));
   return `<details class="card"><summary>＋ New booking</summary><form onsubmit="addBooking(event)" id="bf">
   <label>Guest<select name="g">${S.guests.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select></label>
   <label>Check-in<input type="date" name="a" value="${add(1)}" min="${TODAY}" onchange="refreshRooms()" required></label>
   <label>Check-out<input type="date" name="b" value="${add(3)}" min="${TODAY}" onchange="refreshRooms()" required></label>
   <label>Guests<input type="number" name="n" value="1" min="1" max="4" required></label>
   <label>Available room<select name="r" id="rsel"></select></label><button class="b">Create booking</button></form></details>
-  <h2>Bookings</h2><div class="acts" style="margin:0 0 10px">${st.map(s=>`<button class="b ${s===filter?'':'g'}" onclick="filter='${s}';draw()">${s}</button>`).join('')}</div>
+  <div class="row"><h2>Bookings</h2><button class="b g" onclick="exportBookings()">⬇ Export CSV</button></div><input id="bq" style="width:100%;margin-bottom:10px" placeholder="Search by guest, room or status" value="${esc(bq)}" oninput="bq=this.value;draw();const i=document.getElementById('bq');i.focus();i.setSelectionRange(bq.length,bq.length)"><div class="acts" style="margin:0 0 10px">${st.map(s=>`<button class="b ${s===filter?'':'g'}" onclick="filter='${s}';draw()">${s}</button>`).join('')}</div>
   <div class="list">${list.map(bookRow).join('')||'<div class="empty">No bookings.</div>'}</div>`}
 function refreshRooms(){const f=document.getElementById('bf');if(!f)return;const a=f.a.value,b=f.b.value;const sel=document.getElementById('rsel');
   const l=a&&b&&b>a?free(a,b):[];sel.innerHTML=l.map(r=>`<option value="${r.id}">${r.no} · ${type(r).name} · ${money(type(r).price)}</option>`).join('')||'<option value="">None available</option>'}
@@ -175,7 +186,7 @@ function bill(id){const b=S.bookings.find(x=>x.id===id),g=guest(b.guest),r=room(
   ${b.pay.length?`<div class="sub">Payments: ${b.pay.map(p=>money(p.amt)+' ('+p.m+')').join(', ')}</div>`:''}
   ${live?`<div class="inline"><select id="sv">${S.services.map(s=>`<option value="${s.id}">${s.name} · ${money(s.price)}</option>`).join('')}</select><input id="sq" type="number" value="1" min="1" style="max-width:70px"><button class="b g" onclick="addSvc(${id})">Add service</button></div>
   <div class="inline"><input id="pa" type="number" min="1" placeholder="Amount"><select id="pm"><option>Cash</option><option>Card</option><option>Bank Transfer</option><option>Online</option></select><button class="b g" onclick="addPay(${id})">Add payment</button></div>`:''}
-  <div class="acts">${act}<button class="b g" onclick="document.getElementById('dlg').close()">Close</button></div>`;
+  <div class="acts">${act}<button class="b g" onclick="printInvoice(${id})">🖨 Print invoice</button><button class="b g" onclick="document.getElementById('dlg').close()">Close</button></div>`;
   if(!d.open)d.showModal()}
 function setSt(id,s){S.bookings.find(x=>x.id===id).status=s;save();draw();bill(id);toast('Status: '+s)}
 function addSvc(id){const b=S.bookings.find(x=>x.id===id),s=+document.getElementById('sv').value,q=+document.getElementById('sq').value||1,e=b.svc.find(x=>x.s===s);e?e.q+=q:b.svc.push({s,q});save();draw();bill(id)}
@@ -190,7 +201,7 @@ function seed2(){
   exp:[{id:1,cat:'Utilities',desc:'Electricity bill',amt:185000,date:add(-6)},{id:2,cat:'Food & Kitchen',desc:'Groceries',amt:64000,date:add(-4)},{id:3,cat:'Maintenance',desc:'AC repair',amt:22000,date:add(-3)},{id:4,cat:'Marketing',desc:'Social media ads',amt:15000,date:add(-1)}],
   paid:{},dev:['Lobby AC','Generator','CCTV System','Corridor Lights','Elevator','WiFi Router'].map((name,i)=>({id:i+1,name,st:name==='Elevator'?'Faulty':'On'}))};
 }
-const ALL=['Dashboard','Rooms','Guests','Bookings','orders','hk','elec','plumb','promo','bell','Devices','Staff','Payroll','Expenses'];
+const ALL=['Dashboard','Rooms','Guests','Bookings','Calendar','Reports','orders','hk','elec','plumb','promo','bell','Devices','Staff','Payroll','Expenses'];
 const ACCESS={Admin:ALL,GM:['Staff'],Receptionist:['Dashboard','Rooms','Guests','Bookings','bell','elec','plumb'],Reservation:['Dashboard','Guests','Bookings'],Waiter:['orders'],Captain:['orders'],Chef:['orders'],'HK Head':['hk','Rooms','elec','plumb'],Housekeeping:['hk','elec','plumb'],Accountant:['Dashboard','Payroll','Expenses'],IT:['promo'],Electrician:['elec','Devices'],Plumber:['plumb'],'Bell Boy':['bell']};
 const ROLES=['GM','Receptionist','Reservation','Waiter','Captain','Chef','HK Head','Housekeeping','Accountant','IT','Electrician','Plumber','Bell Boy'];
 const MOD={
@@ -247,7 +258,7 @@ function setDev(id,s){S.dev.find(d=>d.id===id).st=s;save();draw()}
 
 /* ===== COVER PAGE, MEMBER HOME, MENU CARD, ATTENDANCE, HOTEL EYE ===== */
 const MCATS=['Starters','Main Course','BBQ','Desserts','Beverages'];
-const tabsFor=r=>[...new Set(['Home','Menu',...(ACCESS[r]||[]),...(['Admin','GM','Accountant'].includes(r)?['Attendance']:[]),...(r==='Admin'?['Eye']:[])])];
+const tabsFor=r=>[...new Set(['Home','Menu',...(ACCESS[r]||[]),...(['Admin','GM','Accountant','Receptionist'].includes(r)?['Reports']:[]),...(['Admin','GM','Receptionist','Reservation'].includes(r)?['Calendar']:[]),...(['Admin','GM','Accountant'].includes(r)?['Attendance']:[]),...(r==='Admin'?['Eye']:[])])];
 const hhmm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const isLate=(u,t)=>{const[h,m]=t.split(':').map(Number);return h*60+m>(u.shift==='Day'?435:1155)};
 function seedMenu(){return[['Starters','Chicken Soup',450],['Starters','Seekh Kebab',900],['Starters','Samosa Chaat',350],['Main Course','Chicken Karahi',2200],['Main Course','Mutton Karahi',3200,0],['Main Course','Chicken Biryani',850],['Main Course','Daal Mash',600],['BBQ','Chicken Tikka',1200],['BBQ','Beef Boti',1600],['BBQ','Malai Boti',1500],['Desserts','Gulab Jamun',400],['Desserts','Kheer',450],['Desserts','Ice Cream',350],['Beverages','Chai',200],['Beverages','Fresh Lime',300],['Beverages','Mineral Water',150],['Beverages','Cold Drink',180]].map(([cat,name,price,on],i)=>({id:i+1,cat,name,price,on:on!==0}))}
@@ -295,6 +306,101 @@ function eye(){const A=S.att[TODAY]||{},openJ=S.jobs.filter(j=>j.status!==MOD[j.
  <h2>Camera wall <span class="sub">(simulated feeds)</span></h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">${S.cams.map(c=>`<div class="card cam ${c.on?'':'off'}"><div class="row"><b>${c.name}</b><span class="live">${c.on?'● LIVE':'OFFLINE'}</span></div><div class="feed">${c.on?'<span class="ts">'+new Date().toLocaleTimeString()+'</span>':'No signal'}</div><button class="b g" onclick="togC(${c.id})">${c.on?'Turn off':'Turn on'}</button></div>`).join('')}</div>`}
 function togC(id){const c=S.cams.find(x=>x.id===id);c.on=!c.on;save();draw()}
 setInterval(()=>document.querySelectorAll('.ts').forEach(e=>e.textContent=new Date().toLocaleTimeString()),1000);
+
+
+/* ===== REPORTS, CALENDAR, INVOICE, EXPORT & BACKUP ===== */
+const PALETTE=['#1f6feb','#14804a','#f59e0b','#c62828','#7c3aed','#0891b2'];
+function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},400)}
+const csvCell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+const toCSV=rows=>rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+function exportBookings(){download('bookings.csv',toCSV([['Booking ID','Guest','Phone','Room','Room Type','Check-in','Check-out','Nights','Guests','Status','Room Charges','Service Charges','Total','Paid','Balance Due'],...S.bookings.map(b=>[b.id,guest(b.guest).name,guest(b.guest).phone,room(b.room).no,type(room(b.room)).name,b.in,b.out,nights(b),b.n,b.status,roomChg(b),svcChg(b),total(b),paid(b),due(b)])]),'text/csv');toast('Bookings CSV downloaded')}
+function exportGuests(){download('guests.csv',toCSV([['Guest ID','Name','Phone','City','Stays'],...S.guests.map(g=>[g.id,g.name,g.phone,g.city||'',S.bookings.filter(b=>b.guest===g.id&&b.status!=='Cancelled').length])]),'text/csv');toast('Guests CSV downloaded')}
+function allPayments(){return S.bookings.filter(b=>b.status!=='Cancelled').flatMap(b=>b.pay.map(p=>({date:p.date||b.in,amt:p.amt,m:p.m,booking:b.id,guest:guest(b.guest).name,room:room(b.room).no})))}
+function exportPayments(){download('payments.csv',toCSV([['Date','Booking ID','Guest','Room','Method','Amount'],...allPayments().sort((a,b)=>a.date.localeCompare(b.date)).map(p=>[p.date,p.booking,p.guest,p.room,p.m,p.amt])]),'text/csv');toast('Payments CSV downloaded')}
+function backupData(){download('hotel-backup-'+TODAY+'.json',JSON.stringify({app:'Hotel Management System',version:1,exported:new Date().toISOString(),data:S},null,2),'application/json');toast('Backup downloaded')}
+function restoreData(inp){const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const obj=JSON.parse(rd.result),d=obj&&obj.data?obj.data:obj;
+  if(!d||!Array.isArray(d.rooms)||!Array.isArray(d.guests)||!Array.isArray(d.bookings)||!Array.isArray(d.users)||!Array.isArray(d.types)||!Array.isArray(d.services))throw new Error('bad file');
+  if(!confirm('Restore this backup? Current hotel data will be replaced.'))return;
+  S=d;ensure();me=S.users.find(u=>me&&u.u===me.u)||null;save();tab='Home';draw();toast('Backup restored')}catch(e){toast('Invalid backup file')}inp.value=''};rd.readAsText(f)}
+
+function lastMonths(n){const out=[],d=new Date();d.setDate(1);for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);out.push({key:x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'),label:x.toLocaleString('en-US',{month:'short'})+' '+String(x.getFullYear()).slice(2)})}return out}
+function reports(){
+  const pays=allPayments(),rev=pays.reduce((t,p)=>t+p.amt,0),exp=(S.exp||[]).reduce((t,e)=>t+e.amt,0);
+  const occ=S.rooms.filter(r=>roomStatus(r)==='Occupied').length;
+  const st=(a,b)=>`<div class="card stat"><b>${a}</b><span>${b}</span></div>`;
+  return `<h2 style="margin-top:0">Reports</h2>
+  <div class="grid">${st(money(rev),'Total revenue received')}${st(money(exp),'Total expenses')}${st(money(rev-exp),'Net')}${st(Math.round(100*occ/S.rooms.length)+'%','Occupancy now')}</div>
+  <div class="acts"><button class="b g" onclick="exportBookings()">⬇ Bookings CSV</button><button class="b g" onclick="exportGuests()">⬇ Guests CSV</button><button class="b g" onclick="exportPayments()">⬇ Payments CSV</button>
+  ${can(['GM'])?'<button class="b g" onclick="backupData()">⬇ Backup data (JSON)</button><label class="b g" style="cursor:pointer">⬆ Restore backup<input type="file" accept=".json,application/json" style="display:none" onchange="restoreData(this)"></label>':''}</div>
+  <div class="rep-grid" style="margin-top:12px">
+  <div class="card"><b>Revenue by month</b><div class="sub">Payments received, last 6 months</div><canvas class="chart" id="chRev"></canvas></div>
+  <div class="card"><b>Rooms by status</b><div class="sub">Available, occupied and maintenance</div><canvas class="chart" id="chOcc"></canvas></div>
+  <div class="card"><b>Revenue by room type</b><div class="sub">Payments received per room category</div><canvas class="chart" id="chType"></canvas></div>
+  <div class="card"><b>Revenue vs expenses</b><div class="sub">Monthly comparison, last 6 months</div><canvas class="chart" id="chRE"></canvas></div>
+  </div>`}
+function chartCtx(id){const c=document.getElementById(id);if(!c)return null;const r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(260,r.width)*dpr;c.height=230*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);return{x,w:Math.max(260,r.width),h:230,muted:getComputedStyle(document.documentElement).getPropertyValue('--muted')||'#888',line:getComputedStyle(document.documentElement).getPropertyValue('--line')||'#ccc'}}
+function barChart(id,labels,series){const C=chartCtx(id);if(!C)return;const{x,w,h,muted,line}=C,padL=52,padB=30,padT=26,plotW=w-padL-12,plotH=h-padT-padB;
+  const max=Math.max(1,...series.flatMap(s=>s.values))*1.15;
+  x.font='11px system-ui';x.fillStyle=muted;x.strokeStyle=line;
+  for(let i=0;i<=4;i++){const y=padT+plotH-plotH*i/4;x.beginPath();x.moveTo(padL,y);x.lineTo(w-12,y);x.stroke();x.textAlign='right';x.fillText(Math.round(max*i/4).toLocaleString('en-US'),padL-6,y+4)}
+  const gw=plotW/labels.length,bw=Math.min(34,(gw-14)/series.length);
+  labels.forEach((lb,i)=>{const gx=padL+gw*i+gw/2;x.fillStyle=muted;x.textAlign='center';x.fillText(lb,gx,h-10);
+    series.forEach((s,j)=>{const v=s.values[i]||0,bh=plotH*v/max,bx=gx-(bw*series.length)/2+bw*j;x.fillStyle=s.color;x.fillRect(bx,padT+plotH-bh,Math.max(3,bw-3),bh);
+      if(v>0){x.fillStyle=muted;x.fillText(v>=1000?Math.round(v/1000)+'k':v,bx+bw/2,padT+plotH-bh-4)}})});
+  let lx=padL;x.textAlign='left';series.forEach(s=>{x.fillStyle=s.color;x.fillRect(lx,6,10,10);x.fillStyle=muted;x.fillText(s.name,lx+14,15);lx+=20+x.measureText(s.name).width+16});
+  if(series.every(s=>s.values.every(v=>!v))){x.fillStyle=muted;x.textAlign='center';x.font='13px system-ui';x.fillText('No data yet',w/2,padT+plotH/2)}}
+function donutChart(id,parts){const C=chartCtx(id);if(!C)return;const{x,w,h,muted}=C,totalV=parts.reduce((t,p)=>t+p.v,0),cx=Math.min(w*0.33,130),cy=h/2+8,R=Math.min(68,h/2-26);
+  if(!totalV){x.fillStyle=muted;x.textAlign='center';x.fillText('No data yet',w/2,h/2);return}
+  let a=-Math.PI/2;parts.forEach(p=>{if(!p.v)return;const sw=2*Math.PI*p.v/totalV;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,a,a+sw);x.closePath();x.fillStyle=p.color;x.fill();a+=sw});
+  x.globalCompositeOperation='destination-out';x.beginPath();x.arc(cx,cy,R*0.58,0,7);x.fill();x.globalCompositeOperation='source-over';
+  x.font='12px system-ui';x.textAlign='left';parts.forEach((p,i)=>{const y=cy-(parts.length-1)*13+i*26;x.fillStyle=p.color;x.fillRect(cx+R+22,y-9,11,11);x.fillStyle=muted;x.fillText(p.name+': '+p.v,cx+R+40,y)})}
+function drawCharts(){
+  const months=lastMonths(6),pays=allPayments();
+  const revM=months.map(m=>pays.filter(p=>p.date.slice(0,7)===m.key).reduce((t,p)=>t+p.amt,0));
+  const expM=months.map(m=>(S.exp||[]).filter(e=>(e.date||'').slice(0,7)===m.key).reduce((t,e)=>t+e.amt,0));
+  barChart('chRev',months.map(m=>m.label),[{name:'Revenue (Rs)',color:PALETTE[0],values:revM}]);
+  donutChart('chOcc',[{name:'Available',color:PALETTE[1],v:S.rooms.filter(r=>roomStatus(r)==='Available').length},{name:'Occupied',color:PALETTE[0],v:S.rooms.filter(r=>roomStatus(r)==='Occupied').length},{name:'Maintenance',color:PALETTE[3],v:S.rooms.filter(r=>roomStatus(r)==='Maintenance').length}]);
+  const typeRev=S.types.map(t=>S.bookings.filter(b=>b.status!=='Cancelled'&&room(b.room).type===t.id).reduce((s,b)=>s+paid(b),0));
+  barChart('chType',S.types.map(t=>t.name),[{name:'Revenue (Rs)',color:PALETTE[4],values:typeRev}]);
+  barChart('chRE',months.map(m=>m.label),[{name:'Revenue',color:PALETTE[1],values:revM},{name:'Expenses',color:PALETTE[3],values:expM}]);
+}
+
+function calNav(n){calM+=n;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}draw()}
+function calToday(){calY=+TODAY.slice(0,4);calM=+TODAY.slice(5,7)-1;calSel=TODAY;draw()}
+function calendarView(){
+  const first=new Date(calY,calM,1),start=new Date(calY,calM,1-first.getDay()),title=first.toLocaleString('en-US',{month:'long',year:'numeric'});
+  let cells='';for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),ds=iso(new Date(d.getFullYear(),d.getMonth(),d.getDate(),12));
+    const bs=S.bookings.filter(b=>b.status!=='Cancelled'&&b.in<=ds&&ds<b.out);
+    cells+=`<div class="cal-day ${d.getMonth()!==calM?'other':''} ${ds===TODAY?'today':''} ${ds===calSel?'sel':''}" onclick="calSel='${ds}';draw()"><div class="dn">${d.getDate()}</div>${bs.slice(0,3).map(b=>`<span class="cal-chip ${b.status}">${room(b.room).no} · ${esc(guest(b.guest).name.split(' ')[0])}</span>`).join('')}${bs.length>3?`<span class="sub">+${bs.length-3} more</span>`:''}</div>`}
+  const day=S.bookings.filter(b=>b.status!=='Cancelled'&&b.in<=calSel&&calSel<b.out);
+  const arr=S.bookings.filter(b=>b.status!=='Cancelled'&&b.in===calSel),dep=S.bookings.filter(b=>b.status!=='Cancelled'&&b.out===calSel);
+  return `<div class="row"><h2 style="margin:0">Booking Calendar</h2><div class="row"><button class="b g" onclick="calNav(-1)">← Prev</button><b>${title}</b><button class="b g" onclick="calNav(1)">Next →</button><button class="b g" onclick="calToday()">Today</button></div></div>
+  <div class="cal" style="margin-top:12px">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="cal-h">${d}</div>`).join('')}${cells}</div>
+  <h2>${calSel}${calSel===TODAY?' (today)':''} — ${day.length} booking(s) in house</h2>
+  <div class="list">${day.map(bookRow).join('')||'<div class="empty">No bookings on this day.</div>'}</div>
+  ${arr.length?`<h2>Arrivals</h2><div class="list">${arr.map(bookRow).join('')}</div>`:''}
+  ${dep.length?`<h2>Departures</h2><div class="list">${dep.map(bookRow).join('')}</div>`:''}`}
+
+function printInvoice(id){const b=S.bookings.find(x=>x.id===id);if(!b)return;const g=guest(b.guest),r=room(b.room);
+  const rows=`<tr><td>Room ${r.no} (${type(r).name}) — ${nights(b)} night(s) × ${money(b.rate)}</td><td>${money(roomChg(b))}</td></tr>`+
+   b.svc.map(x=>{const s=S.services.find(v=>v.id===x.s);return `<tr><td>${esc(s.name)} × ${x.q}</td><td>${money(x.q*s.price)}</td></tr>`}).join('');
+  const pays=b.pay.length?b.pay.map(p=>`<tr><td>Payment — ${esc(p.m)}${p.date?' · '+p.date:''}</td><td>− ${money(p.amt)}</td></tr>`).join(''):'<tr><td>No payments recorded</td><td>Rs 0</td></tr>';
+  const w=window.open('','_blank');if(!w)return toast('Allow pop-ups to print the invoice');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Invoice #${b.id} — Hotel Management System</title><style>
+  body{font:15px/1.55 system-ui,Arial,sans-serif;color:#14202f;margin:36px auto;max-width:720px;padding:0 20px}
+  h1{margin:0;font-size:26px}.sub{color:#5d6b80}.head{display:flex;justify-content:space-between;border-bottom:3px solid #1f6feb;padding-bottom:14px;margin-bottom:18px}
+  table{width:100%;border-collapse:collapse;margin:14px 0}td{padding:8px 4px;border-bottom:1px solid #dde3ec}td:last-child{text-align:right;white-space:nowrap}
+  .tot td{font-weight:700;border-top:2px solid #14202f}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  button{background:#1f6feb;color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
+  @media print{button{display:none}body{margin:10px auto}}</style></head><body>
+  <div class="head"><div><h1>🏨 Our Hotel</h1><div class="sub">Hotel Management System</div></div><div style="text-align:right"><b>INVOICE #${b.id}</b><div class="sub">Date: ${TODAY}<br>Status: ${b.status}</div></div></div>
+  <div class="grid"><div><b>Guest</b><br>${esc(g.name)}<br><span class="sub">${esc(g.phone)}${g.city?' · '+esc(g.city):''}</span></div>
+  <div><b>Stay</b><br>Room ${r.no} (${type(r).name}) · ${b.n} guest(s)<br><span class="sub">Check-in ${b.in} → Check-out ${b.out} · ${nights(b)} night(s)</span></div></div>
+  <table><tr><td><b>Charges</b></td><td></td></tr>${rows}<tr class="tot"><td>Total charges</td><td>${money(total(b))}</td></tr>${pays}
+  <tr class="tot"><td>Balance due</td><td>${money(due(b))}</td></tr></table>
+  <p class="sub">Thank you for staying with us.</p><button onclick="window.print()">🖨 Print invoice</button>
+  <script>window.onload=function(){setTimeout(function(){window.print()},350)}<\/script></body></html>`);
+  w.document.close()}
 
 draw();
 </script>
