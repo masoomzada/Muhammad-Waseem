@@ -209,6 +209,7 @@ function render(){
 }
 function homeHtml(){
   let h='<div class="card"><h2>Wasii\'s Scoring</h2><p style="color:#b9d8c8;font-size:14px">Thander XI vs Jnr Thander XI — ball by ball scoring, scoreboard, summary, Man of the Match aur player rankings. Internet ke baghair bhi chalta hai.</p><button class="btn" onclick="go(\'new\')">➕ Naya Match Shuru Karein</button></div>';
+  h+='<div class="card"><h2>📥 Match Code Se Import Karein</h2><p style="color:#b9d8c8;font-size:13px">Backup scorer: jo match code WhatsApp par mila hai, yahan paste karein — wahi match wahi score se khul jayega.</p><textarea id="importcode" rows="3" placeholder="WASII1:..."></textarea><button class="btn btn2" onclick="importCode()">Match Import Karein</button></div>';
   h+='<div class="card"><h2>Saved Matches ('+DB.matches.length+')</h2>';
   if(!DB.matches.length)h+='<p style="color:#9fc9b4">Abhi koi match save nahi. Pehla match shuru karein!</p>';
   DB.matches.slice().reverse().forEach(m=>{
@@ -265,7 +266,8 @@ function liveHtml(){
   h+='</div>';
   if(cur.status==='done'){
     h+='<div class="card mom">🏆 <b>'+esc(cur.result)+'</b><br>Man of the Match: <b>'+esc(cur.mom)+'</b>'
-      +'<button class="btn" onclick="go(\'summary\')">Match Summary Dekhein</button></div>';
+      +'<button class="btn" onclick="go(\'summary\')">Match Summary Dekhein</button>'
+      +'<button class="btn btn2" onclick="sendMatchCode()">🔋 Match Doosre Phone Par Bhejein</button></div>';
     return h;
   }
   if(i.done&&cur.innings.length===1){
@@ -280,7 +282,8 @@ function liveHtml(){
     +'<button class="x" id="widebtn">Wide</button><button class="x" id="nbbtn">No Ball</button>'
     +'<button class="x" id="byebtn">Bye/LB</button><button class="x" id="undobtn">↩ Undo</button>'
     +'</div><div class="row"><button class="btn btn2" id="swapbtn">⇄ Change Strike</button>'
-    +'<button class="btn btn2" id="sharebtn">📲 Score WhatsApp Par Bhejein</button></div></div>';
+    +'<button class="btn btn2" id="sharebtn">📲 Score WhatsApp Par Bhejein</button></div>'
+    +'<button class="btn btn2" id="codebtn">🔋 Match Doosre Phone Par Bhejein (Battery Backup)</button></div>';
   return h;
 }
 function bindLive(){
@@ -295,6 +298,7 @@ function bindLive(){
   on('#undobtn',undo);
   on('#swapbtn',()=>{const i=inn();[i.striker,i.nonStriker]=[i.nonStriker,i.striker];save();render();});
   on('#sharebtn',shareScore);
+  on('#codebtn',sendMatchCode);
   on('#secondbtn',()=>{
     const batTeam=cur.innings[0].bowlTeam;startInnings(cur,batTeam);save();render();
     const i=inn();
@@ -303,6 +307,23 @@ function bindLive(){
     },true);
   });
 }
+function matchCode(m){return 'WASII1:'+btoa(unescape(encodeURIComponent(JSON.stringify(m))));}
+function sendMatchCode(){
+  const txt='🏏 Wasii\'s Scoring — match code (backup scorer apni app ke Home par "Match Code Se Import Karein" mein paste kare):\n'+matchCode(cur);
+  open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+}
+window.importCode=()=>{
+  const v=$('#importcode').value.trim();
+  try{
+    const raw=v.includes('WASII1:')?v.split('WASII1:')[1].trim():v;
+    const m=JSON.parse(decodeURIComponent(escape(atob(raw.replace(/\s/g,'')))));
+    if(!m.teams||!m.innings)throw 0;
+    const ix=DB.matches.findIndex(x=>x.id===m.id);
+    if(ix>=0)DB.matches[ix]=m;else DB.matches.push(m);
+    cur=m;save();view={name:cur.status==='done'?'summary':'live'};render();
+    alert('Match import ho gaya! Wahi score se continue karein.');
+  }catch(e){alert('Code sahi nahi hai. Poora code copy karke dobara paste karein.');}
+};
 function shareScore(){
   const i=inn(),t=target();
   let txt='🏏 *Wasii\'s Scoring*\n'+cur.teams[0]+' vs '+cur.teams[1]+'\n'
