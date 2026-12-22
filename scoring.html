@@ -387,12 +387,12 @@ function rankHtml(){
   const arr=Object.values(P);
   if(!arr.length)return '<div class="card"><h2>Player Rankings</h2><p style="color:#9fc9b4">Abhi koi match nahi khela gaya. Match khelte hi ranking khud ban jayegi.</p></div>';
   const tbl=(title,rows,cols)=>'<div class="card"><h2>'+title+'</h2><table><tr><th># Player</th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+rows+'</table></div>';
-  const overall=arr.slice().sort((a,b)=>b.pts-a.pts).map((p,ix)=>'<tr><td>'+(ix+1)+'. '+esc(p.name)+'</td><td>'+p.mat+'</td><td>'+p.runs+'</td><td>'+p.wkts+'</td><td><b>'+p.pts+'</b></td></tr>').join('');
-  const batting=arr.filter(p=>p.balls).sort((a,b)=>b.runs-a.runs).map((p,ix)=>'<tr><td>'+(ix+1)+'. '+esc(p.name)+'</td><td>'+p.runs+'</td><td>'+(p.outs?(p.runs/p.outs).toFixed(1):p.runs)+'</td><td>'+(p.balls?(p.runs/p.balls*100).toFixed(0):0)+'</td></tr>').join('');
+  const overall=arr.slice().sort((a,b)=>b.pts-a.pts).map((p,ix)=>'<tr><td>'+(ix+1)+'. '+esc(p.name)+'</td><td>'+p.mat+'</td><td>'+p.runs+'</td><td>'+(p.fours||0)+'</td><td>'+(p.sixes||0)+'</td><td>'+p.wkts+'</td><td><b>'+p.pts+'</b></td></tr>').join('');
+  const batting=arr.filter(p=>p.balls).sort((a,b)=>b.runs-a.runs).map((p,ix)=>'<tr><td>'+(ix+1)+'. '+esc(p.name)+'</td><td>'+p.runs+'</td><td>'+(p.fours||0)+'</td><td>'+(p.sixes||0)+'</td><td>'+(p.outs?(p.runs/p.outs).toFixed(1):p.runs)+'</td><td>'+(p.balls?(p.runs/p.balls*100).toFixed(0):0)+'</td></tr>').join('');
   const bowling=arr.filter(p=>p.bballs).sort((a,b)=>b.wkts-a.wkts||a.bruns-b.bruns).map((p,ix)=>'<tr><td>'+(ix+1)+'. '+esc(p.name)+'</td><td>'+p.wkts+'</td><td>'+(p.bballs?(p.bruns/(p.bballs/6)).toFixed(2):0)+'</td><td>'+oversStr(p.bballs)+'</td></tr>').join('');
   const allr=arr.filter(p=>p.balls&&p.bballs).sort((a,b)=>b.pts-a.pts).map((p,ix)=>'<tr><td>'+(ix+1)+'. '+esc(p.name)+'</td><td>'+p.runs+'</td><td>'+(p.fours||0)+'</td><td>'+(p.sixes||0)+'</td><td>'+p.wkts+'</td><td><b>'+p.pts+'</b></td></tr>').join('');
   return tbl('🏆 Overall Ranking',overall,['Mat','Runs','4s','6s','Wkts','Points'])
-       + (allr?tbl('⭐ All-Rounder Ranking',allr,['Runs','4s','6s','Wkts','Points']):'')
+       + tbl('⭐ All-Rounder Ranking',allr||'<tr><td colspan="6" style="color:#9fc9b4">Abhi koi all-rounder nahi — jo player batting aur bowling dono karega, wo yahan aayega.</td></tr>',['Runs','4s','6s','Wkts','Points'])
        + tbl('🏏 Batting Ranking',batting,['Runs','4s','6s','Avg','SR'])
        + tbl('🎳 Bowling Ranking',bowling,['Wkts','Econ','Overs']);
 }
