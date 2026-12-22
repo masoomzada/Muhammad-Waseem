@@ -32,8 +32,8 @@ input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px soli
 .bat{flex:1;background:#08231a;border:1px solid #2a5c46;border-radius:10px;padding:10px;font-size:14px}
 .bat.strike{border-color:#f5c542}
 .bat b{display:block;font-size:15px}
-.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
-.pad button{padding:18px 0;font-size:20px;font-weight:800;border-radius:12px;border:1px solid #2a5c46;background:#0e5a3c;color:#fff;cursor:pointer}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.pad button{padding:11px 0;font-size:17px;font-weight:800;border-radius:12px;border:1px solid #2a5c46;background:#0e5a3c;color:#fff;cursor:pointer}
 .pad button:active{transform:scale(.96)}
 .pad .w{background:#8c1d18}.pad .x{background:#334155;font-size:15px}.pad .four{background:#1d4ed8}.pad .six{background:#7c3aed}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
@@ -218,6 +218,7 @@ function homeHtml(){
   });
   return h+'</div>';
 }
+window.delMatch=(id,ev)=>{ev.stopPropagation();const m=DB.matches.find(x=>x.id===id);if(!confirm('Ye match delete kar dein? '+(m?m.teams[0]+' vs '+m.teams[1]:'')))return;DB.matches=DB.matches.filter(x=>x.id!==id);if(cur&&cur.id===id)cur=null;save();render();};
 window.openMatch=id=>{cur=DB.matches.find(m=>m.id===id);view={name:cur.status==='done'?'summary':'live'};render();};
 let selOvers=10,selBat=0;
 function newHtml(){
@@ -257,10 +258,10 @@ function liveHtml(){
       +'<span class="pill">Required RR <b>'+(ballsLeft>0?(need/(ballsLeft/6)).toFixed(2):'—')+'</b></span>';}
   h+='</div>';
   const batHtml=(name,strike)=>{if(!name)return '<div class="bat"><b>—</b></div>';const b=batRec(i,name);
-    return '<div class="bat '+(strike?'strike':'')+'"><b>'+esc(name)+(strike?' *':'')+'</b>'+b.runs+' ('+b.balls+') • 4s:'+b.fours+' 6s:'+b.sixes+'</div>';};
+    return '<div class="bat '+(strike?'strike':'')+'"><b>'+esc(name)+(strike?' *':'')+'</b><span style="font-size:20px;font-weight:800">'+b.runs+'</span> runs • '+b.balls+' balls<br>4s: '+b.fours+' • 6s: '+b.sixes+' • SR: '+(b.balls?(b.runs/b.balls*100).toFixed(0):0)+'</div>';};
   h+='<div class="bats">'+batHtml(i.striker,true)+batHtml(i.nonStriker,false)+'</div>';
   if(i.bowler){const bw=bowlRec(i,i.bowler);
-    h+='<div class="score-sub" style="margin-top:10px">🎳 '+esc(i.bowler)+' — '+oversStr(bw.balls)+' overs, '+bw.runs+' runs, '+bw.wkts+' wkts</div>';}
+    h+='<div class="bat" style="margin-top:10px"><b>🎳 Bowler: '+esc(i.bowler)+'</b>'+oversStr(bw.balls)+' overs • '+bw.runs+' runs • <span style="font-size:18px;font-weight:800">'+bw.wkts+' wickets</span> • Econ: '+(bw.balls?(bw.runs/(bw.balls/6)).toFixed(2):'0.00')+'</div>';}
   const recent=i.log.slice(-12).map(l=>l.label).join(' ');
   if(recent)h+='<div class="score-sub" style="margin-top:6px">Recent: '+esc(recent)+'</div>';
   h+='</div>';
