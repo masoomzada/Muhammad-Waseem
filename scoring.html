@@ -218,7 +218,11 @@ function homeHtml(){
   });
   return h+'</div>';
 }
-window.delMatch=(id,ev)=>{ev.stopPropagation();const m=DB.matches.find(x=>x.id===id);if(!confirm('Ye match delete kar dein? '+(m?m.teams[0]+' vs '+m.teams[1]:'')))return;DB.matches=DB.matches.filter(x=>x.id!==id);if(cur&&cur.id===id)cur=null;save();render();};
+window.delMatch=(id,ev)=>{if(ev)ev.stopPropagation();const m=DB.matches.find(x=>x.id===id);if(!m)return;
+  modal('Match delete karein?','<p style="color:#b9d8c8">'+esc(m.teams[0])+' vs '+esc(m.teams[1])+' — ye match hamesha ke liye delete ho jayega.</p>'
+  +'<button class="btn" style="background:#dc2626;color:#fff" onclick="doDel('+id+')">🗑 Ji, Delete Kar Dein</button>'
+  +'<button class="btn btn2" onclick="closeModal()">Cancel</button>');};
+window.doDel=id=>{DB.matches=DB.matches.filter(x=>x.id!==id);if(cur&&cur.id===id)cur=null;save();closeModal();view={name:'home'};render();};
 window.openMatch=id=>{cur=DB.matches.find(m=>m.id===id);view={name:cur.status==='done'?'summary':'live'};render();};
 let selOvers=10,selBat=0;
 function newHtml(){
