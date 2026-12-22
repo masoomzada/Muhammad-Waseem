@@ -55,7 +55,7 @@ footer{text-align:center;color:#6b87a8;font-size:12px;padding:18px}
 </style>
 </head>
 <body>
-<header><h1>🏏 Wasii's <span>Scoring</span></h1><div id="net">Online</div></header>
+<header><h1 style="display:flex;align-items:center;gap:10px"><img src="portrait.jpg" alt="Muhammad Wasii" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #00a651">Wasii's <span>Scoring</span></h1><div id="net">Online</div></header>
 <main id="app"></main>
 <footer>Wasii's Scoring • Thander XI vs Jnr Thander XI • Data isi phone par save hota hai</footer>
 <div id="modal"></div>
@@ -216,7 +216,7 @@ function render(){
   window.scrollTo(0,0);
 }
 function homeHtml(){
-  let h='<div class="card"><h2>Wasii\'s Scoring</h2><p style="color:#b9d8c8;font-size:14px">Thander XI vs Jnr Thander XI — ball by ball scoring, scoreboard, summary, Man of the Match aur player rankings. Internet ke baghair bhi chalta hai.</p><button class="btn" onclick="go(\'new\')">➕ Naya Match Shuru Karein</button></div>';
+  let h='<div class="card" style="text-align:center"><img src="portrait.jpg" alt="Muhammad Wasii" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #00a651;margin-bottom:8px"><h2 style="border:0;padding:0">Wasii\'s Scoring</h2><p style="color:#9db8d6;font-size:13px;margin-bottom:8px">by Muhammad Wasii</p><p style="color:#b9d8c8;font-size:14px">Thander XI vs Jnr Thander XI — ball by ball scoring, scoreboard, summary, Man of the Match aur player rankings. Internet ke baghair bhi chalta hai.</p><button class="btn" onclick="go(\'new\')">➕ Naya Match Shuru Karein</button></div>';
   h+='<div class="card"><h2>📥 Match Code Se Import Karein</h2><p style="color:#b9d8c8;font-size:13px">Backup scorer: jo match code WhatsApp par mila hai, yahan paste karein — wahi match wahi score se khul jayega.</p><textarea id="importcode" rows="3" placeholder="WASII1:..."></textarea><button class="btn btn2" onclick="importCode()">Match Import Karein</button></div>';
   h+='<div class="card"><h2>Saved Matches ('+DB.matches.length+')</h2>';
   if(!DB.matches.length)h+='<p style="color:#9fc9b4">Abhi koi match save nahi. Pehla match shuru karein!</p>';
