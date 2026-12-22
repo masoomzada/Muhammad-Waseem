@@ -267,8 +267,10 @@ function liveHtml(){
   h+='<table style="margin-top:12px"><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>'+batRow(i.striker,true)+batRow(i.nonStriker,false)+'</table>';
   if(i.bowler){const bw=bowlRec(i,i.bowler);
     h+='<table style="margin-top:8px"><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>Econ</th></tr><tr><td>'+esc(i.bowler)+'</td><td>'+oversStr(bw.balls)+'</td><td>'+bw.runs+'</td><td><b>'+bw.wkts+'</b></td><td>'+(bw.balls?(bw.runs/(bw.balls/6)).toFixed(2):'0.00')+'</td></tr></table>';}
-  const recent=i.log.slice(-12).map(l=>l.label).join(' ');
-  if(recent)h+='<div style="display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap">'+i.log.slice(-12).map(l=>'<span style="width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:'+(l.label.startsWith('W')&&l.label!=='Wd'?'#b91c1c':l.label==='4'?'#1d4ed8':l.label==='6'?'#6d28d9':'#16324f')+';border:1px solid #2a4a73">'+esc(l.label)+'</span>').join('')+'</div>';
+  const legalInOver=i.balls%6; let overBalls=[];
+  if(legalInOver>0){let cnt=0;for(let k=i.log.length-1;k>=0;k--){overBalls.unshift(i.log[k]);const lb=i.log[k].label;if(!lb.startsWith('Wd')&&!lb.startsWith('Nb')){cnt++;if(cnt>=legalInOver)break;}}}
+  const recent=overBalls.map(l=>l.label).join(' ');
+  if(recent)h+='<div style="display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap">'+overBalls.map(l=>'<span style="width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:'+(l.label.startsWith('W')&&l.label!=='Wd'?'#b91c1c':l.label==='4'?'#1d4ed8':l.label==='6'?'#6d28d9':'#16324f')+';border:1px solid #2a4a73">'+esc(l.label)+'</span>').join('')+'</div>';
   h+='</div>';
   if(cur.status==='done'){
     h+='<div class="card mom">🏆 <b>'+esc(cur.result)+'</b><br>Man of the Match: <b>'+esc(cur.mom)+'</b>'
