@@ -64,6 +64,7 @@ footer{text-align:center;color:#6b87a8;font-size:12px;padding:18px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let DB=JSON.parse(localStorage.getItem('wasii_scoring_v1')||'{"matches":[]}');
+try{DB.matches.forEach(m=>m.innings.forEach(i=>{if(i.history)i.history=i.history.slice(-30).map(s=>{try{const o=JSON.parse(s);delete o.i.history;return JSON.stringify(o);}catch(e){return s;}});}));localStorage.setItem('wasii_scoring_v1',JSON.stringify(DB));}catch(e){}
 const save=()=>localStorage.setItem('wasii_scoring_v1',JSON.stringify(DB));
 let view={name:'home'}, cur=null;
 function net(){ $('#net').textContent=navigator.onLine?'🟢 Online':'🔴 Offline — save ho raha hai'; }
@@ -116,7 +117,8 @@ function calcMoM(m){const p=impact(m);let best='',bv=-1;for(const k in p)if(p[k]
 /* ---------- scoring ---------- */
 function ball(kind,runs){
   const i=inn(); if(i.done||!i.striker||!i.bowler)return;
-  i.history=i.history||[]; i.history.push(JSON.stringify({i:JSON.parse(JSON.stringify(i)),status:cur.status,result:cur.result,mom:cur.mom,nInn:cur.innings.length}));
+  i.history=i.history||[]; const snap=JSON.parse(JSON.stringify(i)); delete snap.history;
+  i.history.push(JSON.stringify({i:snap,status:cur.status,result:cur.result,mom:cur.mom,nInn:cur.innings.length}));
   if(i.history.length>200)i.history.shift();
   const bat=batRec(i,i.striker),bowl=bowlRec(i,i.bowler);
   let legal=true,swap=false,label='';
