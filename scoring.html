@@ -173,10 +173,15 @@ function pickBatter(){
   const names=cur.squads[i.batTeam].map(p=>p.name).filter(n=>!used.has(n));
   pickFrom('Naya batsman select karein',names,n=>{i.striker=n;batRec(i,n);save();render();},true);
 }
+function pickNonStriker(){
+  const i=inn(),used=new Set(Object.keys(i.batting));
+  const names=cur.squads[i.batTeam].map(p=>p.name).filter(n=>!used.has(n)&&n!==i.striker);
+  pickFrom('Doosra batsman select karein',names,n=>{i.nonStriker=n;batRec(i,n);save();render();},true);
+}
 function pickBowler(){
   const i=inn();
   const names=cur.squads[i.bowlTeam].map(p=>p.name).filter(n=>n!==i.prevBowler);
-  pickFrom('Bowler select karein',names,n=>{i.bowler=n;bowlRec(i,n);save();render();},true);
+  pickFrom('Bowler select karein',names,n=>{i.bowler=n;bowlRec(i,n);save();render();if(!i.striker)pickBatter();else if(!i.nonStriker)pickNonStriker();},true);
 }
 function extraRuns(kind,title){
   modal(title+' — extra runs kitne bane?',[0,1,2,3,4].map(r=>'<button class="opt" data-r="'+r+'">'+r+' run</button>').join(''));
@@ -294,6 +299,8 @@ function liveHtml(){
       +'<button class="btn" id="secondbtn">Doosri Innings Shuru Karein</button></div>';
     return h;
   }
+  if(!i.striker)h+='<div class="card"><button class="btn" onclick="pickBatter()">🏏 Naya Batsman Select Karein</button></div>';
+  if(!i.bowler)h+='<div class="card"><button class="btn" onclick="pickBowler()">🎳 Bowler Select Karein</button></div>';
   h+='<div class="card"><div class="pad">'
     +[0,1,2,3].map(r=>'<button data-run="'+r+'">'+r+'</button>').join('')
     +'<button class="four" data-run="4">4</button><button data-run="5">5</button><button class="six" data-run="6">6</button>'
