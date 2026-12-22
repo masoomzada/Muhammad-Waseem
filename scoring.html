@@ -3,54 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b3d2e">
+<meta name="theme-color" content="#0d2137">
 <title>Wasii's Scoring — Cricket Scoring App</title>
 <link rel="manifest" href="scoring-manifest.json">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#071f17;color:#eef7f2;min-height:100vh}
-header{background:linear-gradient(135deg,#0b3d2e,#0e5a3c);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-header h1{font-size:20px}header h1 span{color:#f5c542}
-#net{font-size:12px;background:#0006;padding:4px 10px;border-radius:20px}
-main{max-width:640px;margin:0 auto;padding:14px}
-.card{background:#0d2b20;border:1px solid #1d4a37;border-radius:14px;padding:16px;margin-bottom:14px}
-h2{font-size:17px;margin-bottom:10px;color:#f5c542}
-label{font-size:13px;color:#b9d8c8;display:block;margin:10px 0 4px}
-input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #2a5c46;background:#08231a;color:#fff;font-size:16px}
-.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:#f5c542;color:#231a00;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}
-.btn2{background:#14532d;color:#eafff3;border:1px solid #2a7a52}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:#0a1628;color:#e8eef7;min-height:100vh}
+header{background:linear-gradient(90deg,#0d2137,#123a5f);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:3px solid #00a651}
+header h1{font-size:20px;letter-spacing:.3px}header h1 span{color:#00c853}
+#net{font-size:12px;background:#ffffff22;padding:4px 10px;border-radius:20px}
+main{max-width:680px;margin:0 auto;padding:12px}
+.card{background:#10233c;border:1px solid #1e3a5c;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #0006}
+h2{font-size:16px;margin-bottom:10px;color:#fff;text-transform:uppercase;letter-spacing:.6px;border-left:4px solid #00a651;padding-left:8px}
+label{font-size:13px;color:#9db8d6;display:block;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #2a4a73;background:#0a1a30;color:#fff;font-size:16px}
+.btn{display:block;width:100%;padding:13px;border:0;border-radius:8px;background:#00a651;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px}
+.btn2{background:#16324f;color:#dbeafe;border:1px solid #2a4a73}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .chips{display:flex;gap:8px;margin-top:6px}
-.chip{flex:1;padding:12px;text-align:center;border-radius:10px;background:#08231a;border:1px solid #2a5c46;cursor:pointer;font-weight:700}
-.chip.on{background:#f5c542;color:#231a00}
-.score-big{font-size:42px;font-weight:800;text-align:center}
-.score-sub{text-align:center;color:#b9d8c8;font-size:14px;margin-top:2px}
+.chip{flex:1;padding:12px;text-align:center;border-radius:8px;background:#0a1a30;border:1px solid #2a4a73;cursor:pointer;font-weight:700}
+.chip.on{background:#00a651;color:#fff;border-color:#00a651}
+.score-big{font-size:46px;font-weight:800;text-align:center;letter-spacing:1px}
+.score-sub{text-align:center;color:#9db8d6;font-size:14px;margin-top:2px}
 .pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
-.pill{background:#08231a;border:1px solid #2a5c46;border-radius:20px;padding:5px 12px;font-size:13px}
-.pill b{color:#f5c542}
+.pill{background:#0a1a30;border:1px solid #2a4a73;border-radius:20px;padding:5px 12px;font-size:13px}
+.pill b{color:#00c853}
 .bats{display:flex;gap:10px;margin-top:12px}
-.bat{flex:1;background:#08231a;border:1px solid #2a5c46;border-radius:10px;padding:10px;font-size:14px}
-.bat.strike{border-color:#f5c542}
-.bat b{display:block;font-size:15px}
+.bat{flex:1;background:#0a1a30;border:1px solid #2a4a73;border-radius:8px;padding:10px;font-size:13px;color:#c7d7ee}
+.bat.strike{border-color:#00a651;background:#0c2b1e}
+.bat b{display:block;font-size:15px;color:#fff}
 .pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
-.pad button{padding:11px 0;font-size:17px;font-weight:800;border-radius:12px;border:1px solid #2a5c46;background:#0e5a3c;color:#fff;cursor:pointer}
-.pad button:active{transform:scale(.96)}
-.pad .w{background:#8c1d18}.pad .x{background:#334155;font-size:15px}.pad .four{background:#1d4ed8}.pad .six{background:#7c3aed}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
-th,td{padding:7px 6px;text-align:right;border-bottom:1px solid #1d4a37}
+.pad button{padding:11px 0;font-size:17px;font-weight:800;border-radius:8px;border:1px solid #2a4a73;background:#16324f;color:#fff;cursor:pointer}
+.pad button:active{transform:scale(.96);background:#00a651}
+.pad .w{background:#b91c1c;border-color:#dc2626}.pad .x{background:#1e293b;font-size:14px}.pad .four{background:#1d4ed8}.pad .six{background:#6d28d9}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;background:#0a1a30;border-radius:8px;overflow:hidden}
+th,td{padding:8px 7px;text-align:right;border-bottom:1px solid #1e3a5c}
 th:first-child,td:first-child{text-align:left}
-th{color:#9fc9b4;font-weight:600}
+th{background:#123a5f;color:#cfe3ff;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.5px}
+tr:nth-child(even) td{background:#0d2137}
 .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.tab{padding:9px 14px;border-radius:20px;background:#0d2b20;border:1px solid #2a5c46;cursor:pointer;font-size:14px}
-.tab.on{background:#f5c542;color:#231a00;font-weight:700}
-.match-item{padding:12px;border:1px solid #1d4a37;border-radius:10px;margin-bottom:8px;cursor:pointer;background:#08231a}
-.match-item small{color:#9fc9b4}
+.tab{padding:9px 14px;border-radius:20px;background:#10233c;border:1px solid #2a4a73;cursor:pointer;font-size:14px}
+.tab.on{background:#00a651;color:#fff;font-weight:700;border-color:#00a651}
+.match-item{padding:12px;border:1px solid #1e3a5c;border-radius:10px;margin-bottom:8px;cursor:pointer;background:#0a1a30}
+.match-item small{color:#9db8d6}
 .hidden{display:none}
-.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;z-index:20}
-.modal .box{background:#0d2b20;width:100%;max-width:640px;margin:0 auto;border-radius:16px 16px 0 0;padding:18px;max-height:85vh;overflow:auto}
-.opt{display:block;width:100%;text-align:left;padding:13px;margin-top:8px;border-radius:10px;background:#08231a;border:1px solid #2a5c46;color:#fff;font-size:15px;cursor:pointer}
-.mom{text-align:center;font-size:18px}.mom b{color:#f5c542;font-size:22px}
-footer{text-align:center;color:#7fa892;font-size:12px;padding:18px}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:flex-end;z-index:20}
+.modal .box{background:#10233c;width:100%;max-width:680px;margin:0 auto;border-radius:16px 16px 0 0;padding:18px;max-height:85vh;overflow:auto}
+.opt{display:block;width:100%;text-align:left;padding:13px;margin-top:8px;border-radius:8px;background:#0a1a30;border:1px solid #2a4a73;color:#fff;font-size:15px;cursor:pointer}
+.mom{text-align:center;font-size:17px}.mom b{color:#00c853;font-size:21px}
+footer{text-align:center;color:#6b87a8;font-size:12px;padding:18px}
 </style>
 </head>
 <body>
@@ -339,13 +340,13 @@ function shareScore(){
 }
 function innTable(m,i){
   let h='<div class="card"><h2>'+esc(m.teams[i.batTeam])+' — '+i.runs+'/'+i.wkts+' ('+oversStr(i.balls)+' ov)</h2>'
-    +'<table><tr><th>Batsman</th><th></th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>';
+    +'<p style="font-weight:700;color:#00c853;margin-top:6px">BATTING</p><table><tr><th>Batsman</th><th></th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>';
   i.order.forEach(n=>{const b=i.batting[n];
     h+='<tr><td>'+esc(n)+'</td><td style="text-align:left;color:#9fc9b4">'+esc(b.out?b.out+(b.bowler&&!/run out/.test(b.out)?' b '+b.bowler:''):'not out')+'</td><td><b>'+b.runs+'</b></td><td>'+b.balls+'</td><td>'+b.fours+'</td><td>'+b.sixes+'</td><td>'+(b.balls?(b.runs/b.balls*100).toFixed(0):0)+'</td></tr>';});
   const ex=i.extras;
   h+='</table><p style="font-size:13px;color:#9fc9b4;margin-top:8px">Extras: '+(ex.wd+ex.nb+ex.b+ex.lb)+' (Wd '+ex.wd+', Nb '+ex.nb+', B '+ex.b+', LB '+ex.lb+')</p>';
   if(i.fow.length)h+='<p style="font-size:13px;color:#9fc9b4">Fall of wickets: '+i.fow.map(f=>f.wkt+'-'+f.score+' ('+esc(f.name)+', '+f.over+')').join(', ')+'</p>';
-  h+='<table><tr><th>Bowler</th><th>Ov</th><th>R</th><th>W</th><th>Econ</th></tr>';
+  h+='<p style="font-weight:700;color:#00c853;margin-top:14px">BOWLING</p><table><tr><th>Bowler</th><th>Ov</th><th>R</th><th>W</th><th>Econ</th></tr>';
   Object.values(i.bowling).forEach(b=>{h+='<tr><td>'+esc(b.name)+'</td><td>'+oversStr(b.balls)+'</td><td>'+b.runs+'</td><td><b>'+b.wkts+'</b></td><td>'+(b.balls?(b.runs/(b.balls/6)).toFixed(2):'0')+'</td></tr>';});
   return h+'</table></div>';
 }
