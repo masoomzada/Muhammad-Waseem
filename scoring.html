@@ -229,22 +229,31 @@ window.doDel=id=>{DB.matches=DB.matches.filter(x=>x.id!==id);if(cur&&cur.id===id
 window.openMatch=id=>{cur=DB.matches.find(m=>m.id===id);view={name:cur.status==='done'?'summary':'live'};render();};
 let selOvers=10,selBat=0;
 function newHtml(){
+  const sq=JSON.parse(localStorage.getItem('wasii_squads')||'{}');
+  const last1=sq['Thander XI']||[],last2=sq['Jnr Thander XI']||[];
   return '<div class="card"><h2>Naya Match</h2>'
   +'<label>Team 1 ka naam</label><input id="t1" value="Thander XI">'
   +'<label>Team 2 ka naam</label><input id="t2" value="Jnr Thander XI">'
   +'<label>Overs select karein</label><div class="chips" id="ovchips" style="flex-wrap:wrap">'+[6,8,10,12,15,20].map(o=>'<div class="chip '+(o===selOvers?'on':'')+'" data-o="'+o+'" style="flex:1 1 28%">'+o+' Overs</div>').join('')+'</div><label>Ya apne overs likhein (jitne chahein)</label><input id="customovers" type="number" min="1" max="50" placeholder="Masalan 7 ya 15">'
   +'<label>Pehle batting kon karega?</label><div class="chips" id="batchips"><div class="chip '+(selBat===0?'on':'')+'" data-b="0">Team 1</div><div class="chip '+(selBat===1?'on':'')+'" data-b="1">Team 2</div></div>'
-  +'<label>Team 1 players (har line mein ek naam, khali chhor dein to Player 1-11)</label><textarea id="p1" rows="4" placeholder="Wasii&#10;Ali&#10;Ahmed"></textarea>'
-  +'<label>Team 2 players</label><textarea id="p2" rows="4"></textarea>'
+  +'<label>Team 1 players (har line mein ek naam, khali chhor dein to Player 1-11)</label><textarea id="p1" rows="4" placeholder="Wasii&#10;Ali&#10;Ahmed">'+esc(last1.join('\n'))+'</textarea>'
+  +'<label>Team 2 players</label><textarea id="p2" rows="4">'+esc(last2.join('\n'))+'</textarea>'
   +'<button class="btn" id="startbtn">Match Shuru Karein 🏏</button></div>';
 }
 function bindNew(){
   document.querySelectorAll('#ovchips .chip').forEach(c=>c.onclick=()=>{selOvers=+c.dataset.o;render();});
   document.querySelectorAll('#batchips .chip').forEach(c=>c.onclick=()=>{selBat=+c.dataset.b;render();});
+  const loadSq=(inp,ta)=>{inp.addEventListener('change',()=>{const allSq=JSON.parse(localStorage.getItem('wasii_squads')||'{}');const s=allSq[inp.value.trim()];if(s&&s.length)ta.value=s.join('\n');});};
+  loadSq($('#t1'),$('#p1'));loadSq($('#t2'),$('#p2'));
   $('#startbtn').onclick=()=>{
     const t1=$('#t1').value.trim()||'Thander XI',t2=$('#t2').value.trim()||'Jnr Thander XI';
     const parse=id=>{const v=$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);while(v.length<11)v.push('');return v.slice(0,11);};
-    const co=parseInt($('#customovers').value);if(co>0)selOvers=co;cur=newMatch(t1,t2,selOvers,selBat,parse('#p1'),parse('#p2'));
+    const co=parseInt($('#customovers').value);if(co>0)selOvers=co;
+    const sq1=$('#p1').value.split('\n').map(s=>s.trim()).filter(Boolean),sq2=$('#p2').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    const allSq=JSON.parse(localStorage.getItem('wasii_squads')||'{}');
+    if(sq1.length)allSq[t1]=sq1; if(sq2.length)allSq[t2]=sq2;
+    localStorage.setItem('wasii_squads',JSON.stringify(allSq));
+    cur=newMatch(t1,t2,selOvers,selBat,parse('#p1'),parse('#p2'));
     DB.matches.push(cur);startInnings(cur,selBat);save();
     view={name:'live'};render();
     const i=inn();
