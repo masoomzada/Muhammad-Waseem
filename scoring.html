@@ -215,7 +215,7 @@ function homeHtml(){
   if(!DB.matches.length)h+='<p style="color:#9fc9b4">Abhi koi match save nahi. Pehla match shuru karein!</p>';
   DB.matches.slice().reverse().forEach(m=>{
     const sc=m.innings.map(i=>esc(m.teams[i.batTeam])+' '+i.runs+'/'+i.wkts+' ('+oversStr(i.balls)+')').join(' • ');
-    h+='<div class="match-item" onclick="openMatch('+m.id+')"><b>'+esc(m.teams[0])+' vs '+esc(m.teams[1])+'</b> <small>'+m.overs+' overs • '+new Date(m.date).toLocaleDateString()+'</small><br><small>'+sc+(m.result?' • '+esc(m.result):' • Live')+'</small></div>';
+    h+='<div class="match-item" onclick="openMatch('+m.id+')"><b>'+esc(m.teams[0])+' vs '+esc(m.teams[1])+'</b> <small>'+m.overs+' overs • '+new Date(m.date).toLocaleDateString()+'</small><br><small>'+sc+(m.result?' • '+esc(m.result):' • Live')+'</small><br><button class="btn" style="width:auto;padding:8px 16px;margin-top:10px;font-size:13px;background:#b91c1c" onclick="delMatch('+m.id+',event)">🗑 Match Delete Karein</button></div>';
   });
   return h+'</div>';
 }
@@ -230,7 +230,7 @@ function newHtml(){
   return '<div class="card"><h2>Naya Match</h2>'
   +'<label>Team 1 ka naam</label><input id="t1" value="Thander XI">'
   +'<label>Team 2 ka naam</label><input id="t2" value="Jnr Thander XI">'
-  +'<label>Overs select karein</label><div class="chips" id="ovchips">'+[8,10,12].map(o=>'<div class="chip '+(o===selOvers?'on':'')+'" data-o="'+o+'">'+o+' Overs</div>').join('')+'</div>'
+  +'<label>Overs select karein</label><div class="chips" id="ovchips" style="flex-wrap:wrap">'+[6,8,10,12,15,20].map(o=>'<div class="chip '+(o===selOvers?'on':'')+'" data-o="'+o+'" style="flex:1 1 28%">'+o+' Overs</div>').join('')+'</div><label>Ya apne overs likhein (jitne chahein)</label><input id="customovers" type="number" min="1" max="50" placeholder="Masalan 7 ya 15">'
   +'<label>Pehle batting kon karega?</label><div class="chips" id="batchips"><div class="chip '+(selBat===0?'on':'')+'" data-b="0">Team 1</div><div class="chip '+(selBat===1?'on':'')+'" data-b="1">Team 2</div></div>'
   +'<label>Team 1 players (har line mein ek naam, khali chhor dein to Player 1-11)</label><textarea id="p1" rows="4" placeholder="Wasii&#10;Ali&#10;Ahmed"></textarea>'
   +'<label>Team 2 players</label><textarea id="p2" rows="4"></textarea>'
@@ -242,7 +242,7 @@ function bindNew(){
   $('#startbtn').onclick=()=>{
     const t1=$('#t1').value.trim()||'Thander XI',t2=$('#t2').value.trim()||'Jnr Thander XI';
     const parse=id=>{const v=$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);while(v.length<11)v.push('');return v.slice(0,11);};
-    cur=newMatch(t1,t2,selOvers,selBat,parse('#p1'),parse('#p2'));
+    const co=parseInt($('#customovers').value);if(co>0)selOvers=co;cur=newMatch(t1,t2,selOvers,selBat,parse('#p1'),parse('#p2'));
     DB.matches.push(cur);startInnings(cur,selBat);save();
     view={name:'live'};render();
     const i=inn();
@@ -390,7 +390,9 @@ function rankHtml(){
   const overall=arr.slice().sort((a,b)=>b.pts-a.pts).map((p,ix)=>'<tr><td>'+(ix+1)+'. '+esc(p.name)+'</td><td>'+p.mat+'</td><td>'+p.runs+'</td><td>'+p.wkts+'</td><td><b>'+p.pts+'</b></td></tr>').join('');
   const batting=arr.filter(p=>p.balls).sort((a,b)=>b.runs-a.runs).map((p,ix)=>'<tr><td>'+(ix+1)+'. '+esc(p.name)+'</td><td>'+p.runs+'</td><td>'+(p.outs?(p.runs/p.outs).toFixed(1):p.runs)+'</td><td>'+(p.balls?(p.runs/p.balls*100).toFixed(0):0)+'</td></tr>').join('');
   const bowling=arr.filter(p=>p.bballs).sort((a,b)=>b.wkts-a.wkts||a.bruns-b.bruns).map((p,ix)=>'<tr><td>'+(ix+1)+'. '+esc(p.name)+'</td><td>'+p.wkts+'</td><td>'+(p.bballs?(p.bruns/(p.bballs/6)).toFixed(2):0)+'</td><td>'+oversStr(p.bballs)+'</td></tr>').join('');
+  const allr=arr.filter(p=>p.balls&&p.bballs).sort((a,b)=>b.pts-a.pts).map((p,ix)=>'<tr><td>'+(ix+1)+'. '+esc(p.name)+'</td><td>'+p.runs+'</td><td>'+(p.fours||0)+'</td><td>'+(p.sixes||0)+'</td><td>'+p.wkts+'</td><td><b>'+p.pts+'</b></td></tr>').join('');
   return tbl('🏆 Overall Ranking',overall,['Mat','Runs','4s','6s','Wkts','Points'])
+       + (allr?tbl('⭐ All-Rounder Ranking',allr,['Runs','4s','6s','Wkts','Points']):'')
        + tbl('🏏 Batting Ranking',batting,['Runs','4s','6s','Avg','SR'])
        + tbl('🎳 Bowling Ranking',bowling,['Wkts','Econ','Overs']);
 }
