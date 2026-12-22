@@ -376,7 +376,7 @@ function rankHtml(){
   DB.matches.forEach(m=>{const pts=impact(m);
     m.innings.forEach(i=>{
       Object.values(i.batting).forEach(b=>{const p=P[b.name]=P[b.name]||{name:b.name,mat:0,runs:0,balls:0,outs:0,wkts:0,bruns:0,bballs:0,pts:0};
-        p.runs+=b.runs;p.balls+=b.balls;if(b.out)p.outs++;});
+        p.runs+=b.runs;p.balls+=b.balls;p.fours=(p.fours||0)+b.fours;p.sixes=(p.sixes||0)+b.sixes;if(b.out)p.outs++;});
       Object.values(i.bowling).forEach(b=>{const p=P[b.name]=P[b.name]||{name:b.name,mat:0,runs:0,balls:0,outs:0,wkts:0,bruns:0,bballs:0,pts:0};
         p.wkts+=b.wkts;p.bruns+=b.runs;p.bballs+=b.balls;});
     });
@@ -390,8 +390,8 @@ function rankHtml(){
   const overall=arr.slice().sort((a,b)=>b.pts-a.pts).map((p,ix)=>'<tr><td>'+(ix+1)+'. '+esc(p.name)+'</td><td>'+p.mat+'</td><td>'+p.runs+'</td><td>'+p.wkts+'</td><td><b>'+p.pts+'</b></td></tr>').join('');
   const batting=arr.filter(p=>p.balls).sort((a,b)=>b.runs-a.runs).map((p,ix)=>'<tr><td>'+(ix+1)+'. '+esc(p.name)+'</td><td>'+p.runs+'</td><td>'+(p.outs?(p.runs/p.outs).toFixed(1):p.runs)+'</td><td>'+(p.balls?(p.runs/p.balls*100).toFixed(0):0)+'</td></tr>').join('');
   const bowling=arr.filter(p=>p.bballs).sort((a,b)=>b.wkts-a.wkts||a.bruns-b.bruns).map((p,ix)=>'<tr><td>'+(ix+1)+'. '+esc(p.name)+'</td><td>'+p.wkts+'</td><td>'+(p.bballs?(p.bruns/(p.bballs/6)).toFixed(2):0)+'</td><td>'+oversStr(p.bballs)+'</td></tr>').join('');
-  return tbl('🏆 Overall Ranking',overall,['Mat','Runs','Wkts','Points'])
-       + tbl('🏏 Batting Ranking',batting,['Runs','Avg','SR'])
+  return tbl('🏆 Overall Ranking',overall,['Mat','Runs','4s','6s','Wkts','Points'])
+       + tbl('🏏 Batting Ranking',batting,['Runs','4s','6s','Avg','SR'])
        + tbl('🎳 Bowling Ranking',bowling,['Wkts','Econ','Overs']);
 }
 render();
