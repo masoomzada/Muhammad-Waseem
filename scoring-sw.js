@@ -1,4 +1,4 @@
-const CACHE = 'wasii-scoring-v14';
+const CACHE = 'wasii-scoring-v15';
 const ASSETS = ['scoring.html', 'scoring-manifest.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
