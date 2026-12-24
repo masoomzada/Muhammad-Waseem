@@ -236,6 +236,11 @@ window.openMatch=id=>{cur=DB.matches.find(m=>m.id===id);view={name:cur.status===
 let selOvers=10,selBat=0;
 function newHtml(){
   const sq=JSON.parse(localStorage.getItem('wasii_squads')||'{}');
+  if(!sq['Thander XI']||!sq['Jnr Thander XI']){
+    for(let k=DB.matches.length-1;k>=0;k--){const m=DB.matches[k];
+      m.teams.forEach((tn,ti)=>{if(!sq[tn]){const names=m.squads[ti].map(p=>p.name).filter(n=>!/Player \d+$/.test(n));if(names.length)sq[tn]=names;}});
+      if(sq['Thander XI']&&sq['Jnr Thander XI'])break;}
+  }
   const last1=sq['Thander XI']||[],last2=sq['Jnr Thander XI']||[];
   return '<div class="card"><h2>Naya Match</h2>'
   +'<label>Team 1 ka naam</label><input id="t1" value="Thander XI">'
@@ -251,6 +256,8 @@ function bindNew(){
   document.querySelectorAll('#batchips .chip').forEach(c=>c.onclick=()=>{selBat=+c.dataset.b;render();});
   const loadSq=(inp,ta)=>{inp.addEventListener('change',()=>{const allSq=JSON.parse(localStorage.getItem('wasii_squads')||'{}');const s=allSq[inp.value.trim()];if(s&&s.length)ta.value=s.join('\n');});};
   loadSq($('#t1'),$('#p1'));loadSq($('#t2'),$('#p2'));
+  const saveSq=(inp,ta)=>{ta.addEventListener('input',()=>{const names=ta.value.split('\n').map(s=>s.trim()).filter(Boolean);if(!names.length)return;const allSq=JSON.parse(localStorage.getItem('wasii_squads')||'{}');allSq[inp.value.trim()]=names;localStorage.setItem('wasii_squads',JSON.stringify(allSq));});};
+  saveSq($('#t1'),$('#p1'));saveSq($('#t2'),$('#p2'));
   $('#startbtn').onclick=()=>{
     const t1=$('#t1').value.trim()||'Thander XI',t2=$('#t2').value.trim()||'Jnr Thander XI';
     const parse=id=>{const v=$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);while(v.length<11)v.push('');return v.slice(0,11);};
